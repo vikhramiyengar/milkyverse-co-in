@@ -1,0 +1,1417 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>7-Day Shopify CRO Sprint — Conversion Architecture for D2C &amp; Agencies · Milkyverse</title>
+  <meta name="description" content="Milkyverse is a Mumbai Shopify conversion engineering and digital studio. We rebuild ad-landing PDPs, slide-cart AOV ladders, and prepaid/UPI flows in 7 days across shipped systems including OUTLWD, Oddzy, Flowing Tiger, and Signature Xperience.">
+  <meta name="theme-color" content="#09090B">
+  <link rel="canonical" href="https://milkyverse.co.in/cro/">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <meta property="og:title" content="7-Day Shopify CRO Sprint — Milkyverse">
+  <meta property="og:description" content="Post-click conversion architecture, mobile PDP bundle engineering, and prepaid checkout optimization shipped in 7 days.">
+  <meta property="og:url" content="https://milkyverse.co.in/cro/">
+  <meta property="og:site_name" content="Milkyverse">
+  <meta property="og:image" content="https://milkyverse.co.in/og/milkyverse-share-2.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#09090B}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* /cro — Dark Zinc system (Linear / Vercel register), inherited from /performance: the tokens and primitives
+   are that sheet verbatim and the /cro additions follow at the end. This stylesheet is shared verbatim with the
+   static /cro/index.html. State lives in attributes (data-*, aria-*), never in classes, so both builds read one sheet.
+   Emerald, amber and rose are functional only: verified/positive, warning, leakage. */
+.page{--bg:#09090B;--s1:#111113;--s2:#18181B;--ink:#FAFAFA;--ink2:#E4E4E7;--ink3:#D4D4D8;--mut:#A1A1AA;--dim:#71717A;
+  --line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.12);--hair:rgba(255,255,255,.06);
+  --em:#34D399;--am:#FBBF24;--ro:#FB7185;--ez:cubic-bezier(.2,.8,.2,1);
+  --sans:var(--font-inter,"Inter"),-apple-system,BlinkMacSystemFont,sans-serif;
+  --mono:var(--font-jb,"JetBrains Mono"),ui-monospace,SFMono-Regular,Menlo,monospace;
+  position:relative;min-height:100vh;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.65;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip}
+/* the exposure filter on <main> would make it the containing block for the fixed nav */
+main:has(.page){filter:none}
+html:has(.page),body:has(.page){background:#09090B}
+.page :where(h1,h2,h3,p,ul,dl,dd,figure){margin:0}
+.page :where(ul){padding:0;list-style:none}
+.page :where(button){font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.page :where(i,em){font-style:normal}
+.page [hidden]{display:none}
+.page ::selection{background:#FAFAFA;color:#09090B}
+.page :focus-visible{outline:2px solid rgba(250,250,250,.7);outline-offset:2px;border-radius:4px}
+.wrap{position:relative;width:min(1200px,100% - 48px);margin-inline:auto}
+.label{font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;line-height:1.5;color:var(--dim)}
+.ico{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* canvas: hairline 64px lattice masked at the top, one soft white spotlight */
+.backdrop{position:absolute;inset:0 0 auto;height:900px;overflow:hidden;pointer-events:none}
+.lattice{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:64px 64px;background-position:center top;-webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 100%);mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 100%)}
+.spot{position:absolute;top:-220px;left:50%;width:980px;height:520px;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(255,255,255,.07) 0%,rgba(255,255,255,.018) 45%,transparent 72%)}
+
+/* surfaces */
+.card{background:rgba(24,24,27,.65);border:1px solid var(--line);border-radius:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.panel{background:var(--s1);border:1px solid var(--line);border-radius:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.tile{display:grid;place-items:center;width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--mut);font-family:var(--mono);font-size:11px}
+
+/* controls */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 20px;border-radius:8px;font-size:14px;font-weight:500;line-height:1;white-space:nowrap;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);color:var(--ink2);transition:background .15s,border-color .15s,color .15s}
+.btn:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);color:var(--ink)}
+.btnP{background:#FAFAFA;border-color:#FAFAFA;color:#09090B}
+.btnP:hover{background:#E4E4E7;border-color:#E4E4E7;color:#09090B}
+.btnSm{height:34px;padding:0 14px;font-size:13px}
+.pill{display:inline-flex;align-items:center;font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;line-height:1;padding:5px 8px;border-radius:5px;
+  background:rgba(255,255,255,.06);color:var(--mut);white-space:nowrap}
+.pill[data-tone="ok"]{background:rgba(16,185,129,.12);color:var(--em)}
+.pill[data-tone="warn"]{background:rgba(251,191,36,.1);color:var(--am)}
+.pill[data-tone="rec"]{background:rgba(255,255,255,.1);color:var(--ink)}
+.delta{display:inline-flex;align-items:center;font-family:var(--sans);font-size:12px;letter-spacing:0;text-transform:none;font-weight:500;line-height:1;padding:5px 8px;border-radius:6px;font-variant-numeric:tabular-nums;white-space:nowrap;
+  color:var(--mut);background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.delta[data-tone="up"]{color:var(--em);background:rgba(16,185,129,.1);border-color:rgba(16,185,129,.2)}
+.delta[data-tone="dn"]{color:var(--ro);background:rgba(251,113,133,.08);border-color:rgba(251,113,133,.2)}
+.seg{display:inline-flex;gap:2px;max-width:100%;padding:3px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{display:inline-flex;align-items:center;gap:8px;flex:none;height:34px;padding:0 14px;border-radius:7px;border:1px solid transparent;font-size:13px;font-weight:500;color:var(--mut);white-space:nowrap;transition:color .15s,background .15s,border-color .15s}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-selected="true"],.seg button[aria-pressed="true"]{background:var(--s2);border-color:rgba(255,255,255,.1);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.06)}
+.seg button i{font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--dim)}
+.segM{display:none}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:50;background:rgba(9,9,11,.78);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.07)}
+.navIn{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:0 24px;height:60px;width:min(1328px,100% - 48px);margin-inline:auto}
+.brand{display:inline-flex;align-items:center;gap:10px;justify-self:start;font-size:15px;font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+.brand i{width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.navLinks{display:flex;gap:28px;font-size:13px;color:var(--mut)}
+.navLinks a{white-space:nowrap;transition:color .15s}
+.navLinks a:hover{color:var(--ink)}
+.navLinks a[aria-current="page"]{color:var(--ink);font-weight:500}
+.navIn .btn{justify-self:end}
+
+/* hero */
+.hero{position:relative;padding:112px 0 64px}
+.status{display:inline-flex;align-items:center;gap:8px;margin-bottom:24px;padding:5px 12px;border-radius:999px;font-size:12px;line-height:1.5;color:var(--mut);background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.dot{width:6px;height:6px;flex:none;border-radius:50%;background:#10B981;box-shadow:0 0 0 3px rgba(16,185,129,.15)}
+.h1{margin-bottom:20px;padding-bottom:.08em;font-size:clamp(40px,5.2vw,64px);font-weight:600;letter-spacing:-.04em;line-height:1.06;
+  background:linear-gradient(180deg,#FFFFFF 30%,#A1A1AA 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.h1 span{display:block}
+.sub{max-width:580px;margin-bottom:32px;font-size:17px;line-height:1.6;color:var(--mut)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.bento{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:14px;margin-top:48px}
+.bento .card{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:24px}
+.bento .card > *{align-self:stretch}
+.bento .card > .delta{align-self:flex-start}
+.cardTop{display:flex;justify-content:space-between;gap:12px;margin-bottom:14px}
+.kVal{margin-bottom:8px;font-size:38px;font-weight:600;letter-spacing:-.03em;line-height:1.15;font-variant-numeric:tabular-nums}
+.bars{display:flex;flex:1;align-items:flex-end;gap:8px;min-height:96px;margin-top:20px}
+.bars i{flex:1;height:var(--h);border-radius:4px 4px 2px 2px;background:rgba(255,255,255,.07);transition:height .4s var(--ez)}
+.bars i:last-child{background:linear-gradient(180deg,#FAFAFA 0%,rgba(255,255,255,.25) 100%)}
+.barsCap{display:flex;justify-content:space-between;margin-top:10px}
+.gRow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--hair);font-size:13px;color:var(--ink3)}
+.gRow:last-child{border-bottom:0;padding-bottom:0}
+.gRow b{font-weight:500;font-variant-numeric:tabular-nums;color:var(--em)}
+.quick{gap:14px}
+.quick .rgTip{display:none}
+.quick .cardTop{margin-bottom:0}
+.quick .gRow{padding:12px 0 0;border-top:1px solid var(--hair);border-bottom:0}
+.quick a{font-size:12px;color:var(--mut);transition:color .15s}
+.quick a:hover{color:var(--ink)}
+.glance{display:grid;grid-template-columns:repeat(4,1fr);margin-top:14px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.015)}
+.glance div{display:flex;align-items:baseline;gap:14px;padding:18px 24px;border-left:1px solid var(--line);font-size:12.5px;line-height:1.5;color:var(--mut)}
+.glance div:first-child{border-left:0}
+.glance b{font-size:22px;font-weight:600;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums;color:var(--ink)}
+
+/* range: white fill, circular thumb, tracking tooltip */
+.rgTop{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px;font-size:13px;color:var(--ink3)}
+.rgTop small{font-size:12px;color:var(--dim)}
+.rgTop output{font-weight:500;font-variant-numeric:tabular-nums;color:var(--ink)}
+.rgCtl{position:relative;height:20px}
+.rgCtl::before,.rgCtl::after{content:"";position:absolute;left:0;top:8px;height:4px;border-radius:4px}
+.rgCtl::before{right:0;background:rgba(255,255,255,.1)}
+.rgCtl::after{width:calc(var(--f) * (100% - 14px) + 7px);background:#FAFAFA}
+.rgCtl input{position:absolute;inset:0;z-index:1;width:100%;height:20px;margin:0;background:none;-webkit-appearance:none;appearance:none;cursor:pointer}
+.rgCtl input:focus-visible{outline:none}
+.rgCtl input::-webkit-slider-runnable-track{height:20px;background:none}
+.rgCtl input::-moz-range-track{height:20px;background:none}
+.rgCtl input::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;margin-top:3px;border:0;border-radius:50%;background:#FAFAFA;box-shadow:0 0 0 4px rgba(255,255,255,.14),0 1px 2px rgba(0,0,0,.5);transition:box-shadow .15s}
+.rgCtl input::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:#FAFAFA;box-shadow:0 0 0 4px rgba(255,255,255,.14),0 1px 2px rgba(0,0,0,.5)}
+.rgCtl input:hover::-webkit-slider-thumb,.rgCtl input:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 6px rgba(255,255,255,.2),0 1px 2px rgba(0,0,0,.5)}
+.rgTip{position:absolute;left:calc(var(--f) * (100% - 14px) + 7px);top:23px;z-index:2;padding:4px 7px;border-radius:6px;background:#FAFAFA;color:#09090B;font-size:11px;font-weight:600;line-height:1;
+  font-variant-numeric:tabular-nums;white-space:nowrap;opacity:0;transform:translate(-50%,-4px);pointer-events:none;transition:opacity .15s,transform .15s var(--ez)}
+.rgCtl:hover .rgTip,.rgCtl:has(input:focus-visible) .rgTip{opacity:1;transform:translate(-50%,0)}
+/* the scale steps aside while the tooltip tracks the thumb */
+.rgScale{display:flex;justify-content:space-between;margin-top:4px;transition:opacity .15s}
+.rgCtl:hover + .rgScale,.rgCtl:has(input:focus-visible) + .rgScale{opacity:0}
+
+/* sections */
+.sec{position:relative;padding:96px 0;border-top:1px solid var(--hair);scroll-margin-top:60px}
+.secHead{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:20px 64px;align-items:end;margin-bottom:40px}
+.label:has(+ .h2){display:block;margin-bottom:16px}
+.h2{font-size:clamp(28px,3.4vw,44px);font-weight:600;letter-spacing:-.035em;line-height:1.1;color:var(--ink);text-wrap:balance}
+.note{max-width:46ch;font-size:15px;line-height:1.65;color:var(--mut)}
+.body{margin-top:20px;font-size:16px;line-height:1.65;color:var(--mut)}
+.split{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;align-items:center}
+
+/* daily operating loop: command list */
+.cmd{overflow:hidden}
+.cmdBar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--mut)}
+.cmdBar > span:first-child{display:inline-flex;align-items:center;gap:8px;min-width:0}
+.cmdBar b{font-weight:500;color:var(--ink)}
+.cmdCols,.cmdRow{display:grid;grid-template-columns:72px 56px minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--hair)}
+.cmdRow{min-height:54px;transition:background .3s}
+.cmdRow time,.cmdRow b{font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.04em;color:var(--dim);transition:color .3s}
+.cmdRow b{letter-spacing:.08em}
+.cmdRow p{font-size:13px;line-height:1.5;color:var(--dim);transition:color .3s}
+.cmdRow .pill{opacity:.25;transition:opacity .3s}
+.cmdRow[data-live] time,.cmdRow[data-live] b{color:var(--mut)}
+.cmdRow[data-live] p{color:var(--ink3)}
+.cmdRow[data-live] .pill{opacity:1}
+.cmdRow[data-now]{background:rgba(255,255,255,.03)}
+.cmdFoot{position:relative;display:flex;align-items:center;gap:16px;padding:12px 20px}
+.cmdFoot::before{content:"";position:absolute;left:0;top:-1px;width:calc(var(--pg,0) * 100%);height:1px;background:rgba(250,250,250,.7);transition:width .5s var(--ez)}
+.cmdFoot span:first-child{margin-right:auto}
+.cmdFoot button{height:28px;padding:0 10px;border-radius:6px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--ink2);transition:background .15s,border-color .15s}
+.cmdFoot button:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16)}
+
+/* channel engines + spec rows */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.eng{display:flex;flex-direction:column;align-items:flex-start;padding:28px}
+.engTop{display:flex;justify-content:space-between;gap:12px;align-self:stretch;margin-bottom:28px}
+.eng h3{font-size:28px;font-weight:600;letter-spacing:-.03em;line-height:1.1}
+.eng h3 + p{margin-top:6px;font-size:14px;color:var(--mut)}
+.spec{align-self:stretch;margin-top:24px;border-top:1px solid var(--line)}
+.specRow{display:grid;grid-template-columns:32px minmax(0,1fr);grid-template-rows:auto 1fr;gap:2px 14px;padding:16px 0;border-bottom:1px solid var(--hair)}
+.specRow .tile{grid-row:span 2}
+.specRow b{font-size:14px;font-weight:500;line-height:1.5;color:var(--ink)}
+.specRow p{grid-column:2;font-size:13.5px;line-height:1.55;color:var(--mut)}
+.specRow a,.faq p a{color:var(--ink);text-decoration:underline;text-decoration-color:rgba(255,255,255,.3);text-underline-offset:3px}
+.specRow a:hover,.faq p a:hover{text-decoration-color:var(--ink)}
+.more{margin-top:20px;font-size:13px;font-weight:500;color:var(--ink2);transition:color .15s}
+.more:hover{color:#FFFFFF}
+
+/* 4-stage system switcher */
+.stage{margin-top:14px;padding:32px}
+.fade{animation:fade .3s var(--ez)}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}}
+.stageHead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:24px 48px;align-items:end;padding-bottom:28px;border-bottom:1px solid var(--line)}
+.stageHead h3{max-width:26ch;margin:12px 0 10px;font-size:24px;font-weight:600;letter-spacing:-.025em;line-height:1.2}
+.stageHead p{max-width:54ch;color:var(--mut)}
+.meta div{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 0;border-top:1px solid var(--hair);font-size:13px}
+.meta dt{display:flex;align-items:center;gap:8px;color:var(--mut)}
+.meta dd{font-weight:500;text-align:right;color:var(--ink)}
+.items{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
+.items .specRow{padding:20px 0}
+.items .specRow:nth-last-child(-n+2){border-bottom:0;padding-bottom:0}
+
+/* delivered-ROAS simulator */
+.sim{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:14px}
+.simFlag{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 24px;padding:12px 16px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.025)}
+.simFlag b{display:inline-flex;align-items:center;gap:8px;font-weight:500;color:var(--ink3)}
+.simIn{display:flex;flex-direction:column;gap:22px;padding:24px}
+.simIn .cardTop{margin-bottom:0}
+.simFine{margin-top:auto;padding-top:18px;border-top:1px solid var(--line);font-size:12px;line-height:1.6;color:var(--dim)}
+.simOut{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.kpi{display:flex;flex-direction:column;min-width:0;padding:22px 24px}
+.kpiWide{grid-column:1/-1}
+.kpi .cardTop{margin-bottom:0}
+.live{display:inline-flex;align-items:center;gap:8px;color:var(--mut)}
+.kpiRow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:10px}
+.kpiN{font-size:clamp(36px,4vw,52px);font-weight:600;letter-spacing:-.035em;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpiM{margin-top:10px;font-size:30px;font-weight:600;letter-spacing:-.03em;line-height:1.15;font-variant-numeric:tabular-nums}
+.kpiM small{margin-left:6px;font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.08em;color:var(--dim)}
+.dlts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.kpiRow .dlts{margin-top:0}
+.spk{position:relative;height:44px;margin-top:18px}
+.spk svg{display:block;width:100%;height:100%;overflow:visible}
+.spk path{fill:none;stroke:#A1A1AA;stroke-width:1;vector-effect:non-scaling-stroke}
+.spk path[data-k="q"]{stroke:#52525B;stroke-dasharray:3 3}
+.spk path[data-k="a"]{stroke:none;fill:rgba(255,255,255,.04)}
+.spk i{position:absolute;left:var(--x);top:var(--y);width:7px;height:7px;margin:-3.5px;border-radius:50%;background:#FAFAFA;box-shadow:0 0 0 3px rgba(255,255,255,.12);transition:left .2s,top .2s}
+.kpi .spk + .label{margin-top:10px}
+.kpi p{margin-top:8px;font-size:13px;line-height:1.55;color:var(--mut)}
+.wf{grid-column:1/-1;padding:22px 24px}
+.wf .cardTop{align-items:center;flex-wrap:wrap}
+.wfR{display:grid;grid-template-columns:132px minmax(0,1fr) 84px;gap:16px;align-items:center;padding:7px 0;font-size:13px;color:var(--mut)}
+.wfR b{font-weight:500;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
+.wfT{position:relative;height:14px;border-radius:3px;background:rgba(255,255,255,.03)}
+.wfT i{position:absolute;top:0;bottom:0;left:var(--l,0%);width:var(--w,100%);border-radius:3px;background:#3F3F46;transition:left .4s var(--ez),width .4s var(--ez)}
+.wfR[data-k="leak"] i{background:rgba(251,113,133,.55)}
+.wfR[data-k="leak"] b{color:var(--ro)}
+.wfR[data-k="today"] i{background:#71717A}
+.wfR[data-k="rec"] i{background:var(--em)}
+.wfR[data-k="rec"] b{color:var(--em)}
+.wfR[data-k="paced"] i{background:#FAFAFA}
+.wfAx{display:flex;justify-content:space-between}
+
+/* head-to-head: rows share one subgrid so the two cards stay aligned */
+.h2hBar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 16px;margin-bottom:14px}
+.h2hCols{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(9,auto);gap:0 14px;transition:grid-template-columns .4s var(--ez)}
+.plan{display:grid;grid-row:span 9;grid-template-rows:subgrid;min-width:0;border-radius:14px;border:1px solid var(--line);background:#0E0E11;transition:opacity .3s}
+.plan[data-side="b"]{background:#141418;border-color:rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.planH{padding:24px 24px 20px;border-bottom:1px solid var(--line)}
+.planTop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.planH b{display:block;font-size:20px;font-weight:600;letter-spacing:-.025em;line-height:1.25}
+.planH p{margin-top:6px;font-size:13.5px;color:var(--mut)}
+.h2hRow{display:grid;grid-template-columns:32px 118px minmax(0,1fr) 16px;gap:4px 14px;align-items:start;padding:16px 24px;border-bottom:1px solid var(--hair);transition:background .15s}
+.h2hRow:last-child{border-bottom:0}
+.h2hRow[data-hi]{background:rgba(255,255,255,.035)}
+.h2hRow .label{padding-top:8px}
+.h2hRow p{padding-top:5px;font-size:13.5px;line-height:1.55;color:var(--mut)}
+.plan[data-side="b"] .h2hRow p{color:var(--ink3)}
+.h2hRow > .ico{margin-top:8px;color:#52525B}
+.plan[data-side="b"] .h2hRow > .ico{color:var(--em)}
+.h2h[data-sel="1"] .h2hCols{grid-template-columns:.7fr 1.3fr}
+.h2h[data-sel="1"] .plan[data-side="a"]{opacity:.45}
+.sums{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.sum{display:flex;flex-direction:column;gap:8px;padding:18px 20px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.02)}
+.sumV{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:18px;font-weight:500;letter-spacing:-.02em;line-height:1.3;color:var(--dim)}
+.sumV b{font-weight:600;color:var(--ink)}
+
+/* 30-day cadence */
+.cad{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);margin-top:14px;overflow:hidden}
+.cadMain{padding:32px}
+.cadMain h3{max-width:32ch;margin:12px 0 22px;font-size:22px;font-weight:600;letter-spacing:-.025em;line-height:1.25}
+.cadMain li{display:grid;grid-template-columns:32px 116px minmax(0,1fr);gap:4px 14px;align-items:start;padding:14px 0;border-top:1px solid var(--hair)}
+.cadMain li:last-child{padding-bottom:0}
+.cadMain li .pill{justify-self:start;margin-top:6px}
+.cadMain li p{padding-top:4px;font-size:14px;line-height:1.55;color:var(--ink3)}
+.cadD{display:flex;flex-direction:column;gap:10px;padding:32px;border-left:1px solid var(--line);background:rgba(255,255,255,.015)}
+.cadD b{font-size:18px;font-weight:600;letter-spacing:-.02em;line-height:1.3}
+.cadD p{font-size:13.5px;line-height:1.6;color:var(--mut)}
+.cadD .pill{align-self:flex-start;margin-bottom:6px}
+
+/* shipped work */
+.works{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.work{display:flex;flex-direction:column;min-width:0;padding:14px 14px 18px}
+.workTop{display:flex;justify-content:space-between;gap:10px;padding:2px 4px 12px}
+.shot{aspect-ratio:780/1688;overflow:hidden;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.work h3{margin:18px 4px 6px;font-size:17px;font-weight:600;letter-spacing:-.02em;line-height:1.3}
+.work p{margin:0 4px;font-size:13.5px;line-height:1.55;color:var(--mut)}
+.work dl{margin:16px 4px 0;border-top:1px solid var(--line)}
+.work dl div{display:grid;grid-template-columns:60px minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid var(--hair);font-size:12.5px;line-height:1.5}
+.work dt{color:var(--dim)}
+.work dd{color:var(--ink3)}
+.work a{margin:auto 4px 0;padding-top:16px;font-size:13px;font-weight:500;color:var(--ink2);transition:color .15s}
+.work a:hover{color:#FFFFFF}
+
+/* buyer FAQ */
+.faqWrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;align-items:start}
+.faq{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{display:grid;grid-template-columns:24px minmax(0,1fr) 12px;gap:12px;align-items:center;padding:18px 0;list-style:none;cursor:pointer;font-size:15px;font-weight:500;line-height:1.45;color:var(--ink2);transition:color .15s}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:hover{color:#FFFFFF}
+.faq summary b{font-weight:500}
+.faq summary .label{line-height:inherit}
+.faq summary i{position:relative;width:12px;height:12px}
+.faq summary i::before,.faq summary i::after{content:"";position:absolute;left:0;top:5.5px;width:12px;height:1px;background:var(--mut);transition:transform .2s var(--ez)}
+.faq summary i::after{transform:rotate(90deg)}
+.faq details[open] summary i::after{transform:none}
+.faq details p{max-width:66ch;padding:0 24px 20px 36px;font-size:14.5px;line-height:1.65;color:var(--mut)}
+
+/* closing CTA + footer */
+.close{padding:0 0 96px}
+.closeCard{padding:clamp(28px,5vw,64px);border-radius:16px;border:1px solid var(--line2);background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.008)),var(--s1);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.closeCard > p:not(.label){max-width:60ch;margin-top:18px;font-size:16px;color:var(--mut)}
+.closeCard .ctas{margin-top:32px}
+.closeCard .ctas + .label{margin:24px 0 0}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;padding:24px 0 40px;border-top:1px solid var(--line)}
+.foot a{transition:color .15s}
+.foot a:hover{color:var(--ink)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(10px);transition:opacity .6s var(--ez) var(--d,0s),transform .6s var(--ez) var(--d,0s)}
+.rv[data-in]{opacity:1;transform:none}
+
+@media (max-width:1000px){
+  .bento{grid-template-columns:1fr 1fr}
+  .bento .card:first-child{grid-column:1/-1}
+  .glance{grid-template-columns:1fr 1fr}
+  .glance div:nth-child(3){border-left:0}
+  .glance div:nth-child(n+3){border-top:1px solid var(--line)}
+  .secHead,.split,.faqWrap,.sim,.stageHead,.cad{grid-template-columns:minmax(0,1fr)}
+  .split,.faqWrap{gap:40px}
+  .cadD{border-left:0;border-top:1px solid var(--line)}
+  .works{grid-template-columns:1fr 1fr}
+}
+@media (max-width:720px){
+  .navIn{grid-template-columns:1fr auto;height:auto;padding-top:9px}
+  .navLinks{grid-column:1/-1;grid-row:2;gap:20px;padding:10px 0 12px;overflow-x:auto;scrollbar-width:none}
+  .navLinks::-webkit-scrollbar{display:none}
+  .hero{padding:132px 0 48px}
+  .h1 span{display:inline}
+  .sub{font-size:16px}
+  .bento,.duo,.items,.simOut,.sums{grid-template-columns:minmax(0,1fr)}
+  .bento .card:first-child{grid-column:auto}
+  .glance div{flex-direction:column;gap:8px;padding:16px}
+  .sec{padding:72px 0;scroll-margin-top:92px}
+  .secHead{margin-bottom:32px}
+  .seg{display:flex}
+  .segD{display:none}
+  .segM{display:inline}
+  .cmdCols{display:none}
+  .cmdBar,.cmdRow,.cmdFoot{padding-inline:16px}
+  .cmdRow{grid-template-columns:auto minmax(0,1fr) auto}
+  .cmdRow p{grid-column:1/3;grid-row:2}
+  .cmdRow .pill{grid-column:3;grid-row:1/3}
+  .eng,.stage,.cadMain,.cadD{padding:22px 20px}
+  .items .specRow:nth-last-child(2){border-bottom:1px solid var(--hair);padding-bottom:20px}
+  .simIn,.kpi,.wf{padding:20px}
+  .wfR{grid-template-columns:84px minmax(0,1fr) 62px;gap:10px;font-size:12px}
+  .wfAx span:nth-child(even){display:none}
+  /* compare + shipped work become swipeable rails on phones */
+  .h2hBar .seg{flex:1 0 100%}
+  .h2hBar .seg button{flex:1;justify-content:center}
+  .h2hCols,.works{display:flex;gap:12px;margin-inline:-24px;padding-inline:24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:24px;scrollbar-width:none}
+  .h2hCols::-webkit-scrollbar,.works::-webkit-scrollbar{display:none}
+  .plan{display:block;flex:0 0 88%;scroll-snap-align:start}
+  .h2h[data-sel="1"] .plan[data-side="a"]{opacity:1}
+  .planH,.h2hRow{padding-inline:18px}
+  .h2hRow{grid-template-columns:32px minmax(0,1fr) 16px}
+  .h2hRow .tile{grid-row:span 2}
+  .h2hRow .label{padding-top:0}
+  .h2hRow p{grid-column:2;grid-row:2;padding-top:0}
+  .h2hRow > .ico{grid-column:3;grid-row:1;margin-top:1px}
+  .work{flex:0 0 74%;scroll-snap-align:start}
+  .works .rv{opacity:1;transform:none;transition:none}
+  .cadMain li{grid-template-columns:32px minmax(0,1fr)}
+  .cadMain li .tile{grid-row:span 2}
+  .cadMain li .pill{margin-top:0}
+  .cadMain li p{grid-column:2}
+  .faq details p{padding:0 0 20px}
+  .close{padding-bottom:64px}
+  .closeCard .ctas .btn{flex:1 1 100%}
+}
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  .fade{animation:none}
+  .bars i,.wfT i,.spk i,.h2hCols,.cmdFoot::before{transition:none}
+}
+
+/* ── /cro additions. Rose and amber mark leakage only; emerald marks a sealed leak or a modelled lift. ── */
+.pill[data-tone="bad"]{background:rgba(251,113,133,.1);color:var(--ro)}
+.fine{font-size:12px;line-height:1.6;color:var(--dim)}
+.cardLink{margin-top:auto;padding-top:14px;font-size:12px;color:var(--mut);transition:color .15s}
+.cardLink:hover{color:var(--ink)}
+.barsCap + .cardLink{margin-top:0}
+
+/* before / after mobile PDP split-scrub */
+.stg{--p:100;padding:24px 32px 28px}
+.stgBar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.stgBody{display:grid;grid-template-columns:auto minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center;padding:36px 0 32px}
+.stgDev{display:flex;flex-direction:column;align-items:center;gap:14px}
+.phone{position:relative;width:272px;padding:8px;border-radius:40px;background:var(--s2);border:1px solid var(--line2);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 24px 48px -24px rgba(0,0,0,.8)}
+.phone::before{content:"";position:absolute;top:18px;left:50%;z-index:6;width:68px;height:18px;margin-left:-34px;border-radius:99px;background:#09090B}
+.pdp{position:relative;aspect-ratio:9/18.4;border-radius:32px;overflow:hidden;background:#09090B;cursor:ew-resize;touch-action:pan-y;-webkit-user-select:none;user-select:none;font-size:9.5px}
+.pl{position:absolute;inset:0;display:flex;flex-direction:column;font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase;line-height:1.3}
+.pl[data-k="b"]{background:#18181B;color:#71717A}
+.pl[data-k="a"]{background:#FAFAFA;color:#09090B;clip-path:inset(0 calc(100% - var(--p) * 1%) 0 0)}
+.mUrl{display:flex;align-items:center;gap:.7em;padding:4.4em 1.3em .9em;white-space:nowrap;overflow:hidden;background:#09090B;color:#D4D4D8}
+.mUrl i{flex:none;width:.7em;height:.7em;border-radius:50%;background:var(--em)}
+.pl[data-k="b"] .mUrl{background:#111113;color:var(--ro)}
+.pl[data-k="b"] .mUrl i{background:var(--ro)}
+.mHero{position:relative;flex:0 0 44%;background:#27272A url(/work/web/outlwd/product.jpg) 38.2% 69.6%/290% auto no-repeat}
+.pl[data-k="b"] .mHero{filter:grayscale(1) brightness(.5) contrast(.9)}
+.mTag{position:absolute;left:1em;top:1em;padding:.4em .8em;border-radius:.5em;background:#09090B;color:#FAFAFA}
+.pl[data-k="b"] .mTag{left:50%;top:50%;padding:.55em 1em;transform:translate(-50%,-50%);background:none;border:1px solid #FAFAFA;font-size:1.2em;white-space:nowrap}
+.mBody{display:flex;flex:1;flex-direction:column;gap:.8em;min-height:0;padding:1.2em 1.3em 1.3em}
+.mLine{width:78%;height:.95em;border-radius:.25em;background:currentColor;opacity:.85}
+.mLine[data-s]{width:46%;height:.65em;opacity:.3}
+.pl[data-k="b"] .mLine{opacity:.3}
+.mStack{display:grid;grid-template-columns:repeat(3,1fr);gap:.5em;margin-top:.3em}
+.mStack span{position:relative;padding:.95em .2em .8em;border:1px solid rgba(9,9,11,.2);border-radius:.65em;text-align:center;font-size:.87em}
+.mStack span[data-pick]{background:#09090B;border-color:#09090B;color:#FAFAFA}
+.mStack span[data-pick]::after{content:"BEST VALUE";position:absolute;left:50%;top:-.9em;padding:.15em .55em;border-radius:.4em;transform:translateX(-50%);background:#E4E4E7;border:1px solid rgba(9,9,11,.2);color:#09090B;font-size:.72em;white-space:nowrap}
+.mUpi{display:flex;align-items:center;gap:.7em;padding:.65em .95em;border-radius:.65em;background:rgba(16,185,129,.12);color:#047857;font-size:.87em}
+.mUpi i{flex:none;width:.7em;height:.7em;border-radius:50%;background:#10B981}
+.mMile{height:.55em;margin-top:auto;border-radius:99px;background:rgba(9,9,11,.1);overflow:hidden}
+.mMile i{display:block;width:72%;height:100%;background:#09090B}
+.mAtc{padding:1.2em .8em;border-radius:.8em;background:#09090B;color:#FAFAFA;text-align:center}
+.mSingle{padding:.8em .95em;border:1px dashed rgba(255,255,255,.18);border-radius:.65em;font-size:.87em}
+.mCod{font-size:.87em;color:var(--ro)}
+.mGhost{margin-top:auto;padding:1.05em .8em;border:1px solid rgba(255,255,255,.16);border-radius:.8em;text-align:center;opacity:.55}
+.pdpDiv{position:absolute;top:0;bottom:0;left:clamp(1px,calc(var(--p) * 1%),calc(100% - 1px));z-index:4;width:1px;background:#FAFAFA;box-shadow:0 0 0 1px rgba(9,9,11,.35);pointer-events:none}
+.pdpDiv span{position:absolute;top:50%;left:50%;display:grid;place-items:center;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:#FAFAFA;color:#09090B;font-size:12px;line-height:1;box-shadow:0 0 0 4px rgba(9,9,11,.3),0 2px 8px rgba(0,0,0,.5)}
+.pin{position:absolute;right:.9em;z-index:5;display:grid;place-items:center;width:2.1em;height:2.1em;border-radius:50%;font-family:var(--mono);font-weight:500;line-height:1;background:var(--ro);color:#09090B;box-shadow:0 0 0 2px rgba(9,9,11,.55);pointer-events:none;transition:background .2s}
+.pin[data-on]{background:var(--em)}
+.fixes{border-top:1px solid var(--line)}
+.fx{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:2px 14px;align-items:start;padding:16px 0;border-bottom:1px solid var(--hair)}
+.fx .tile{grid-row:span 2}
+.fx b{font-size:14px;font-weight:500;line-height:1.5;color:var(--ink)}
+.fx .pill{margin-top:2px}
+.fx p{grid-column:2/-1;font-size:13.5px;line-height:1.55;color:var(--mut)}
+.stgKpis{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mt{display:flex;flex-direction:column;gap:8px;min-width:0;padding:16px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.02)}
+.mt b{font-size:28px;font-weight:600;letter-spacing:-.03em;line-height:1.15;font-variant-numeric:tabular-nums;color:var(--ink);transition:color .2s}
+.mt[data-zero] b{color:var(--dim)}
+.mb{height:3px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden}
+.mb i{display:block;width:calc(var(--v,0) * 100%);height:100%;border-radius:inherit;background:#FAFAFA;transition:width .2s}
+.stgScrub{padding-top:20px;border-top:1px solid var(--line)}
+.stgCap{display:flex;justify-content:space-between;gap:12px;margin-bottom:10px}
+.stgScrub input{cursor:ew-resize}
+.stgScrub .fine{max-width:96ch;margin-top:26px}
+
+/* weighted leak scorer */
+.aud{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:14px;align-items:start}
+.leaks{overflow:hidden}
+.leaksTop{margin:0;padding:14px 24px;border-bottom:1px solid var(--line)}
+.lk{position:relative;display:grid;grid-template-columns:32px minmax(0,1fr) auto 36px;gap:16px;align-items:center;padding:20px 24px;border-bottom:1px solid var(--hair);cursor:pointer;transition:background .15s}
+.lk:last-child{border-bottom:0}
+.lk:hover{background:rgba(255,255,255,.02)}
+.lk input{position:absolute;opacity:0;pointer-events:none}
+.lkC{display:flex;flex-direction:column;gap:2px;min-width:0}
+.lkC b{font-size:15px;font-weight:500;line-height:1.45;color:var(--ink2)}
+.lkC > span:last-child{font-size:13.5px;line-height:1.55;color:var(--mut)}
+.lkW{white-space:nowrap;font-variant-numeric:tabular-nums}
+.swt{position:relative;width:36px;height:20px;border-radius:99px;background:rgba(255,255,255,.1);transition:background .15s}
+.swt::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#A1A1AA;box-shadow:0 1px 2px rgba(0,0,0,.5);transition:transform .2s var(--ez),background .15s}
+.lk:has(input:checked){background:rgba(255,255,255,.035)}
+.lk:has(input:checked) .tile{color:var(--ro);background:rgba(251,113,133,.08);border-color:rgba(251,113,133,.2)}
+.lk:has(input:checked) .lkC b{color:var(--ink)}
+.lk:has(input:checked) .lkW{color:var(--mut)}
+.lk:has(input:checked) .swt{background:#FAFAFA}
+.lk:has(input:checked) .swt::after{transform:translateX(16px);background:#09090B}
+.lk:has(input:focus-visible) .swt{outline:2px solid rgba(250,250,250,.7);outline-offset:2px}
+.score{position:sticky;top:84px;display:flex;flex-direction:column;gap:16px;padding:24px}
+.score .cardTop{align-items:center;margin-bottom:0}
+.dial{position:relative;width:200px;margin:4px auto -20px}
+.dial svg{display:block;width:100%;height:auto;overflow:visible;fill:none;stroke-linecap:round}
+.dial path{stroke:rgba(255,255,255,.08);stroke-width:6}
+.dial path[data-k="f"]{stroke:#FAFAFA;stroke-dasharray:var(--sc,0) 100;transition:stroke-dasharray .5s var(--ez),stroke .2s}
+.dial[data-sev="none"] path[data-k="f"]{opacity:0}
+.dial[data-sev="low"] path[data-k="f"]{stroke:var(--em)}
+.dial[data-sev="high"] path[data-k="f"]{stroke:var(--ro)}
+.dialC{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.dialC b{font-size:56px;font-weight:600;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.audScale{display:flex;justify-content:space-between;gap:8px}
+.focus{padding-top:16px;border-top:1px solid var(--line)}
+.focus b{display:block;margin:8px 0 6px;font-size:18px;font-weight:600;letter-spacing:-.02em;line-height:1.3}
+.focus p{font-size:13.5px;line-height:1.6;color:var(--mut)}
+.seq{margin-top:12px}
+.seq li{display:flex;align-items:baseline;gap:10px;padding:8px 0;border-top:1px solid var(--hair);font-size:13px;line-height:1.5;color:var(--ink3)}
+.seq li span{flex:none}
+
+/* unit economics: baseline → lift */
+.simLow{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px}
+.simLow .wf{grid-column:auto}
+.wfR[data-k="aov"] i{background:rgba(52,211,153,.55)}
+.wfR[data-k="aov"] b{color:var(--em)}
+.ab{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;align-items:center;margin-top:18px}
+.abT{height:6px;border-radius:3px;background:rgba(255,255,255,.05)}
+.abT i{display:block;width:var(--w,50%);min-width:2px;height:100%;border-radius:inherit;background:#52525B;transition:width .4s var(--ez)}
+.abT[data-k="t"] i{background:#FAFAFA}
+
+/* engagement tracks: six dimensions under each header */
+.h2hCols[data-rows="7"]{grid-template-rows:repeat(7,auto)}
+.h2hCols[data-rows="7"] .plan{grid-row:span 7}
+
+/* compatibility: hairline spec grid */
+.grid6{display:grid;grid-template-columns:repeat(3,1fr);margin-top:14px;overflow:hidden}
+.grid6 .specRow{margin:0 0 -1px -1px;padding:22px 24px;border-bottom:1px solid var(--hair);border-left:1px solid var(--hair)}
+
+@media (max-width:1000px){
+  .stgBody{grid-template-columns:auto minmax(0,1fr)}
+  .stgKpis{grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .aud,.simLow{grid-template-columns:minmax(0,1fr)}
+  .score{position:static}
+  .grid6{grid-template-columns:1fr 1fr}
+}
+@media (max-width:720px){
+  .stg{padding:20px}
+  .stgBody{grid-template-columns:minmax(0,1fr);gap:28px;padding:28px 0}
+  .stgKpis{grid-template-columns:1fr 1fr}
+  .stgCap span:nth-child(2){display:none}
+  .phone{width:244px}
+  .pdp{font-size:8.5px}
+  .leaksTop{padding-inline:16px}
+  .lk{grid-template-columns:32px minmax(0,1fr) 36px;gap:6px 14px;align-items:start;padding:16px}
+  .lkW{grid-column:2;grid-row:2}
+  .swt{grid-column:3;grid-row:1;margin-top:6px}
+  .score{padding:20px}
+  .grid6{grid-template-columns:minmax(0,1fr)}
+  .grid6 .specRow{padding:18px 20px}
+}
+@media (prefers-reduced-motion:reduce){
+  .pin,.mt b,.mb i,.swt,.swt::after,.dial path,.abT i{transition:none}
+}
+  </style>
+  <noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+    <symbol id="i-cover" viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 12.5 9 5 9-5"/><path d="m3 17 9 5 9-5"/></symbol>
+    <symbol id="i-signal" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></symbol>
+    <symbol id="i-report" viewBox="0 0 24 24"><path d="M6 20v-9"/><path d="M12 20V5"/><path d="M18 20v-6"/><path d="M3 20h18"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.6 2.9 8.3 7 10 4.1-1.7 7-5.4 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 8h12l1 12H5L6 8Z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/></symbol>
+    <symbol id="i-split" viewBox="0 0 24 24"><path d="M3 12h5"/><path d="M8 12c4 0 4-6 8-6h5"/><path d="M8 12c4 0 4 6 8 6h5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.6v.4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="m8 5 7 7-7 7"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10.5h18"/><path d="M7 15h4"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.5"/><path d="M3 19c.6-3 3-4.5 6-4.5s5.4 1.5 6 4.5"/><path d="M16 5.6a3.5 3.5 0 0 1 0 6.8"/><path d="M18 14.8c1.7.6 2.7 2 3 4.2"/></symbol>
+  </defs></svg>
+<div class="page">
+  <div class="backdrop" aria-hidden="true"><i class="lattice"></i><i class="spot"></i></div>
+  <header class="nav">
+    <div class="navIn">
+      <a class="brand" href="/" aria-label="Milkyverse home"><i aria-hidden="true"></i>milkyverse</a>
+      <nav class="navLinks" aria-label="Main navigation">
+        <a href="/work/">Work</a><a href="/3d/">3D &amp; WebGL</a><a href="/ai/">AI</a><a href="/performance/">Performance</a><a href="/cro/" aria-current="page">CRO</a>
+      </nav>
+      <a class="btn btnP btnSm" href="mailto:arjun@milkyverse.co.in?subject=Shopify%20CRO%20Walkthrough">Request walkthrough</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <p class="status rv"><i class="dot" aria-hidden="true"></i>7-Day Shopify CRO Sprint · Mumbai</p>
+        <h1 class="h1 rv" style="--d:.05s"><span>Post-click conversion,</span> <span>engineered in seven days.</span></h1>
+        <p class="sub rv" style="--d:.1s">A fixed-scope sprint that rebuilds Shopify PDPs, bundle selectors, slide-cart upsells and prepaid nudges without breaking GoKwik, Shopflo, Razorpay Magic or Meta CAPI attribution.</p>
+        <div class="ctas rv" style="--d:.15s">
+          <a class="btn btnP" href="mailto:arjun@milkyverse.co.in?subject=Shopify%20CRO%20Screen%20Walkthrough">Request screen walkthrough →</a>
+          <a class="btn" href="#audit">Score your storefront</a>
+        </div>
+        <div class="rv" style="--d:.2s">
+          <div class="bento">
+            <div class="card">
+              <div class="cardTop label"><span>Modelled Conversion Lift</span><span>Illustrative</span></div>
+              <div class="kVal" data-o="inc">+₹4.4L</div>
+              <span class="delta" data-dl="hero" data-tone="up">+34.4% modelled monthly revenue vs baseline</span>
+              <div class="bars" aria-hidden="true"><i style="--h:36%"></i><i style="--h:46.7%"></i><i style="--h:57.3%"></i><i style="--h:68%"></i><i style="--h:78.7%"></i><i style="--h:89.3%"></i><i style="--h:100%"></i></div>
+              <div class="barsCap label" aria-hidden="true"><span>Baseline</span><span>Post-sprint</span></div>
+              <a class="cardLink" href="#simulator">Open the simulator ↓</a>
+            </div>
+            <div class="card">
+              <div class="cardTop label"><span>5-Leak Storefront Diagnostic</span><span data-sc="hero">48 / 100</span></div>
+              <div class="gRow"><span>Dead &amp; OOS Routes</span><span class="pill" data-lk="0" data-tone="bad">Flagged</span></div>
+              <div class="gRow"><span>Flat Single-SKU PDP</span><span class="pill" data-lk="1" data-tone="bad">Flagged</span></div>
+              <div class="gRow"><span>Unchecked COD RTO</span><span class="pill" data-lk="2">Not flagged</span></div>
+              <div class="gRow"><span>Bloated Mobile DOM</span><span class="pill" data-lk="3">Not flagged</span></div>
+              <div class="gRow"><span>Broken Attribution</span><span class="pill" data-lk="4">Not flagged</span></div>
+              <a class="cardLink" href="#audit">Score your storefront ↓</a>
+            </div>
+            <div class="card">
+              <div class="cardTop label"><span>Checkout &amp; CAPI Safety</span><span>Release gate</span></div>
+              <div class="gRow"><span>GoKwik Handoff</span><span class="pill" data-tone="ok">PASSED</span></div>
+              <div class="gRow"><span>Shopflo Handoff</span><span class="pill" data-tone="ok">PASSED</span></div>
+              <div class="gRow"><span>Razorpay Magic Handoff</span><span class="pill" data-tone="ok">PASSED</span></div>
+              <div class="gRow"><span>Meta Pixel + CAPI Dedup</span><span class="pill" data-tone="ok">VERIFIED</span></div>
+              <div class="gRow"><span>GA4 + UTM Parity</span><span class="pill" data-tone="ok">MATCHED</span></div>
+              <a class="cardLink" href="#compat">See the release gate ↓</a>
+            </div>
+          </div>
+        </div>
+        <div class="glance rv" style="--d:.25s" aria-label="At a glance">
+          <div><b>07</b><span>Days from leak audit to production release</span></div>
+          <div><b>05</b><span>Weighted leaks scored on the live storefront</span></div>
+          <div><b>04</b><span>Fixes engineered into the mobile money page</span></div>
+          <div><b>03</b><span>Checkout handoffs tested before every merge</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="stage" aria-labelledby="stage-h">
+      <div class="wrap">
+        <div class="secHead">
+          <div>
+            <p class="label rv">Mobile PDP · before / after</p>
+            <h2 id="stage-h" class="h2 rv">Drag from the leak to the fix.</h2>
+          </div>
+          <p class="note rv">One money page, five states. Scrub the screen or step through the sprint to see which leak each stage seals, and the modelled range it moves.</p>
+        </div>
+        <div class="rv">
+          <div class="panel stg" id="pdp-stage">
+            <div class="stgBar">
+              <div class="seg" role="group" aria-label="Jump to a sprint state">
+                <button type="button" data-stop="0" aria-pressed="false"><i>00</i>Baseline</button>
+                <button type="button" data-stop="25" aria-pressed="false"><i>01</i>Routing</button>
+                <button type="button" data-stop="50" aria-pressed="false"><i>02</i>Stack</button>
+                <button type="button" data-stop="75" aria-pressed="false"><i>03</i>Prepaid</button>
+                <button type="button" data-stop="100" aria-pressed="true"><i>04</i>Full sprint</button>
+              </div>
+              <span class="pill" data-stg="state" data-tone="ok">State · Full sprint</span>
+            </div>
+            <div class="stgBody">
+              <div class="stgDev">
+                <div class="phone">
+                  <div class="pdp">
+                    <div class="pl" data-k="b" aria-hidden="true">
+                      <div class="mUrl"><i></i>/collections/combo · 0 live</div>
+                      <div class="mHero"><span class="mTag">Sold out</span></div>
+                      <div class="mBody">
+                        <div class="mLine"></div>
+                        <div class="mLine" data-s></div>
+                        <div class="mSingle">Qty 1 · single unit only</div>
+                        <div class="mCod">Cash on delivery · default</div>
+                        <div class="mGhost">Add to cart — below fold</div>
+                      </div>
+                    </div>
+                    <div class="pl" data-k="a" aria-hidden="true">
+                      <div class="mUrl"><i></i>/products/signature-set</div>
+                      <div class="mHero"><span class="mTag">In stock · ships today</span></div>
+                      <div class="mBody">
+                        <div class="mLine"></div>
+                        <div class="mLine" data-s></div>
+                        <div class="mStack"><span>1 pc</span><span>2-pc stack</span><span data-pick>3-pc stack</span></div>
+                        <div class="mUpi"><i></i>Pay by UPI · prepaid benefit</div>
+                        <div class="mMile"><i></i></div>
+                        <div class="mAtc">Add stack to cart →</div>
+                      </div>
+                    </div>
+                    <div class="pdpDiv" aria-hidden="true"><span>↔</span></div>
+                    <span class="pin" data-on style="top:6%" aria-hidden="true">1</span>
+                    <span class="pin" data-on style="top:56%" aria-hidden="true">2</span>
+                    <span class="pin" data-on style="top:74%" aria-hidden="true">3</span>
+                    <span class="pin" data-on style="top:90%" aria-hidden="true">4</span>
+                  </div>
+                </div>
+                <span class="label">Drag the screen ↔</span>
+              </div>
+              <ul class="fixes">
+                <li class="fx" data-on><i class="tile">01</i><b>Live-SKU ad routing</b><span class="pill" data-tone="ok">Sealed</span><p>Every paid URL resolves to an in-stock hero PDP with OOS fallbacks.</p></li>
+                <li class="fx" data-on><i class="tile">02</i><b>Above-the-fold 1-tap stack</b><span class="pill" data-tone="ok">Sealed</span><p>Single-SKU vs. 2-piece &amp; 3-piece bundle selector rendered before first scroll.</p></li>
+                <li class="fx" data-on><i class="tile">03</i><b>Prepaid / UPI nudge</b><span class="pill" data-tone="ok">Sealed</span><p>Clear instant-benefit callout at the buy box shifting Cash-on-Delivery share toward UPI.</p></li>
+                <li class="fx" data-on><i class="tile">04</i><b>Slide-cart AOV ladder + event QA</b><span class="pill" data-tone="ok">Sealed</span><p>Zero-app drawer upsell + milestone bar preserving native GoKwik / Razorpay checkout speed.</p></li>
+              </ul>
+              <div class="stgKpis">
+                <div class="mt" style="--v:1"><span class="label">Mobile CVR lift</span><b>+20%</b><div class="mb" aria-hidden="true"><i></i></div></div>
+                <div class="mt" style="--v:1"><span class="label">Bundle AOV lift</span><b>+12%</b><div class="mb" aria-hidden="true"><i></i></div></div>
+                <div class="mt" style="--v:1"><span class="label">COD share</span><b>−8pp</b><div class="mb" aria-hidden="true"><i></i></div></div>
+                <div class="mt" style="--v:1"><span class="label">Leaks sealed</span><b>5 / 5</b><div class="mb" aria-hidden="true"><i></i></div></div>
+              </div>
+            </div>
+            <div class="stgScrub">
+              <div class="stgCap label"><span>← Baseline leak</span><span>Scrub to compare</span><span>Engineered →</span></div>
+              <div class="rgCtl" style="--f:1"><input id="pdp-slider" type="range" min="0" max="100" step="1" value="100" aria-label="Scrub from leaky PDP to engineered PDP" aria-valuetext="full sprint"><span class="rgTip" aria-hidden="true">Full sprint</span></div>
+              <p class="fine">Modelled directional ranges on the same assumptions as the unit-economics model below — not a client result. Product frame: OUTLWD storefront, shipped Milkyverse studio work.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="audit" aria-labelledby="leaks-h">
+      <div class="wrap">
+        <div class="secHead">
+          <div>
+            <p class="label rv">Live storefront audit · leakage scorer</p>
+            <h2 id="leaks-h" class="h2 rv">Five leaks draining paid social and Search ROAS.</h2>
+          </div>
+          <p class="note rv">Open your storefront on a phone and switch on every leak you recognise. The scorer weights each one and tells you where a sprint should start.</p>
+        </div>
+        <div class="rv">
+          <div class="aud">
+            <div class="panel leaks" role="group" aria-label="Storefront leak checklist">
+              <p class="cardTop label leaksTop"><span>Storefront leak checklist</span><span>Weight · 100 pts</span></p>
+              <label class="lk"><input type="checkbox" data-leak="0" checked><i class="tile">01</i><span class="lkC"><span class="label">Leak 01 · Routing</span><b>Dead &amp; OOS Routes</b><span>Paid ad links hitting empty collections or sold-out hero variants at the top of mobile feeds.</span></span><span class="label lkW">26 pts</span><i class="swt" aria-hidden="true"></i></label>
+              <label class="lk"><input type="checkbox" data-leak="1" checked><i class="tile">02</i><span class="lkC"><span class="label">Leak 02 · AOV</span><b>Flat Single-SKU PDP</b><span>Missing 1-tap stack builders or multi-pack selectors above the first fold, capping AOV.</span></span><span class="label lkW">22 pts</span><i class="swt" aria-hidden="true"></i></label>
+              <label class="lk"><input type="checkbox" data-leak="2"><i class="tile">03</i><span class="lkC"><span class="label">Leak 03 · Payment mix</span><b>Unchecked COD RTO</b><span>Buried UPI / prepaid incentives letting high-RTO Cash-on-Delivery erode net contribution.</span></span><span class="label lkW">20 pts</span><i class="swt" aria-hidden="true"></i></label>
+              <label class="lk"><input type="checkbox" data-leak="3"><i class="tile">04</i><span class="lkC"><span class="label">Leak 04 · Speed</span><b>Bloated Mobile DOM</b><span>Heavy third-party scripts stalling mobile paint and burying sticky Add-to-Cart bars.</span></span><span class="label lkW">16 pts</span><i class="swt" aria-hidden="true"></i></label>
+              <label class="lk"><input type="checkbox" data-leak="4"><i class="tile">05</i><span class="lkC"><span class="label">Leak 05 · Tracking</span><b>Broken Attribution</b><span>Unverified theme edits silently breaking GoKwik, Shopflo, or Meta CAPI purchase events.</span></span><span class="label lkW">16 pts</span><i class="swt" aria-hidden="true"></i></label>
+            </div>
+            <aside class="panel score" id="score" aria-label="Leakage score and recommended sprint focus">
+              <div class="cardTop label"><span>Est. conversion leakage index</span><span class="pill" data-sc="band" data-tone="warn">Material leakage</span></div>
+              <div class="dial" data-sev="mid" style="--sc:48">
+                <svg viewBox="0 0 200 200" aria-hidden="true"><path pathLength="100" d="M40.6 159.4A84 84 0 1 1 159.4 159.4"/><path data-k="f" pathLength="100" d="M40.6 159.4A84 84 0 1 1 159.4 159.4"/></svg>
+                <div class="dialC"><b data-sc="num">48</b><span class="label">/ 100</span></div>
+              </div>
+              <div class="audScale label" aria-hidden="true"><span>Sealed</span><span>Contained</span><span>Material</span><span>Critical</span></div>
+              <div class="focus">
+                <span class="label">Recommended sprint focus</span>
+                <b data-sc="focus">Paid-URL routing</b>
+                <p data-sc="text">Days 1–2 · Re-route every live ad URL to in-stock hero PDPs with OOS fallbacks.</p>
+                <ul class="seq" data-sc="seq"><li><span class="label">Then</span>Above-the-fold stack selector</li></ul>
+              </div>
+              <a class="btn btnP" data-sc="cta" href="mailto:arjun@milkyverse.co.in?subject=Storefront%20Leak%20Audit">Send this audit with your URL →</a>
+              <p class="fine">Illustrative weighting of recoverable post-click conversion at risk. We recalibrate every score against your live funnel on the screen walkthrough.</p>
+              <p class="sr" aria-live="polite" data-sc="live"></p>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="simulator" aria-labelledby="sim-h">
+      <div class="wrap">
+        <div class="secHead">
+          <div>
+            <p class="label rv">Unit-economics simulator</p>
+            <h2 id="sim-h" class="h2 rv">What the same clicks return once the money page converts.</h2>
+          </div>
+          <p class="note rv">Set the four inputs to an approximate storefront profile. The model holds traffic constant and shows what fixing mobile friction does to revenue, order value and COD exposure.</p>
+        </div>
+        <div class="rv">
+          <div class="sim">
+            <p class="simFlag label"><b><svg class="ico" aria-hidden="true"><use href="#i-info"></use></svg>Illustrative storefront economics — not a client result</b><span>Modelled · monthly · ₹</span></p>
+            <div class="panel simIn">
+              <div class="cardTop label"><span>Inputs</span><span>Drag or use ← → keys</span></div>
+              <div>
+                <div class="rgTop"><label for="r-spend">Monthly Ad Spend<small> · Meta + Google</small></label><output for="r-spend" data-eo="spend">₹10.0L</output></div>
+                <div class="rgCtl" style="--f:0.16666666666666666"><input id="r-spend" type="range" data-eco="spend" min="2" max="50" step="1" value="10" aria-label="Monthly Meta and Google ad spend in lakh rupees"><span class="rgTip" data-eo="spend" aria-hidden="true">₹10.0L</span></div>
+                <div class="rgScale label" aria-hidden="true"><span>₹2L</span><span>₹50L</span></div>
+              </div>
+              <div>
+                <div class="rgTop"><label for="r-cvr">Mobile Storefront CVR<small> · current</small></label><output for="r-cvr" data-eo="cvr">1.6%</output></div>
+                <div class="rgCtl" style="--f:0.2962962962962963"><input id="r-cvr" type="range" data-eco="cvr" min="0.8" max="3.5" step="0.1" value="1.6" aria-label="Current mobile storefront conversion rate, percent"><span class="rgTip" data-eo="cvr" aria-hidden="true">1.6%</span></div>
+                <div class="rgScale label" aria-hidden="true"><span>0.8%</span><span>3.5%</span></div>
+              </div>
+              <div>
+                <div class="rgTop"><label for="r-aov">Average Order Value<small> · current</small></label><output for="r-aov" data-eo="aov">₹1,450</output></div>
+                <div class="rgCtl" style="--f:0.22727272727272727"><input id="r-aov" type="range" data-eco="aov" min="700" max="4000" step="50" value="1450" aria-label="Current average order value in rupees"><span class="rgTip" data-eo="aov" aria-hidden="true">₹1,450</span></div>
+                <div class="rgScale label" aria-hidden="true"><span>₹700</span><span>₹4,000</span></div>
+              </div>
+              <div>
+                <div class="rgTop"><label for="r-cod">COD Order Share<small> · current</small></label><output for="r-cod" data-eo="cod">68%</output></div>
+                <div class="rgCtl" style="--f:0.7166666666666667"><input id="r-cod" type="range" data-eco="cod" min="25" max="85" step="1" value="68" aria-label="Current COD share of orders, percent"><span class="rgTip" data-eo="cod" aria-hidden="true">68%</span></div>
+                <div class="rgScale label" aria-hidden="true"><span>25%</span><span>85%</span></div>
+              </div>
+              <p class="simFine">Illustrative inputs, not a client result. The model assumes a +20% relative CVR lift, +12% AOV via 1-tap bundles and an 8-point shift from COD to prepaid, at an illustrative ₹18 cost per click. Outcomes vary by category and traffic quality.</p>
+            </div>
+            <div class="simOut">
+              <div class="panel kpi kpiWide">
+                <div class="cardTop label"><span>Est. incremental revenue · modelled monthly</span><span class="live"><i class="dot"></i>Live</span></div>
+                <div class="kpiRow"><span class="kpiN" data-o="inc">+₹4.4L</span><div class="dlts"><span class="delta" data-dl="inc" data-tone="up">+34.4% on baseline</span></div></div>
+                <div class="spk" data-spk style="--x:29.6%;--y:60%" aria-hidden="true"><svg viewBox="0 0 100 40" preserveAspectRatio="none"><path data-k="a"></path><path data-k="q"></path><path data-k="l"></path></svg><i></i></div>
+                <span class="label">Post-sprint vs baseline (dashed) · across current CVR 0.8–3.5%</span>
+                <p>Compound gain from mobile CVR and the above-fold bundle AOV ladder, against a <span data-o="base">₹12.9L</span> modelled baseline.</p>
+              </div>
+              <div class="panel kpi">
+                <div class="cardTop label"><span>Modelled target CVR</span></div>
+                <span class="kpiM" data-o="nc">1.92%</span>
+                <div class="dlts"><span class="delta" data-dl="cvr" data-tone="up">+0.32pp vs 1.6%</span></div>
+                <div class="ab" aria-hidden="true"><span class="label">Now</span><div class="abT"><i data-ab="cvr0" style="--w:38.1%"></i></div><span class="label">Target</span><div class="abT" data-k="t"><i data-ab="cvr1" style="--w:45.7%"></i></div></div>
+                <p>Cleaner ad-to-collection routing with zero empty or OOS landing stalls.</p>
+              </div>
+              <div class="panel kpi">
+                <div class="cardTop label"><span>Modelled target AOV</span></div>
+                <span class="kpiM" data-o="na">₹1,624</span>
+                <div class="dlts"><span class="delta" data-dl="aov" data-tone="up">+₹174 vs ₹1,450</span></div>
+                <div class="ab" aria-hidden="true"><span class="label">Now</span><div class="abT"><i data-ab="aov0" style="--w:32.4%"></i></div><span class="label">Target</span><div class="abT" data-k="t"><i data-ab="aov1" style="--w:36.3%"></i></div></div>
+                <p>Driven by native Liquid stack selectors and zero-bloat cart drawer upsells.</p>
+              </div>
+            </div>
+            <div class="simLow">
+              <div class="panel wf">
+                <div class="cardTop label"><span>Baseline → CVR lift → AOV lift → Post-sprint</span><span class="delta" data-dl="wf" data-tone="up">+₹4.4L a month</span></div>
+                <div class="wfR" data-k="today"><span>Baseline revenue</span><div class="wfT"><i data-wf="base" style="--l:0%;--w:74.4%"></i></div><b><span data-o="base">₹12.9L</span></b></div>
+                <div class="wfR" data-k="rec"><span>CVR lift</span><div class="wfT"><i data-wf="cvr" style="--l:74.4%;--w:14.9%"></i></div><b><span data-o="lift">+₹2.6L</span></b></div>
+                <div class="wfR" data-k="aov"><span>Bundle AOV lift</span><div class="wfT"><i data-wf="aov" style="--l:89.3%;--w:10.7%"></i></div><b><span data-o="aovLift">+₹1.9L</span></b></div>
+                <div class="wfR" data-k="paced"><span>Post-sprint revenue</span><div class="wfT"><i></i></div><b><span data-o="mod">₹17.3L</span></b></div>
+                <div class="wfR" aria-hidden="true"><span></span><div class="wfAx label"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100% of post-sprint</span></div><b></b></div>
+              </div>
+              <div class="panel kpi">
+                <div class="cardTop label"><span>Protected RTO margin</span></div>
+                <span class="kpiM"><span data-o="rto">₹14K</span><small>/ MO</small></span>
+                <div class="dlts"><span class="delta" data-dl="cod" data-tone="up">COD 68% → 60% of orders</span></div>
+                <div class="ab" aria-hidden="true"><span class="label">COD now</span><div class="abT"><i data-ab="cod0" style="--w:68%"></i></div><span class="label">Post-sprint</span><div class="abT" data-k="t"><i data-ab="cod1" style="--w:60%"></i></div></div>
+                <p>Forward and reverse shipping saved by shifting COD orders to prepaid UPI.</p>
+              </div>
+            </div>
+            <p class="sr" aria-live="polite" id="sim-sr">Modelled incremental revenue ₹4.4L a month; target CVR 1.92%, target AOV ₹1,624, protected RTO margin ₹14K a month.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="sprint" aria-labelledby="sprint-h">
+      <div class="wrap">
+        <div class="secHead">
+          <div>
+            <p class="label rv">7-day sprint cadence</p>
+            <h2 id="sprint-h" class="h2 rv">Shipped into production without stalling active campaigns.</h2>
+          </div>
+          <p class="note rv">Three phases across seven days. Each closes on a deliverable you can open on a phone, and live theme traffic is untouched until the final merge.</p>
+        </div>
+        <div class="rv">
+          <div class="seg" role="tablist" aria-label="7-day sprint cadence">
+            <button role="tab" type="button" id="cad-t0" aria-controls="cad-p0" aria-selected="true" tabindex="0"><i>Days 1–2</i>Leak Audit &amp; Wireframe</button>
+            <button role="tab" type="button" id="cad-t1" aria-controls="cad-p1" aria-selected="false" tabindex="-1"><i>Days 3–5</i>Liquid &amp; Cart Build</button>
+            <button role="tab" type="button" id="cad-t2" aria-controls="cad-p2" aria-selected="false" tabindex="-1"><i>Days 6–7</i>Tracking QA &amp; Ship</button>
+          </div>
+          <div class="panel cad fade" role="tabpanel" id="cad-p0" aria-labelledby="cad-t0">
+            <div class="cadMain">
+              <span class="label">Days 1–2 · Diagnostic &amp; Architecture</span>
+              <h3>Map every drop-off across live ad URLs before writing a line of code.</h3>
+              <ul>
+                <li><i class="tile">01</i><span class="pill">ROUTES</span><p>Audit top paid landing URLs, empty collections, and out-of-stock hero SKUs.</p></li>
+                <li><i class="tile">02</i><span class="pill">BENCHMARK</span><p>Benchmark mobile first-screen height, sticky buy box, and prepaid visibility.</p></li>
+                <li><i class="tile">03</i><span class="pill">WIREFRAME</span><p>Lock mobile wireframe for the primary money PDP and slide-cart drawer.</p></li>
+              </ul>
+            </div>
+            <div class="cadD">
+              <span class="pill" data-tone="ok">Deliverable</span>
+              <span class="label">Days 1–2 close with</span>
+              <b>Live URL Diagnostic + Approved Mobile Figma Spec</b>
+              <p>Zero disruption to live Shopify theme traffic while design and Liquid section specs lock.</p>
+            </div>
+          </div>
+          <div class="panel cad fade" role="tabpanel" id="cad-p1" aria-labelledby="cad-t1" hidden>
+            <div class="cadMain">
+              <span class="label">Days 3–5 · Liquid &amp; Cart Engineering</span>
+              <h3>Build native sections inside a staging theme without heavy app bloat.</h3>
+              <ul>
+                <li><i class="tile">01</i><span class="pill">STACK</span><p>Ship 1-tap stack / volume bundle selectors directly inside the above-the-fold buy box.</p></li>
+                <li><i class="tile">02</i><span class="pill">CART</span><p>Build slide-out cart drawer with dynamic AOV milestone and 1-click add-ons.</p></li>
+                <li><i class="tile">03</i><span class="pill">PREPAID</span><p>Wire clear UPI / prepaid framing alongside clean variant and swatch switching.</p></li>
+              </ul>
+            </div>
+            <div class="cadD">
+              <span class="pill" data-tone="ok">Deliverable</span>
+              <span class="label">Days 3–5 close with</span>
+              <b>Interactive Staging Theme Preview on Live Catalog SKUs</b>
+              <p>Test every mobile viewport and checkout trigger in a preview link before production merge.</p>
+            </div>
+          </div>
+          <div class="panel cad fade" role="tabpanel" id="cad-p2" aria-labelledby="cad-t2" hidden>
+            <div class="cadMain">
+              <span class="label">Days 6–7 · Attribution QA &amp; Ship</span>
+              <h3>Verify CAPI, UTMs, and third-party checkouts before pushing live.</h3>
+              <ul>
+                <li><i class="tile">01</i><span class="pill">EVENTS</span><p>End-to-end event QA across Meta Pixel + CAPI deduplication and GA4 funnels.</p></li>
+                <li><i class="tile">02</i><span class="pill">CHECKOUT</span><p>Test GoKwik, Shopflo, and Razorpay Magic handoffs across mobile iOS and Android.</p></li>
+                <li><i class="tile">03</i><span class="pill">RELEASE</span><p>Merge cleanly into live theme and benchmark post-release mobile speed.</p></li>
+              </ul>
+            </div>
+            <div class="cadD">
+              <span class="pill" data-tone="ok">Deliverable</span>
+              <span class="label">Days 6–7 close with</span>
+              <b>Production Release + Post-Merge Attribution Sign-Off</b>
+              <p>Shipped into live paid traffic with documented speed and tracking verification.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="tracks" aria-labelledby="tracks-h">
+      <div class="wrap">
+        <div class="secHead">
+          <div>
+            <p class="label rv">Engagement tracks</p>
+            <h2 id="tracks-h" class="h2 rv">Two ways to deploy our Mumbai studio into your funnel.</h2>
+          </div>
+          <p class="note rv">The same seven-day build, engaged two ways: directly with a brand’s growth team, or behind a performance or creative agency whose winning ads need the client’s store to convert. Scope is fixed after the screen walkthrough; commercials are shared after the brief.</p>
+        </div>
+        <div class="rv">
+          <div class="h2h" id="h2h" data-sel="0" role="group" aria-label="White-label and referral CRO pod for agencies compared with the 7-day money-page CRO sprint for brands">
+            <div class="h2hBar">
+              <span class="label">Head-to-head · 6 dimensions</span>
+              <div class="seg" role="group" aria-label="Comparison view">
+                <button type="button" aria-pressed="true"><span class="segD">Side-by-side</span><span class="segM">Agency pod</span></button>
+                <button type="button" aria-pressed="false"><span class="segD">Focus sprint</span><span class="segM">Brand sprint</span></button>
+              </div>
+            </div>
+            <div class="h2hCols" data-rows="7">
+              <article class="plan" data-side="a" aria-label="Track A: white-label and referral CRO pod for agencies">
+                <header class="planH">
+                  <div class="planTop"><span class="label">Track A · Agencies</span><span class="pill">White-label</span></div>
+                  <b>White-Label &amp; Referral CRO Pod</b>
+                  <p>For performance and creative agencies.</p>
+                </header>
+                <div class="h2hRow" data-i="0"><i class="tile"><svg class="ico" aria-hidden="true"><use href="#i-users"></use></svg></i><span class="label">Built for</span><p>Media buyers whose winning Meta and Google creatives stall on client stores.</p><svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg></div>
+                <div class="h2hRow" data-i="1"><i class="tile"><svg class="ico" aria-hidden="true"><use href="#i-cover"></use></svg></i><span class="label">What ships</span><p>Leaky client PDPs and mobile checkout UX fixed in 7 days, without touching ad accounts.</p><svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg></div>
+                <div class="h2hRow" data-i="2"><i class="tile"><svg class="ico" aria-hidden="true"><use href="#i-card"></use></svg></i><span class="label">Checkout &amp; prepaid</span><p>The client’s GoKwik, Shopflo or Razorpay Magic setup stays in place; storefront handoffs into it are re-tested.</p><svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg></div>
+                <div class="h2hRow" data-i="3"><i class="tile"><svg class="ico" aria-hidden="true"><use href="#i-signal"></use></svg></i><span class="label">Attribution</span><p>Clean attribution parity verified across Meta Pixel, CAPI and GA4 on every release.</p><svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg></div>
+                <div class="h2hRow" data-i="4"><i class="tile"><svg class="ico" aria-hidden="true"><use href="#i-split"></use></svg></i><span class="label">Engagement</span><p>Structured either silently under your agency banner or on clean referral terms. Commercials shared post-brief.</p><svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg></div>
+                <div class="h2hRow" data-i="5"><i class="tile"><svg class="ico" aria-hidden="true"><use href="#i-shield"></use></svg></i><span class="label">Agency alignment</span><p>Higher client store conversion protects blended MER and the client relationships your agency already holds.</p><svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg></div>
+              </article>
+              <article class="plan" data-side="b" aria-label="Track B: 7-day money-page CRO sprint for D2C brands">
+                <header class="planH">
+                  <div class="planTop"><span class="label">Track B · D2C brands</span><span class="pill" data-tone="rec">Recommended</span></div>
+                  <b>7-Day Money-Page CRO Sprint</b>
+                  <p>For D2C brands and growth teams.</p>
+                </header>
+                <div class="h2hRow" data-i="0"><i class="tile"><svg class="ico" aria-hidden="true"><use href="#i-users"></use></svg></i><span class="label">Built for</span><p>D2C brands and growth teams sending paid traffic to Shopify product pages.</p><svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg></div>
+                <div class="h2hRow" data-i="1"><i class="tile"><svg class="ico" aria-hidden="true"><use href="#i-cover"></use></svg></i><span class="label">What ships</span><p>Mobile-first rebuild of your top paid-traffic PDPs above the fold, with a native Liquid bundle / stack AOV selector and zero-bloat slide-cart upsells.</p><svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg></div>
+                <div class="h2hRow" data-i="2"><i class="tile"><svg class="ico" aria-hidden="true"><use href="#i-card"></use></svg></i><span class="label">Checkout &amp; prepaid</span><p>Clear prepaid and UPI incentives integrated cleanly across the buy box and drawer.</p><svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg></div>
+                <div class="h2hRow" data-i="3"><i class="tile"><svg class="ico" aria-hidden="true"><use href="#i-signal"></use></svg></i><span class="label">Attribution</span><p>Dead-route cleanup plus full GoKwik, Shopflo, Razorpay Magic and Meta CAPI QA.</p><svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg></div>
+                <div class="h2hRow" data-i="4"><i class="tile"><svg class="ico" aria-hidden="true"><use href="#i-split"></use></svg></i><span class="label">Engagement</span><p>Fixed-scope deployment, scoped after the screen walkthrough of your live funnel.</p><svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg></div>
+                <div class="h2hRow" data-i="5"><i class="tile"><svg class="ico" aria-hidden="true"><use href="#i-shield"></use></svg></i><span class="label">Release standard</span><p>Verified against baseline mobile speed, checkout handoff and pixel purchase parity prior to live merge.</p><svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg></div>
+              </article>
+            </div>
+            <div class="sums">
+              <div class="sum"><span class="label">Delivery window</span><span class="sumV"><span>Audit</span><i>→</i><b>Live in 7 days</b></span></div>
+              <div class="sum"><span class="label">Build surface</span><span class="sumV"><span>Staging theme</span><i>→</i><b>Live theme</b></span></div>
+              <div class="sum"><span class="label">Release gate</span><span class="sumV"><span>Checkout</span><i>+</i><b>Pixel parity</b></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="compat" aria-labelledby="compat-h">
+      <div class="wrap">
+        <div class="split">
+          <div>
+            <p class="label rv">Compatibility · release gate</p>
+            <h2 id="compat-h" class="h2 rv">Nothing merges until checkout and tracking hold.</h2>
+            <p class="body rv" style="--d:.1s">The sprint is built as native Shopify Liquid inside a staging theme, so the checkout and attribution stack you already run stays exactly where it is. Every release clears the same gate, in the same order, before it reaches live paid traffic.</p>
+          </div>
+          <div class="rv" style="--d:.15s">
+            <div class="panel cmd" id="gate-run" style="--pg:1">
+              <div class="cmdBar"><span><svg class="ico" aria-hidden="true"><use href="#i-chev"></use></svg><span><b>run</b> release-gate</span></span><span class="pill">Illustrative</span></div>
+              <div class="cmdCols label" aria-hidden="true"><span>Day</span><span>Gate</span><span>Check</span><span>Status</span></div>
+              <div role="img" aria-label="Illustrative release gate: paid routes cleared, mobile speed benchmarked, checkout handoffs passed, pixel and CAPI events verified, GA4 and UTMs matched, then the staging theme merged live.">
+                <div class="cmdRow" data-live><time>DAY 6</time><b>ROUTE</b><p>Paid landing URLs resolve to in-stock hero PDPs · OOS fallbacks</p><span class="pill" data-tone="ok">CLEAR</span></div>
+                <div class="cmdRow" data-live><time>DAY 6</time><b>SPEED</b><p>Mobile payload benchmarked against the pre-sprint baseline</p><span class="pill" data-tone="ok">BENCHMARKED</span></div>
+                <div class="cmdRow" data-live data-hold><time>DAY 6</time><b>CHKOUT</b><p>GoKwik · Shopflo · Razorpay Magic handoffs on iOS + Android</p><span class="pill" data-tone="ok">PASSED</span></div>
+                <div class="cmdRow" data-live><time>DAY 7</time><b>PIXEL</b><p>Meta Pixel + CAPI purchase events deduplicated</p><span class="pill" data-tone="ok">VERIFIED</span></div>
+                <div class="cmdRow" data-live><time>DAY 7</time><b>GA4</b><p>Funnel events and UTMs reconciled on the release build</p><span class="pill" data-tone="ok">MATCHED</span></div>
+                <div class="cmdRow" data-live><time>DAY 7</time><b>MERGE</b><p>Staging theme merged into the live theme</p><span class="pill" data-tone="rec">SHIPPED</span></div>
+              </div>
+              <div class="cmdFoot label"><span data-loop="stat">Status · Release cleared</span><span data-loop="ct">6/6 gates</span><button type="button" data-loop="replay">REPLAY ↻</button></div>
+            </div>
+          </div>
+        </div>
+        <div class="rv">
+          <div class="panel grid6">
+            <div class="specRow"><i class="tile"><svg class="ico" aria-hidden="true"><use href="#i-bag"></use></svg></i><b>Shopify + Liquid</b><p>Native Liquid sections and a zero-app cart drawer, built in a staging theme against live catalogue SKUs.</p></div>
+            <div class="specRow"><i class="tile"><svg class="ico" aria-hidden="true"><use href="#i-card"></use></svg></i><b>GoKwik</b><p>Checkout handoff tested from the buy box and the cart drawer on iOS and Android before merge.</p></div>
+            <div class="specRow"><i class="tile"><svg class="ico" aria-hidden="true"><use href="#i-card"></use></svg></i><b>Shopflo</b><p>The existing checkout configuration is left in place; every storefront trigger into it is verified.</p></div>
+            <div class="specRow"><i class="tile"><svg class="ico" aria-hidden="true"><use href="#i-card"></use></svg></i><b>Razorpay Magic</b><p>Native one-tap checkout speed is preserved, and the handoff is re-tested on the release build.</p></div>
+            <div class="specRow"><i class="tile"><svg class="ico" aria-hidden="true"><use href="#i-signal"></use></svg></i><b>Meta Pixel + CAPI</b><p>Browser and server purchase events are checked for deduplication, so each order is counted once.</p></div>
+            <div class="specRow"><i class="tile"><svg class="ico" aria-hidden="true"><use href="#i-report"></use></svg></i><b>GA4 + UTMs</b><p>Funnel events and UTM parameters are verified end to end before and after the merge.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="work" aria-labelledby="wk-h">
+      <div class="wrap">
+        <div class="secHead">
+          <div>
+            <p class="label rv">Shipped work · design and build: Milkyverse</p>
+            <h2 id="wk-h" class="h2 rv">Selected conversion and commerce builds.</h2>
+          </div>
+          <p class="note rv">Four studio builds across commerce, bookings, sports and events. Each is shown as it ships on a phone, where most paid clicks arrive.</p>
+        </div>
+        <div class="works">
+          <article class="panel work rv" style="--d:0.00s">
+            <div class="workTop label"><span>01 / 04</span><span>D2C JEWELLERY</span></div>
+            <figure class="shot"><img src="/work/web/outlwd/mobile.jpg" alt="OUTLWD mobile storefront, first screen" width="780" height="1688" loading="eager" decoding="sync"></figure>
+            <h3>OUTLWD</h3>
+            <p>A men’s jewellery store on Shopify at outlwd.in: art direction, e-commerce design and Liquid development, built mobile-first.</p>
+            <dl>
+              <div><dt>Surface</dt><dd>Mobile storefront + PDP</dd></div>
+              <div><dt>Stack</dt><dd>Shopify · Liquid</dd></div>
+              <div><dt>Built in</dt><dd>Stack builder · one-tap checkout</dd></div>
+            </dl>
+            <a href="/work/outlwd/">Case study →</a>
+          </article>
+          <article class="panel work rv" style="--d:0.06s">
+            <div class="workTop label"><span>02 / 04</span><span>COMBAT SPORTS</span></div>
+            <figure class="shot"><img src="/work/web/flowing-tiger/mobile.jpg" alt="Flowing Tiger MMA mobile website, first screen" width="780" height="1688" loading="eager" decoding="sync"></figure>
+            <h3>Flowing Tiger MMA</h3>
+            <p>A motion-led website for a Mumbai MMA gym, with a direct trial-booking path and a staff desk for members and enquiries.</p>
+            <dl>
+              <div><dt>Surface</dt><dd>Website + members desk</dd></div>
+              <div><dt>Funnel</dt><dd>Direct trial booking</dd></div>
+              <div><dt>Built in</dt><dd>Enquiry tracking · dues reminders</dd></div>
+            </dl>
+            <a href="/work/flowing-tiger/">Case study →</a>
+          </article>
+          <article class="panel work rv" style="--d:0.12s">
+            <div class="workTop label"><span>03 / 04</span><span>SPORTS PLATFORM</span></div>
+            <figure class="shot"><img src="/work/web/oddzy/mobile.jpg" alt="Oddzy mobile website, first screen" width="780" height="1688" loading="eager" decoding="sync"></figure>
+            <h3>Oddzy</h3>
+            <p>Football, cricket and UFC forecasts on the web and iPhone, designed and engineered end to end as a fast mobile product.</p>
+            <dl>
+              <div><dt>Surface</dt><dd>Web + iPhone app</dd></div>
+              <div><dt>Funnel</dt><dd>Sign-in to daily forecasts</dd></div>
+              <div><dt>Built in</dt><dd>Live fixtures · model probabilities</dd></div>
+            </dl>
+            <a href="/work/oddzy/">Case study →</a>
+          </article>
+          <article class="panel work rv" style="--d:0.18s">
+            <div class="workTop label"><span>04 / 04</span><span>LIVE EVENTS</span></div>
+            <figure class="shot"><img src="/work/web/signature-xperience/mobile.jpg" alt="Signature Xperience mobile website, first screen" width="780" height="1688" loading="eager" decoding="sync"></figure>
+            <h3>Signature Xperience</h3>
+            <p>A cinematic website for a live-event special-effects company, with real event footage and a direct path from inspiration to enquiry.</p>
+            <dl>
+              <div><dt>Surface</dt><dd>Editorial showcase</dd></div>
+              <div><dt>Funnel</dt><dd>Direct enquiry</dd></div>
+              <div><dt>Built in</dt><dd>Effects showcase · event film</dd></div>
+            </dl>
+            <a href="/work/signature-xperience/">Case study →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="questions" aria-labelledby="faq-h">
+      <div class="wrap faqWrap">
+        <div>
+          <p class="label rv">Questions we get first</p>
+          <h2 id="faq-h" class="h2 rv">Asked before every sprint starts.</h2>
+          <p class="body rv">Milkyverse is an independent, founder-led studio in Mumbai. The people who walk through your storefront are the people who build and ship the sprint.</p>
+        </div>
+        <div class="faq rv">
+          <details open>
+            <summary><span class="label">01</span><b>Will this break GoKwik, Shopflo or Razorpay Magic checkout?</b><i aria-hidden="true"></i></summary>
+            <p>No. The sprint changes the storefront that leads into checkout, not the checkout itself. Sections are built as native Liquid in a staging theme, your existing checkout configuration stays in place, and the handoffs from the buy box and cart drawer are tested on iOS and Android before anything merges.</p>
+          </details>
+          <details>
+            <summary><span class="label">02</span><b>Does it affect Meta Pixel or CAPI attribution?</b><i aria-hidden="true"></i></summary>
+            <p>Protecting it is part of the release gate. Days 6–7 run end-to-end event QA across Meta Pixel and CAPI deduplication, GA4 funnels and UTMs, and purchase events are checked for parity before and after the merge. A release that changes what the pixel reports does not ship.</p>
+          </details>
+          <details>
+            <summary><span class="label">03</span><b>What do you need from us on Day 1?</b><i aria-hidden="true"></i></summary>
+            <p>Collaborator access to the Shopify store so a staging theme can be created, the paid landing URLs that carry the most traffic, read access to GA4 and Meta Events Manager where available, and one person who can approve the mobile wireframe by the end of Day 2. No ad account access is required.</p>
+          </details>
+          <details>
+            <summary><span class="label">04</span><b>Will live campaigns be interrupted during the build?</b><i aria-hidden="true"></i></summary>
+            <p>No. Design and Liquid work happen in a staging theme and are reviewed through a preview link on live catalogue SKUs. The live theme carries your paid traffic unchanged until the Day 6–7 merge, which follows the tracking and checkout checks.</p>
+          </details>
+          <details>
+            <summary><span class="label">05</span><b>How is this different from your Performance Marketing work?</b><i aria-hidden="true"></i></summary>
+            <p>The CRO Sprint is a fixed-scope, seven-day build on the post-click storefront: the product page, the cart and the route into checkout. The <a href="/performance/">Performance Marketing Studio</a> is the ongoing pod that runs Meta and Google Ads, creative and server-side signal. The sprint can run on its own, alongside your existing media team or agency, or as the post-click layer inside that pod.</p>
+          </details>
+          <details>
+            <summary><span class="label">06</span><b>Are the scorer and simulator figures a forecast?</b><i aria-hidden="true"></i></summary>
+            <p>No. Both are illustrative models that use stated assumptions, and neither is a client result. On the screen walkthrough the assumptions are recalibrated against your live funnel before any scope is proposed.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="close">
+      <div class="wrap">
+        <div class="closeCard rv">
+          <p class="label">Start with a live URL</p>
+          <h2 class="h2">Send the URL. See the leaks.</h2>
+          <p>Send a live storefront URL for a screen walkthrough. We review mobile routing, bundle hierarchy, checkout speed and tracking health directly against your live funnel before proposing scope.</p>
+          <div class="ctas">
+            <a class="btn btnP" href="mailto:arjun@milkyverse.co.in?subject=Storefront%20CRO%20Walkthrough">arjun@milkyverse.co.in →</a>
+            <a class="btn" href="/performance/">Performance Marketing Studio →</a>
+            <a class="btn" href="/3d/">3D &amp; CGI creative →</a>
+          </div>
+          <p class="label">Mumbai · Shopify conversion engineering</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap label foot">
+    <span>Milkyverse · Mumbai · Conversion Engineering</span>
+    <span><a href="/">Back to studio</a> · <a href="/performance/">Performance Marketing</a> · <a href="mailto:arjun@milkyverse.co.in">arjun@milkyverse.co.in</a></span>
+  </footer>
+</div>
+  <script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $$ = function(s, r){ return [].slice.call((r || document).querySelectorAll(s)); };
+  var flag = function(el, name, on){ if(on) el.setAttribute(name, ''); else el.removeAttribute(name); };
+
+  // reveal: anything that cannot be observed is simply shown
+  try{
+    var rvs = $$('.rv'), show = function(el){ el.setAttribute('data-in', ''); };
+    if(!('IntersectionObserver' in window)){ rvs.forEach(show); }
+    else{
+      var io = new IntersectionObserver(function(es){
+        es.forEach(function(en){ if(en.isIntersecting){ show(en.target); io.unobserve(en.target); } });
+      }, {threshold:.08, rootMargin:'0px 0px -6% 0px'});
+      rvs.forEach(function(el){ io.observe(el); });
+      // anything already scrolled past (anchor jumps, restored scroll) is shown outright
+      var sweep = function(){ rvs.forEach(function(el){ if(!el.hasAttribute('data-in') && el.getBoundingClientRect().bottom < 0){ show(el); io.unobserve(el); } }); };
+      sweep();
+      addEventListener('hashchange', function(){ setTimeout(sweep, 60); });
+    }
+  }catch(err){ $$('.rv').forEach(function(el){ el.setAttribute('data-in', ''); }); }
+
+  // mobile PDP split-scrub: p runs 0 (baseline leak) to 100 (full sprint), with a stop every 25
+  (function(){
+    var root = document.getElementById('pdp-stage'), screen = root.querySelector('.pdp'), slider = document.getElementById('pdp-slider');
+    var tabs = $$('.seg button', root), pins = $$('.pin', root), rows = $$('.fx', root), tiles = $$('.mt', root);
+    var state = root.querySelector('[data-stg="state"]'), tip = root.querySelector('.rgTip');
+    var NAMES = ['Baseline', 'Routing', 'Stack', 'Prepaid', 'Full sprint'];
+    var STATES = ['Baseline leak', 'Routing fixed', 'Stack live', 'Prepaid live', 'Full sprint'];
+    var CVR = [0, 8, 13, 16, 20], AOV = [0, 0, 9, 10, 12], COD = [0, 0, 0, 6, 8], SEALED = [0, 1, 2, 3, 5];
+    var LEAKY = [
+      ['Dead ad collection route', 'Ad clicks land on empty /combo URLs or OOS top variants.'],
+      ['Flat single-SKU buy box', 'No bundle ladder above first scroll; single-unit AOV ceiling.'],
+      ['Buried prepaid incentive', 'Generic checkout defaults drive high COD share.'],
+      ['No drawer lift · unverified events', 'No cart upsell, and theme edits ship without purchase-event QA.']
+    ];
+    var FIXED = [
+      ['Live-SKU ad routing', 'Every paid URL resolves to an in-stock hero PDP with OOS fallbacks.'],
+      ['Above-the-fold 1-tap stack', 'Single-SKU vs. 2-piece & 3-piece bundle selector rendered before first scroll.'],
+      ['Prepaid / UPI nudge', 'Clear instant-benefit callout at the buy box shifting Cash-on-Delivery share toward UPI.'],
+      ['Slide-cart AOV ladder + event QA', 'Zero-app drawer upsell + milestone bar preserving native GoKwik / Razorpay checkout speed.']
+    ];
+    function at(curve, p){ var i = Math.min(3, Math.floor(p / 25)); return Math.round(curve[i] + (curve[i + 1] - curve[i]) * (p - i * 25) / 25); }
+    var shown = -1, raf = 0, dragging = false;
+    function set(p){
+      p = Math.max(0, Math.min(100, Math.round(p)));
+      root.style.setProperty('--p', p);
+      slider.parentNode.style.setProperty('--f', p / 100);
+      if(Number(slider.value) !== p) slider.value = p;
+      var step = Math.floor(p / 25), cvr = at(CVR, p), aov = at(AOV, p), cod = at(COD, p);
+      [[cvr, 20, '+' + cvr + '%'], [aov, 12, '+' + aov + '%'], [cod, 8, (cod ? '−' : '') + cod + 'pp'], [SEALED[step], 5, SEALED[step] + ' / 5']].forEach(function(m, i){
+        tiles[i].querySelector('b').textContent = m[2];
+        tiles[i].style.setProperty('--v', m[0] / m[1]);
+        flag(tiles[i], 'data-zero', !m[0]);
+      });
+      if(step === shown) return;
+      shown = step;
+      state.textContent = 'State · ' + STATES[step];
+      state.setAttribute('data-tone', step === 0 ? 'bad' : step === 4 ? 'ok' : 'warn');
+      slider.setAttribute('aria-valuetext', STATES[step].toLowerCase());
+      tip.textContent = NAMES[step];
+      tabs.forEach(function(b, i){ b.setAttribute('aria-pressed', i === step); });
+      rows.forEach(function(r, i){
+        var on = step > i, copy = (on ? FIXED : LEAKY)[i], pill = r.querySelector('.pill');
+        flag(r, 'data-on', on); flag(pins[i], 'data-on', on);
+        r.querySelector('b').textContent = copy[0];
+        r.querySelector('p').textContent = copy[1];
+        pill.textContent = on ? 'Sealed' : 'Leak';
+        pill.setAttribute('data-tone', on ? 'ok' : 'bad');
+      });
+    }
+    function travel(to){
+      cancelAnimationFrame(raf);
+      if(reduce) return set(to);
+      var from = Number(slider.value), t0 = performance.now();
+      (function tick(now){
+        var k = Math.min(1, Math.max(0, (now - t0) / 420));
+        set(from + (to - from) * (1 - Math.pow(1 - k, 3)));
+        if(k < 1) raf = requestAnimationFrame(tick);
+      })(t0);
+    }
+    function fromPointer(ev){ var r = screen.getBoundingClientRect(); set((ev.clientX - r.left) / r.width * 100); }
+    tabs.forEach(function(b){ b.addEventListener('click', function(){ travel(Number(b.getAttribute('data-stop'))); }); });
+    slider.addEventListener('input', function(){ cancelAnimationFrame(raf); set(Number(slider.value)); });
+    screen.addEventListener('pointerdown', function(ev){
+      dragging = true; cancelAnimationFrame(raf);
+      try{ screen.setPointerCapture(ev.pointerId); }catch(err){}
+      fromPointer(ev);
+    });
+    screen.addEventListener('pointermove', function(ev){ if(dragging) fromPointer(ev); });
+    ['pointerup', 'pointercancel'].forEach(function(type){ screen.addEventListener(type, function(){ dragging = false; }); });
+    set(100);
+  })();
+
+  // weighted leak scorer; the hero diagnostic card mirrors it
+  (function(){
+    var boxes = $$('[data-leak]'), sc = function(k){ return document.querySelector('[data-sc="' + k + '"]'); };
+    var dial = document.querySelector('.dial'), num = sc('num'), shown = null, raf = 0;
+    var LEAKS = [
+      {no:'LEAK 01', name:'Dead & OOS Routes', w:26, focus:'Paid-URL routing', plan:'Days 1–2 · Re-route every live ad URL to in-stock hero PDPs with OOS fallbacks.'},
+      {no:'LEAK 02', name:'Flat Single-SKU PDP', w:22, focus:'Above-the-fold stack selector', plan:'Days 3–5 · Ship a native Liquid 1-tap bundle selector inside the first-screen buy box.'},
+      {no:'LEAK 03', name:'Unchecked COD RTO', w:20, focus:'Prepaid / UPI framing', plan:'Days 3–5 · Surface prepaid and UPI benefits at the buy box and cart drawer to pull COD share down.'},
+      {no:'LEAK 04', name:'Bloated Mobile DOM', w:16, focus:'Mobile payload & sticky Add-to-Cart', plan:'Days 3–5 · Strip render-blocking third-party scripts and pin a sticky Add-to-Cart bar.'},
+      {no:'LEAK 05', name:'Broken Attribution', w:16, focus:'Attribution QA', plan:'Days 6–7 · Verify Meta Pixel + CAPI deduplication and checkout handoff events before merge.'}
+    ];
+    function count(to){
+      cancelAnimationFrame(raf);
+      if(reduce || shown === null){ shown = to; num.textContent = to; return; }
+      var from = shown, t0 = performance.now();
+      (function tick(now){
+        var k = Math.min(1, Math.max(0, (now - t0) / 450));
+        shown = from + (to - from) * (1 - Math.pow(1 - k, 3));
+        num.textContent = Math.round(shown);
+        if(k < 1) raf = requestAnimationFrame(tick);
+      })(t0);
+    }
+    function update(){
+      var open = [];
+      boxes.forEach(function(box, i){
+        var pill = document.querySelector('[data-lk="' + i + '"]');
+        if(box.checked) open.push(LEAKS[i]);
+        pill.textContent = box.checked ? 'Flagged' : 'Not flagged';
+        if(box.checked) pill.setAttribute('data-tone', 'bad'); else pill.removeAttribute('data-tone');
+      });
+      var score = open.reduce(function(sum, leak){ return sum + leak.w; }, 0);
+      // severity: none · low (≤35) · mid (≤65) · high
+      var sev = score === 0 ? 'none' : score <= 35 ? 'low' : score <= 65 ? 'mid' : 'high';
+      var label = {none:'No leaks flagged', low:'Contained leakage', mid:'Material leakage', high:'Critical leakage'}[sev];
+      var band = sc('band'), seq = sc('seq');
+      count(score);
+      dial.style.setProperty('--sc', score); dial.setAttribute('data-sev', sev);
+      band.textContent = label;
+      band.setAttribute('data-tone', {none:'ok', low:'ok', mid:'warn', high:'bad'}[sev]);
+      sc('hero').textContent = score + ' / 100';
+      seq.textContent = '';
+      if(!open.length){
+        sc('focus').textContent = 'Nothing flagged yet';
+        sc('text').textContent = 'Switch on the leaks you recognise, or send the URL and we run the audit with you on a screen walkthrough.';
+      }else{
+        sc('focus').textContent = open[0].focus;
+        sc('text').textContent = open[0].plan;
+        open.slice(1).forEach(function(leak){
+          var li = document.createElement('li'), tag = document.createElement('span');
+          tag.className = 'label'; tag.textContent = 'Then';
+          li.appendChild(tag); li.appendChild(document.createTextNode(leak.focus));
+          seq.appendChild(li);
+        });
+      }
+      sc('live').textContent = 'Leakage index ' + score + ' out of 100, ' + label.toLowerCase() + '.';
+      sc('cta').href = 'mailto:arjun@milkyverse.co.in?subject=' + encodeURIComponent('Storefront Leak Audit') + '&body=' +
+        encodeURIComponent('Storefront URL: \n\nLeakage index: ' + score + ' / 100\nLeaks flagged: ' +
+          (open.length ? open.map(function(leak){ return leak.no + ' ' + leak.name; }).join(', ') : 'none yet'));
+    }
+    boxes.forEach(function(box){ box.addEventListener('change', update); });
+    update();
+  })();
+
+  // unit economics: one set of inputs; the hero card reads the same model. Amounts are carried in lakh.
+  function inr(l){return l>=100?'₹'+(l/100).toFixed(2)+'Cr':l<1?'₹'+Math.round(l*100)+'K':'₹'+l.toFixed(1)+'L'}
+  function rup(n){return '₹'+Math.round(n).toLocaleString('en-IN')}
+  /* illustrative ₹18 CPC; the sprint case: +20% relative CVR, +12% AOV, 8 points of orders moved from COD to prepaid.
+     rto = ₹450 round-trip logistics on the 22% RTO differential, plus ₹95 COD handling per shifted order */
+  function model(sp,c,a,d){var clicks=sp*1e5/18,orders=clicks*c/100,base=orders*a/1e5,nc=c*1.2,na=Math.round(a*1.12);
+    return{base:base,mod:clicks*nc/100*na/1e5,lift:base*.2,c:c,a:a,nc:nc,na:na,d:d,rto:(orders*.08*.22*450+orders*.08*95)/1e5}}
+  var SHOW={spend:inr,cvr:function(v){return v.toFixed(1)+'%'},aov:rup,cod:function(v){return v+'%'}};
+  var LIM={spend:[2,50],cvr:[.8,3.5],aov:[700,4000],cod:[25,85]};
+  function texts(v){var inc=v.mod-v.base;return{
+    inc:'+'+inr(inc),base:inr(v.base),mod:inr(v.mod),lift:'+'+inr(v.lift),aovLift:'+'+inr(inc-v.lift),
+    nc:v.nc.toFixed(2)+'%',na:rup(v.na),rto:inr(v.rto)}}
+  function deltas(v){var inc=v.mod-v.base,d=Math.round(v.d);return{
+    hero:'+'+(inc/v.base*100).toFixed(1)+'% modelled monthly revenue vs baseline',
+    inc:'+'+(inc/v.base*100).toFixed(1)+'% on baseline',
+    cvr:'+'+(v.nc-v.c).toFixed(2)+'pp vs '+v.c.toFixed(1)+'%',
+    aov:'+'+rup(v.na-v.a)+' vs '+rup(v.a),
+    wf:'+'+inr(inc)+' a month',
+    cod:'COD '+d+'% → '+(d-8)+'% of orders'}}
+  /* sensitivity sparkline: fn(u) gives [post-sprint, baseline] across an input's range; x marks the current setting */
+  function spark(fn,x){var n=16,S=[],i;for(i=0;i<=n;i++)S.push(fn(i/n));
+    var P=S.map(function(v){return v[0]}),Q=S.map(function(v){return v[1]});
+    var lo=Math.min.apply(0,P.concat(Q)),hi=Math.max.apply(0,P.concat(Q));
+    var y=function(q){return hi-lo<1e-9?20:36-(q-lo)/(hi-lo)*32};
+    var pt=function(q,k){return (k/n*100).toFixed(1)+' '+y(q).toFixed(1)};
+    var line=function(a){return 'M'+a.map(pt).join('L')};
+    return{a:line(P)+'L'+Q.map(pt).reverse().join('L')+'Z',q:line(Q),l:line(P),x:x*100+'%',y:y(fn(x)[0])/40*100+'%'}}
+  var eco = {spend:10, cvr:1.6, aov:1450, cod:68}, cur = null, raf = 0;
+  var outs = $$('[data-o]'), dls = $$('[data-dl]'), spk = document.querySelector('[data-spk]'), sr = document.getElementById('sim-sr');
+  function paint(v){
+    var t = texts(v), d = deltas(v);
+    outs.forEach(function(el){ el.textContent = t[el.getAttribute('data-o')]; });
+    dls.forEach(function(el){ el.textContent = d[el.getAttribute('data-dl')]; });
+  }
+  function update(){
+    var g = model(eco.spend, eco.cvr, eco.aov, eco.cod), from = cur, t0 = performance.now(), ms = reduce || !from ? 0 : 360, p = function(v){ return v * 100 + '%'; };
+    Object.keys(eco).forEach(function(k){
+      var txt = SHOW[k](eco[k]), f = (eco[k] - LIM[k][0]) / (LIM[k][1] - LIM[k][0]);
+      $$('[data-eco="' + k + '"]').forEach(function(inp){ inp.value = eco[k]; inp.parentNode.style.setProperty('--f', f); });
+      $$('[data-eo="' + k + '"]').forEach(function(el){ el.textContent = txt; });
+    });
+    var wf = {base:[0, g.base / g.mod], cvr:[g.base / g.mod, g.lift / g.mod], aov:[(g.base + g.lift) / g.mod, 1 - (g.base + g.lift) / g.mod]};
+    Object.keys(wf).forEach(function(k){
+      var el = document.querySelector('[data-wf="' + k + '"]');
+      el.style.setProperty('--l', p(wf[k][0])); el.style.setProperty('--w', p(wf[k][1]));
+    });
+    // now-vs-target bars share one axis: the top of each input's range, lifted
+    var ab = {cvr0:eco.cvr / 4.2, cvr1:g.nc / 4.2, aov0:eco.aov / 4480, aov1:g.na / 4480, cod0:eco.cod / 100, cod1:(eco.cod - 8) / 100};
+    Object.keys(ab).forEach(function(k){ document.querySelector('[data-ab="' + k + '"]').style.setProperty('--w', p(ab[k])); });
+    var s = spark(function(u){ var m = model(eco.spend, .8 + u * 2.7, eco.aov, eco.cod); return [m.mod, m.base]; }, (eco.cvr - .8) / 2.7);
+    spk.style.setProperty('--x', s.x); spk.style.setProperty('--y', s.y);
+    $$('path', spk).forEach(function(el){ el.setAttribute('d', s[el.getAttribute('data-k')]); });
+    sr.textContent = 'Modelled incremental revenue ' + inr(g.mod - g.base) + ' a month; target CVR ' + g.nc.toFixed(2) + '%, target AOV ' + rup(g.na) + ', protected RTO margin ' + inr(g.rto) + ' a month.';
+    // figures chase their target over 360ms instead of snapping
+    cancelAnimationFrame(raf);
+    (function step(t){
+      var q = ms ? Math.min(1, Math.max(0, (t - t0) / ms)) : 1, e = 1 - Math.pow(1 - q, 3), v = {};
+      Object.keys(g).forEach(function(k){ v[k] = from ? from[k] + (g[k] - from[k]) * e : g[k]; });
+      cur = v; paint(v);
+      if(q < 1) raf = requestAnimationFrame(step);
+    })(t0);
+  }
+  $$('[data-eco]').forEach(function(inp){
+    inp.addEventListener('input', function(){ eco[inp.getAttribute('data-eco')] = Number(inp.value); update(); });
+  });
+  update();
+
+  // the release gate, run row by row
+  (function(){
+    var el = document.getElementById('gate-run'), rows = $$('.cmdRow', el), timer = 0;
+    var stat = el.querySelector('[data-loop="stat"]'), ct = el.querySelector('[data-loop="ct"]');
+    function draw(lit, running, done){
+      rows.forEach(function(r, i){ flag(r, 'data-live', i < lit); flag(r, 'data-now', i === running); });
+      el.style.setProperty('--pg', lit / rows.length);
+      stat.textContent = 'Status · ' + (done ? 'Release cleared' : running >= 0 ? 'Running' : 'Ready');
+      ct.textContent = lit + '/' + rows.length + ' gates';
+    }
+    function play(){
+      clearTimeout(timer);
+      var i = 0;
+      function step(){
+        if(i >= rows.length){ draw(i, -1, true); timer = setTimeout(play, 6500); return; }
+        draw(i, i, false);
+        i += 1;
+        timer = setTimeout(step, rows[i - 1].hasAttribute('data-hold') ? 1500 : 780);
+      }
+      draw(0, -1, false);
+      timer = setTimeout(step, 60);
+    }
+    el.querySelector('[data-loop="replay"]').addEventListener('click', play);
+    if(reduce || !('IntersectionObserver' in window)) return;
+    draw(0, -1, false);
+    var lio = new IntersectionObserver(function(es){ if(es[0].isIntersecting){ play(); lio.disconnect(); } }, {threshold:.45});
+    lio.observe(el);
+  })();
+
+  // tab groups: roving tabindex, arrow keys, one panel per tab
+  $$('[role="tablist"]').forEach(function(list){
+    var tabs = $$('[role="tab"]', list);
+    function pick(n, focus){
+      tabs.forEach(function(t, i){
+        t.setAttribute('aria-selected', i === n);
+        t.tabIndex = i === n ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = i !== n;
+      });
+      if(focus) tabs[n].focus();
+    }
+    tabs.forEach(function(t, i){
+      t.addEventListener('click', function(){ pick(i); });
+      t.addEventListener('keydown', function(ev){
+        var n = -1, c = tabs.length;
+        if(ev.key === 'ArrowRight' || ev.key === 'ArrowDown') n = (i + 1) % c;
+        else if(ev.key === 'ArrowLeft' || ev.key === 'ArrowUp') n = (i - 1 + c) % c;
+        else if(ev.key === 'Home') n = 0;
+        else if(ev.key === 'End') n = c - 1;
+        if(n < 0) return;
+        ev.preventDefault(); pick(n, true);
+      });
+    });
+  });
+
+  // head-to-head: synced row hover, segmented view, swipe on phones
+  (function(){
+    var root = document.getElementById('h2h'), rail = root.querySelector('.h2hCols'), btns = $$('.seg button', root), rows = $$('.h2hRow', root);
+    var phone = matchMedia('(max-width:720px)'), lock = 0;
+    function set(n){ root.setAttribute('data-sel', n); btns.forEach(function(b, i){ b.setAttribute('aria-pressed', i === n); }); }
+    btns.forEach(function(b, n){
+      b.addEventListener('click', function(){
+        set(n);
+        if(!phone.matches) return;
+        lock = Date.now() + 700;
+        rail.scrollTo({left: n ? rail.scrollWidth : 0, behavior: reduce ? 'auto' : 'smooth'});
+      });
+    });
+    // a swipe between the two cards moves the segmented control with it
+    rail.addEventListener('scroll', function(){
+      if(!phone.matches || Date.now() < lock) return;
+      var max = rail.scrollWidth - rail.clientWidth;
+      if(max > 0) set(rail.scrollLeft > max / 2 ? 1 : 0);
+    }, {passive:true});
+    phone.addEventListener('change', function(){ set(0); rail.scrollLeft = 0; });
+    rows.forEach(function(r){
+      var pair = rows.filter(function(x){ return x.getAttribute('data-i') === r.getAttribute('data-i'); });
+      r.addEventListener('mouseenter', function(){ pair.forEach(function(x){ x.setAttribute('data-hi', ''); }); });
+      r.addEventListener('mouseleave', function(){ pair.forEach(function(x){ x.removeAttribute('data-hi'); }); });
+    });
+  })();
+})();
+  </script>
+</body>
+</html>
