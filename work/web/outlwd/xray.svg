@@ -50,7 +50,7 @@
 </g>
 <rect x="80" y="70" width="2000" height="72" fill="none" stroke="#F2EEE8" stroke-width="2" opacity="1"/>
 <rect x="80" y="70" width="2000" height="72" fill="#F2EEE8" opacity="0.035"/>
-<text x="98" y="104" font-family="monospace" font-size="20" letter-spacing="3" fill="#F2EEE8">ANNOUNCEMENT · FIRELINE</text>
+<text x="98" y="104" font-family="monospace" font-size="20" letter-spacing="3" fill="#F2EEE8">ANNOUNCEMENT · OFFERS</text>
 <text x="2062" y="126" text-anchor="end" font-family="monospace" font-size="16" letter-spacing="2" fill="#A9AEB8" opacity="0.6">2000×72</text>
 <rect x="80" y="176" width="2000" height="84" fill="none" stroke="#A9AEB8" stroke-width="1" opacity="0.75"/>
 <text x="98" y="210" font-family="monospace" font-size="20" letter-spacing="3" fill="#A9AEB8">NAV · 84</text>
@@ -71,7 +71,7 @@
 <text x="1628" y="836" font-family="monospace" font-size="20" letter-spacing="3" fill="#A9AEB8">PRODUCT 04</text>
 <text x="2062" y="1086" text-anchor="end" font-family="monospace" font-size="16" letter-spacing="2" fill="#A9AEB8" opacity="0.6">470×300</text>
 <rect x="80" y="1140" width="2000" height="136" fill="none" stroke="#A9AEB8" stroke-width="1" opacity="0.75"/>
-<text x="98" y="1174" font-family="monospace" font-size="20" letter-spacing="3" fill="#A9AEB8">TRUST ROW · COD · ANTI-TARNISH</text>
+<text x="98" y="1174" font-family="monospace" font-size="20" letter-spacing="3" fill="#A9AEB8">TRUST ROW · COD · WARRANTY</text>
 <text x="2062" y="1260" text-anchor="end" font-family="monospace" font-size="16" letter-spacing="2" fill="#A9AEB8" opacity="0.6">2000×136</text>
 <line x1="80" y1="276" x2="2080" y2="276" stroke="#A9AEB8" stroke-width="1" stroke-dasharray="4 8" opacity="0.5"/>
 <text x="1080" y="268" text-anchor="middle" font-family="monospace" font-size="16" letter-spacing="2" fill="#A9AEB8" opacity="0.65">GAP 36</text>

@@ -426,6 +426,20 @@ html:has(.page),body:has(.page){background:#09090B}
 }
   </style>
   <noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript>
+<style id="mvx-css">
+.mvx-g{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mvx-c{display:flex;flex-direction:column;gap:12px;min-width:0;padding:14px 14px 18px}
+.mvx-c figure{margin:0;aspect-ratio:16/9;overflow:hidden;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
+.mvx-c img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ez)}
+.mvx-c:hover img{transform:scale(1.04)}
+.mvx-c h3{font-size:18px;font-weight:600;letter-spacing:-.02em;line-height:1.25;color:var(--ink);margin:4px 0 0}
+.mvx-c p{font-size:14.5px;line-height:1.6;color:var(--mut);margin:0}
+.mvx-ch{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:2px 0 0;padding:0}
+.mvx-ch li{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);padding:6px 9px;border:1px solid var(--line);border-radius:999px}
+.mvx-f{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-top:22px}
+.mvx-f p{font-size:14.5px;line-height:1.6;color:var(--mut);max-width:62ch;margin:0}
+@media (max-width:760px){.mvx-g{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -452,7 +466,7 @@ html:has(.page),body:has(.page){background:#09090B}
     <div class="navIn">
       <a class="brand" href="/" aria-label="Milkyverse home"><i aria-hidden="true"></i>milkyverse</a>
       <nav class="navLinks" aria-label="Main navigation">
-        <a href="/work/">Work</a><a href="/3d/">3D &amp; WebGL</a><a href="/ai/">AI</a><a href="/performance/" aria-current="page">Performance</a><a href="/cro/">CRO</a>
+        <a href="/#work">Work</a><a href="/3d/">3D &amp; WebGL</a><a href="/ai/">AI</a><a href="/performance/" aria-current="page">Performance</a><a href="/cro/">CRO</a>
       </nav>
       <a class="btn btnP btnSm" href="mailto:connect@milkyverse.co.in?subject=Performance%20Account%20Review">Request review</a>
     </div>
@@ -903,6 +917,51 @@ html:has(.page),body:has(.page){background:#09090B}
       </div>
     </section>
 
+    <section class="sec" id="creative" aria-labelledby="cr-h">
+      <div class="wrap">
+        <div class="secHead">
+          <div>
+            <p class="label rv">Creative supply · built in the studio’s 3D pipeline</p>
+            <h2 id="cr-h" class="h2 rv">Ad creative cut from one master scene.</h2>
+          </div>
+          <p class="note rv">Each kit below is a studio R&amp;D spec: one CGI master, composited into 4:5 feed and 9:16 Reels layouts. A new offer, flavour or colourway is a re-render, so creative testing does not wait on a shoot.</p>
+        </div>
+        <div class="mvx-g">
+          <article class="panel mvx-c rv" style="--d:0.00s">
+            <div class="workTop label"><span>01 / 04</span><span>Studio R&amp;D Spec · 4:5 + 9:16 Kit</span></div>
+            <figure><img src="/home/v2/ad-solea-commercial-640.webp" srcset="/home/v2/ad-solea-commercial-640.webp 640w, /home/v2/ad-solea-commercial-1100.webp 1100w" sizes="(max-width:760px) 100vw, 580px" width="1100" height="619" alt="Finished Meta Feed 4:5 and Reels 9:16 launch templates composited over our master fragrance CGI study." loading="lazy" decoding="async"></figure>
+            <h3>Luxury Beauty · Ad Template</h3>
+            <p>Finished Meta Feed 4:5 and Reels 9:16 launch templates composited over our master fragrance CGI study.</p>
+            <ul class="mvx-ch"><li>4:5 Meta static</li><li>9:16 Reels opener</li><li>Vector typography</li><li>Offer-swap ready</li></ul>
+          </article>
+          <article class="panel mvx-c rv" style="--d:0.06s">
+            <div class="workTop label"><span>02 / 04</span><span>Studio R&amp;D Spec · 4:5 + 9:16 Kit</span></div>
+            <figure><img src="/home/v2/ad-kinetik-commercial-640.webp" srcset="/home/v2/ad-kinetik-commercial-640.webp 640w, /home/v2/ad-kinetik-commercial-1100.webp 1100w" sizes="(max-width:760px) 100vw, 580px" width="1100" height="619" alt="Scroll-stopping paid social and Reels creative template built directly on our ice-shatter beverage scene." loading="lazy" decoding="async"></figure>
+            <h3>Beverage · Paid Ad Template</h3>
+            <p>Scroll-stopping paid social and Reels creative template built directly on our ice-shatter beverage scene.</p>
+            <ul class="mvx-ch"><li>4:5 Feed ad</li><li>9:16 Reels hook</li><li>Zero physical shoot</li><li>Rapid SKU variants</li></ul>
+          </article>
+          <article class="panel mvx-c rv" style="--d:0.12s">
+            <div class="workTop label"><span>03 / 04</span><span>Studio R&amp;D Spec · 4:5 + 9:16 Kit</span></div>
+            <figure><img src="/home/v2/ad-velox-commercial-640.webp" srcset="/home/v2/ad-velox-commercial-640.webp 640w, /home/v2/ad-velox-commercial-1100.webp 1100w" sizes="(max-width:760px) 100vw, 580px" width="1100" height="619" alt="Multi-placement launch ad architecture pairing wind-tunnel footwear CGI with crisp editorial vector copy." loading="lazy" decoding="async"></figure>
+            <h3>Footwear · Launch Ad Template</h3>
+            <p>Multi-placement launch ad architecture pairing wind-tunnel footwear CGI with crisp editorial vector copy.</p>
+            <ul class="mvx-ch"><li>4:5 Feed static</li><li>9:16 Story / Reels</li><li>PDP hero plate</li><li>OOH billboard</li></ul>
+          </article>
+          <article class="panel mvx-c rv" style="--d:0.18s">
+            <div class="workTop label"><span>04 / 04</span><span>Studio R&amp;D Spec · 4:5 + 9:16 Kit</span></div>
+            <figure><img src="/home/v2/ad-aether-commercial-640.webp" srcset="/home/v2/ad-aether-commercial-640.webp 640w, /home/v2/ad-aether-commercial-1100.webp 1100w" sizes="(max-width:760px) 100vw, 580px" width="1100" height="619" alt="Hardware launch ad template turning one exploded CAD assembly into paid social, Reels, and PDP assets." loading="lazy" decoding="async"></figure>
+            <h3>Audio Hardware · Ad Template</h3>
+            <p>Hardware launch ad template turning one exploded CAD assembly into paid social, Reels, and PDP assets.</p>
+            <ul class="mvx-ch"><li>4:5 Product ad</li><li>9:16 Driver reveal</li><li>Pre-tooling ready</li><li>Deck-ready stills</li></ul>
+          </article>
+        </div>
+        <div class="mvx-f rv">
+          <p>These are concept kits made in the studio, not client campaigns. They show the format a product’s own master scene is delivered in.</p>
+          <a class="btn" href="/3d/">See all 41 frames in the 3D archive →</a>
+        </div>
+      </div>
+    </section>
     <section class="sec" id="work" aria-labelledby="wk-h">
       <div class="wrap">
         <div class="secHead">
@@ -915,7 +974,7 @@ html:has(.page),body:has(.page){background:#09090B}
         <div class="works">
           <article class="panel work rv" style="--d:0.00s">
             <div class="workTop label"><span>01 / 04</span><span>D2C JEWELLERY</span></div>
-            <figure class="shot"><img src="/work/web/outlwd/mobile.jpg" alt="OUTLWD mobile storefront, first screen" width="780" height="1688" loading="eager" decoding="sync"></figure>
+            <figure class="shot"><img src="/home/v2/m-outlwd-560.webp" alt="OUTLWD mobile storefront, first screen" width="780" height="1688" loading="lazy" decoding="async"></figure>
             <h3>OUTLWD</h3>
             <p>A men’s jewellery store on Shopify at outlwd.in: art direction, e-commerce design and Liquid development, built mobile-first.</p>
             <dl>
@@ -927,7 +986,7 @@ html:has(.page),body:has(.page){background:#09090B}
           </article>
           <article class="panel work rv" style="--d:0.06s">
             <div class="workTop label"><span>02 / 04</span><span>COMBAT SPORTS</span></div>
-            <figure class="shot"><img src="/work/web/flowing-tiger/mobile.jpg" alt="Flowing Tiger MMA mobile website, first screen" width="780" height="1688" loading="eager" decoding="sync"></figure>
+            <figure class="shot"><img src="/home/v2/m-flowing-tiger-560.webp" alt="Flowing Tiger MMA mobile website, first screen" width="780" height="1688" loading="lazy" decoding="async"></figure>
             <h3>Flowing Tiger MMA</h3>
             <p>A motion-led website for a Mumbai MMA gym, with a direct trial-booking path and a staff desk for members and enquiries.</p>
             <dl>
@@ -939,7 +998,7 @@ html:has(.page),body:has(.page){background:#09090B}
           </article>
           <article class="panel work rv" style="--d:0.12s">
             <div class="workTop label"><span>03 / 04</span><span>SPORTS PLATFORM</span></div>
-            <figure class="shot"><img src="/work/web/oddzy/mobile.jpg" alt="Oddzy mobile website, first screen" width="780" height="1688" loading="eager" decoding="sync"></figure>
+            <figure class="shot"><img src="/home/v2/m-oddzy-560.webp" alt="Oddzy mobile website, first screen" width="780" height="1688" loading="lazy" decoding="async"></figure>
             <h3>Oddzy</h3>
             <p>Football, cricket and UFC forecasts on the web and iPhone, designed and engineered end to end as a fast mobile product.</p>
             <dl>
@@ -951,7 +1010,7 @@ html:has(.page),body:has(.page){background:#09090B}
           </article>
           <article class="panel work rv" style="--d:0.18s">
             <div class="workTop label"><span>04 / 04</span><span>LIVE EVENTS</span></div>
-            <figure class="shot"><img src="/work/web/signature-xperience/mobile.jpg" alt="Signature Xperience mobile website, first screen" width="780" height="1688" loading="eager" decoding="sync"></figure>
+            <figure class="shot"><img src="/home/v2/m-signature-xperience-560.webp" alt="Signature Xperience mobile website, first screen" width="780" height="1688" loading="lazy" decoding="async"></figure>
             <h3>Signature Xperience</h3>
             <p>A cinematic website for a live-event special-effects company, with real event footage and a direct path from inspiration to enquiry.</p>
             <dl>

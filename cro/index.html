@@ -545,6 +545,20 @@ html:has(.page),body:has(.page){background:#09090B}
 }
   </style>
   <noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript>
+<style id="mvx-css">
+.mvx-g{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mvx-c{display:flex;flex-direction:column;gap:12px;min-width:0;padding:14px 14px 18px}
+.mvx-c figure{margin:0;aspect-ratio:16/9;overflow:hidden;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
+.mvx-c img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ez)}
+.mvx-c:hover img{transform:scale(1.04)}
+.mvx-c h3{font-size:18px;font-weight:600;letter-spacing:-.02em;line-height:1.25;color:var(--ink);margin:4px 0 0}
+.mvx-c p{font-size:14.5px;line-height:1.6;color:var(--mut);margin:0}
+.mvx-ch{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:2px 0 0;padding:0}
+.mvx-ch li{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);padding:6px 9px;border:1px solid var(--line);border-radius:999px}
+.mvx-f{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-top:22px}
+.mvx-f p{font-size:14.5px;line-height:1.6;color:var(--mut);max-width:62ch;margin:0}
+@media (max-width:760px){.mvx-g{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -566,7 +580,7 @@ html:has(.page),body:has(.page){background:#09090B}
     <div class="navIn">
       <a class="brand" href="/" aria-label="Milkyverse home"><i aria-hidden="true"></i>milkyverse</a>
       <nav class="navLinks" aria-label="Main navigation">
-        <a href="/work/">Work</a><a href="/3d/">3D &amp; WebGL</a><a href="/ai/">AI</a><a href="/performance/">Performance</a><a href="/cro/" aria-current="page">CRO</a>
+        <a href="/#work">Work</a><a href="/3d/">3D &amp; WebGL</a><a href="/ai/">AI</a><a href="/performance/">Performance</a><a href="/cro/" aria-current="page">CRO</a>
       </nav>
       <a class="btn btnP btnSm" href="mailto:arjun@milkyverse.co.in?subject=Shopify%20CRO%20Walkthrough">Request walkthrough</a>
     </div>
@@ -987,6 +1001,51 @@ html:has(.page),body:has(.page){background:#09090B}
       </div>
     </section>
 
+    <section class="sec" id="imagery" aria-labelledby="im-h">
+      <div class="wrap">
+        <div class="secHead">
+          <div>
+            <p class="label rv">Product imagery · built for the product page</p>
+            <h2 id="im-h" class="h2 rv">Hero imagery that loads before the shopper leaves.</h2>
+          </div>
+          <p class="note rv">Stills and short loops rendered from one master scene and compressed for mobile data. An interactive 3D viewer loads only when a shopper asks for it, so the product page stays fast.</p>
+        </div>
+        <div class="mvx-g">
+          <article class="panel mvx-c rv" style="--d:0.00s">
+            <div class="workTop label"><span>01 / 04</span><span>Luxury · Watches &amp; hardware</span></div>
+            <figure><img src="/home/v2/pack-titanium-horology-640.webp" srcset="/home/v2/pack-titanium-horology-640.webp 640w, /home/v2/pack-titanium-horology-1100.webp 1100w" sizes="(max-width:760px) 100vw, 580px" width="1100" height="619" alt="Brushed Grade-5 titanium, skeletonised bridges and sapphire crystal on wet basalt." loading="lazy" decoding="async"></figure>
+            <h3>Titanium Horology Macro</h3>
+            <p>Brushed Grade-5 titanium, skeletonised bridges and sapphire crystal on wet basalt.</p>
+            <ul class="mvx-ch"><li>Macro hero still</li><li>360° turntable</li><li>9:16 paid hook</li><li>Finish variants</li></ul>
+          </article>
+          <article class="panel mvx-c rv" style="--d:0.06s">
+            <div class="workTop label"><span>02 / 04</span><span>D2C · Beverage &amp; FMCG</span></div>
+            <figure><img src="/home/v2/pack-obsidian-beverage-640.webp" srcset="/home/v2/pack-obsidian-beverage-640.webp 640w, /home/v2/pack-obsidian-beverage-1100.webp 1100w" sizes="(max-width:760px) 100vw, 580px" width="1100" height="619" alt="Matte black aluminium, cold condensation beads and a frozen amber liquid ribbon." loading="lazy" decoding="async"></figure>
+            <h3>Obsidian Beverage Splash</h3>
+            <p>Matte black aluminium, cold condensation beads and a frozen amber liquid ribbon.</p>
+            <ul class="mvx-ch"><li>High-speed CGI still</li><li>9:16 Reels opener</li><li>Flavour-swap ready</li><li>OOH key visual</li></ul>
+          </article>
+          <article class="panel mvx-c rv" style="--d:0.12s">
+            <div class="workTop label"><span>03 / 04</span><span>D2C · Skincare &amp; beauty</span></div>
+            <figure><img src="/home/v2/pack-botanical-serum-640.webp" srcset="/home/v2/pack-botanical-serum-640.webp 640w, /home/v2/pack-botanical-serum-1100.webp 1100w" sizes="(max-width:760px) 100vw, 580px" width="1100" height="619" alt="Frosted amber glass, suspended oil micro-droplets and warm slate caustics." loading="lazy" decoding="async"></figure>
+            <h3>Botanical Serum Pack</h3>
+            <p>Frosted amber glass, suspended oil micro-droplets and warm slate caustics.</p>
+            <ul class="mvx-ch"><li>PDP hero still</li><li>9:16 macro loop</li><li>Label-swap ready</li><li>Shade variants</li></ul>
+          </article>
+          <article class="panel mvx-c rv" style="--d:0.18s">
+            <div class="workTop label"><span>04 / 04</span><span>Studio R&amp;D Spec · Luxury Beauty</span></div>
+            <figure><img src="/home/v2/campaign-solea-no04-640.webp" srcset="/home/v2/campaign-solea-no04-640.webp 640w, /home/v2/campaign-solea-no04-1100.webp 1100w" sizes="(max-width:760px) 100vw, 580px" width="1100" height="619" alt="Faceted smoked-amber flacon bursting through volcanic basalt with levitating liquid gold." loading="lazy" decoding="async"></figure>
+            <h3>Amber Fragrance Flacon Study</h3>
+            <p>Faceted smoked-amber flacon bursting through volcanic basalt with levitating liquid gold.</p>
+            <ul class="mvx-ch"><li>Hero launch plate</li><li>Gold-foil pack CGI</li><li>4:5 + 9:16 cuts</li><li>Fluid sim</li></ul>
+          </article>
+        </div>
+        <div class="mvx-f rv">
+          <p>These are studio studies, not client products. They show the stills, crops and loops a product page receives from one master scene.</p>
+          <a class="btn" href="/3d/">See all 41 frames in the 3D archive →</a>
+        </div>
+      </div>
+    </section>
     <section class="sec" id="work" aria-labelledby="wk-h">
       <div class="wrap">
         <div class="secHead">
@@ -999,7 +1058,7 @@ html:has(.page),body:has(.page){background:#09090B}
         <div class="works">
           <article class="panel work rv" style="--d:0.00s">
             <div class="workTop label"><span>01 / 04</span><span>D2C JEWELLERY</span></div>
-            <figure class="shot"><img src="/work/web/outlwd/mobile.jpg" alt="OUTLWD mobile storefront, first screen" width="780" height="1688" loading="eager" decoding="sync"></figure>
+            <figure class="shot"><img src="/home/v2/m-outlwd-560.webp" alt="OUTLWD mobile storefront, first screen" width="780" height="1688" loading="lazy" decoding="async"></figure>
             <h3>OUTLWD</h3>
             <p>A men’s jewellery store on Shopify at outlwd.in: art direction, e-commerce design and Liquid development, built mobile-first.</p>
             <dl>
@@ -1011,7 +1070,7 @@ html:has(.page),body:has(.page){background:#09090B}
           </article>
           <article class="panel work rv" style="--d:0.06s">
             <div class="workTop label"><span>02 / 04</span><span>COMBAT SPORTS</span></div>
-            <figure class="shot"><img src="/work/web/flowing-tiger/mobile.jpg" alt="Flowing Tiger MMA mobile website, first screen" width="780" height="1688" loading="eager" decoding="sync"></figure>
+            <figure class="shot"><img src="/home/v2/m-flowing-tiger-560.webp" alt="Flowing Tiger MMA mobile website, first screen" width="780" height="1688" loading="lazy" decoding="async"></figure>
             <h3>Flowing Tiger MMA</h3>
             <p>A motion-led website for a Mumbai MMA gym, with a direct trial-booking path and a staff desk for members and enquiries.</p>
             <dl>
@@ -1023,7 +1082,7 @@ html:has(.page),body:has(.page){background:#09090B}
           </article>
           <article class="panel work rv" style="--d:0.12s">
             <div class="workTop label"><span>03 / 04</span><span>SPORTS PLATFORM</span></div>
-            <figure class="shot"><img src="/work/web/oddzy/mobile.jpg" alt="Oddzy mobile website, first screen" width="780" height="1688" loading="eager" decoding="sync"></figure>
+            <figure class="shot"><img src="/home/v2/m-oddzy-560.webp" alt="Oddzy mobile website, first screen" width="780" height="1688" loading="lazy" decoding="async"></figure>
             <h3>Oddzy</h3>
             <p>Football, cricket and UFC forecasts on the web and iPhone, designed and engineered end to end as a fast mobile product.</p>
             <dl>
@@ -1035,7 +1094,7 @@ html:has(.page),body:has(.page){background:#09090B}
           </article>
           <article class="panel work rv" style="--d:0.18s">
             <div class="workTop label"><span>04 / 04</span><span>LIVE EVENTS</span></div>
-            <figure class="shot"><img src="/work/web/signature-xperience/mobile.jpg" alt="Signature Xperience mobile website, first screen" width="780" height="1688" loading="eager" decoding="sync"></figure>
+            <figure class="shot"><img src="/home/v2/m-signature-xperience-560.webp" alt="Signature Xperience mobile website, first screen" width="780" height="1688" loading="lazy" decoding="async"></figure>
             <h3>Signature Xperience</h3>
             <p>A cinematic website for a live-event special-effects company, with real event footage and a direct path from inspiration to enquiry.</p>
             <dl>
