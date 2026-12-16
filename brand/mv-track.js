@@ -4,7 +4,7 @@
 
   const GA4_ID = "G-FZWKC57X7M";
   const LI_PARTNER_ID = "10647620";
-  const META_PIXEL_ID = ""; // Set once Milkyverse Web Dataset is created past Meta 2FA
+  const META_PIXEL_ID = "1217076554081072";
 
   // 1. Google Analytics 4 (gtag.js)
   if (GA4_ID) {
