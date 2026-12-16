@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2160 1350" role="img" aria-label="MV-106 — Kate — layout blueprint">
+<rect width="2160" height="1350" fill="#16171C"/>
+<g stroke="#23252B" stroke-width="1" opacity="0.55">
+<line x1="80" y1="0" x2="80" y2="1350"/>
+<line x1="160" y1="0" x2="160" y2="1350"/>
+<line x1="240" y1="0" x2="240" y2="1350"/>
+<line x1="320" y1="0" x2="320" y2="1350"/>
+<line x1="400" y1="0" x2="400" y2="1350"/>
+<line x1="480" y1="0" x2="480" y2="1350"/>
+<line x1="560" y1="0" x2="560" y2="1350"/>
+<line x1="640" y1="0" x2="640" y2="1350"/>
+<line x1="720" y1="0" x2="720" y2="1350"/>
+<line x1="800" y1="0" x2="800" y2="1350"/>
+<line x1="880" y1="0" x2="880" y2="1350"/>
+<line x1="960" y1="0" x2="960" y2="1350"/>
+<line x1="1040" y1="0" x2="1040" y2="1350"/>
+<line x1="1120" y1="0" x2="1120" y2="1350"/>
+<line x1="1200" y1="0" x2="1200" y2="1350"/>
+<line x1="1280" y1="0" x2="1280" y2="1350"/>
+<line x1="1360" y1="0" x2="1360" y2="1350"/>
+<line x1="1440" y1="0" x2="1440" y2="1350"/>
+<line x1="1520" y1="0" x2="1520" y2="1350"/>
+<line x1="1600" y1="0" x2="1600" y2="1350"/>
+<line x1="1680" y1="0" x2="1680" y2="1350"/>
+<line x1="1760" y1="0" x2="1760" y2="1350"/>
+<line x1="1840" y1="0" x2="1840" y2="1350"/>
+<line x1="1920" y1="0" x2="1920" y2="1350"/>
+<line x1="2000" y1="0" x2="2000" y2="1350"/>
+<line x1="2080" y1="0" x2="2080" y2="1350"/>
+<line x1="0" y1="70" x2="2160" y2="70"/>
+<line x1="0" y1="150" x2="2160" y2="150"/>
+<line x1="0" y1="230" x2="2160" y2="230"/>
+<line x1="0" y1="310" x2="2160" y2="310"/>
+<line x1="0" y1="390" x2="2160" y2="390"/>
+<line x1="0" y1="470" x2="2160" y2="470"/>
+<line x1="0" y1="550" x2="2160" y2="550"/>
+<line x1="0" y1="630" x2="2160" y2="630"/>
+<line x1="0" y1="710" x2="2160" y2="710"/>
+<line x1="0" y1="790" x2="2160" y2="790"/>
+<line x1="0" y1="870" x2="2160" y2="870"/>
+<line x1="0" y1="950" x2="2160" y2="950"/>
+<line x1="0" y1="1030" x2="2160" y2="1030"/>
+<line x1="0" y1="1110" x2="2160" y2="1110"/>
+<line x1="0" y1="1190" x2="2160" y2="1190"/>
+<line x1="0" y1="1270" x2="2160" y2="1270"/>
+</g>
+<rect x="0" y="0" width="2160" height="112" fill="none" stroke="#F2EEE8" stroke-width="2" opacity="1"/>
+<rect x="0" y="0" width="2160" height="112" fill="#F2EEE8" opacity="0.035"/>
+<text x="14" y="30" font-family="monospace" font-size="18" letter-spacing="3" fill="#F2EEE8">NAV · 112</text>
+<text x="2146" y="98" text-anchor="end" font-family="monospace" font-size="14" letter-spacing="2" fill="#A9AEB8" opacity="0.6">2160×112</text>
+<rect x="32" y="23" width="335" height="64" fill="none" stroke="#A9AEB8" stroke-width="1" opacity="0.75"/>
+<text x="46" y="53" font-family="monospace" font-size="18" letter-spacing="3" fill="#A9AEB8">BRAND</text>
+<rect x="890" y="17" width="291" height="75" fill="none" stroke="#A9AEB8" stroke-width="1" opacity="0.75"/>
+<text x="904" y="47" font-family="monospace" font-size="14" letter-spacing="3" fill="#A9AEB8">NAV LINK</text>
+<text x="1167" y="78" text-anchor="end" font-family="monospace" font-size="14" letter-spacing="2" fill="#A9AEB8" opacity="0.6">291×75</text>
+<rect x="1197" y="17" width="291" height="75" fill="none" stroke="#A9AEB8" stroke-width="1" opacity="0.75"/>
+<text x="1211" y="47" font-family="monospace" font-size="14" letter-spacing="3" fill="#A9AEB8">NAV LINK</text>
+<text x="1474" y="78" text-anchor="end" font-family="monospace" font-size="14" letter-spacing="2" fill="#A9AEB8" opacity="0.6">291×75</text>
+<rect x="1504" y="17" width="202" height="75" fill="none" stroke="#A9AEB8" stroke-width="1" opacity="0.75"/>
+<text x="1518" y="47" font-family="monospace" font-size="14" letter-spacing="3" fill="#A9AEB8">NAV LINK</text>
+<text x="1692" y="78" text-anchor="end" font-family="monospace" font-size="14" letter-spacing="2" fill="#A9AEB8" opacity="0.6">202×75</text>
+<rect x="1722" y="17" width="131" height="75" fill="none" stroke="#A9AEB8" stroke-width="1" opacity="0.75"/>
+<rect x="1870" y="19" width="258" height="72" fill="none" stroke="#A9AEB8" stroke-width="1" opacity="0.75"/>
+<text x="1884" y="49" font-family="monospace" font-size="14" letter-spacing="3" fill="#A9AEB8">PRIMARY CTA</text>
+<text x="2114" y="77" text-anchor="end" font-family="monospace" font-size="14" letter-spacing="2" fill="#A9AEB8" opacity="0.6">258×72</text>
+<rect x="48" y="208" width="820" height="402" fill="none" stroke="#F2EEE8" stroke-width="2" opacity="1"/>
+<rect x="48" y="208" width="820" height="402" fill="#F2EEE8" opacity="0.035"/>
+<text x="62" y="238" font-family="monospace" font-size="18" letter-spacing="3" fill="#F2EEE8">HEADLINE</text>
+<text x="854" y="596" text-anchor="end" font-family="monospace" font-size="14" letter-spacing="2" fill="#A9AEB8" opacity="0.6">820×402</text>
+<rect x="48" y="650" width="786" height="399" fill="none" stroke="#A9AEB8" stroke-width="1" opacity="0.75"/>
+<text x="62" y="680" font-family="monospace" font-size="18" letter-spacing="3" fill="#A9AEB8">SUBHEAD · COPY</text>
+<text x="820" y="1035" text-anchor="end" font-family="monospace" font-size="14" letter-spacing="2" fill="#A9AEB8" opacity="0.6">786×399</text>
+<rect x="453" y="1093" width="415" height="113" fill="none" stroke="#A9AEB8" stroke-width="1" opacity="0.75"/>
+<text x="467" y="1123" font-family="monospace" font-size="18" letter-spacing="3" fill="#A9AEB8">PRIMARY CTA</text>
+<text x="854" y="1192" text-anchor="end" font-family="monospace" font-size="14" letter-spacing="2" fill="#A9AEB8" opacity="0.6">415×113</text>
+<rect x="48" y="1230" width="820" height="113" fill="none" stroke="#A9AEB8" stroke-width="1" opacity="0.75"/>
+<text x="62" y="1260" font-family="monospace" font-size="18" letter-spacing="3" fill="#A9AEB8">SECONDARY ACTION</text>
+<text x="854" y="1329" text-anchor="end" font-family="monospace" font-size="14" letter-spacing="2" fill="#A9AEB8" opacity="0.6">820×113</text>
+<rect x="966" y="282" width="1144" height="683" fill="none" stroke="#F2EEE8" stroke-width="2" opacity="1"/>
+<rect x="966" y="282" width="1144" height="683" fill="#F2EEE8" opacity="0.035"/>
+<text x="980" y="312" font-family="monospace" font-size="18" letter-spacing="3" fill="#F2EEE8">LIVE CHART · REPLAY</text>
+<text x="2096" y="951" text-anchor="end" font-family="monospace" font-size="14" letter-spacing="2" fill="#A9AEB8" opacity="0.6">1144×683</text>
+<rect x="998" y="999" width="1080" height="146" fill="none" stroke="#A9AEB8" stroke-width="1" opacity="0.75"/>
+<text x="1012" y="1029" font-family="monospace" font-size="18" letter-spacing="3" fill="#A9AEB8">DEMO NOTE</text>
+<text x="2064" y="1131" text-anchor="end" font-family="monospace" font-size="14" letter-spacing="2" fill="#A9AEB8" opacity="0.6">1080×146</text>
+<rect x="998" y="1173" width="380" height="90" fill="none" stroke="#A9AEB8" stroke-width="1" opacity="0.75"/>
+<text x="1012" y="1203" font-family="monospace" font-size="18" letter-spacing="3" fill="#A9AEB8">SECONDARY ACTION</text>
+<text x="1364" y="1249" text-anchor="end" font-family="monospace" font-size="14" letter-spacing="2" fill="#A9AEB8" opacity="0.6">380×90</text>
+<text x="80" y="1330" font-family="monospace" font-size="20" letter-spacing="4" fill="#F2EEE8">MV-106 — KATE — X-RAY</text>
+<text x="2080" y="1330" text-anchor="end" font-family="monospace" font-size="16" letter-spacing="3" fill="#A9AEB8">MILKYVERSE · BLUEPRINT · 2160×1350</text>
+</svg>
