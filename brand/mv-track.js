@@ -51,7 +51,7 @@
       if (typeof window.fbq === "function") {
         window.fbq(name === "brief_sent" ? "track" : "trackCustom", name === "brief_sent" ? "Lead" : name, data || {});
       }
-      if (typeof window.lintrk === "function" && name === "brief_sent") window.lintrk("track", {});
+      if (typeof window.lintrk === "function" && name === "brief_sent") window.lintrk("track", { conversion_id: 31307012 });
     } catch {}
   };
   window.__MV_TRACK = track;

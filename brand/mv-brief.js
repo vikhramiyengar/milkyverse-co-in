@@ -34,7 +34,7 @@
     try {
       if (typeof window.gtag === "function") window.gtag("event", ev, data || {});
       if (typeof window.fbq === "function") window.fbq("trackCustom", ev, data || {});
-      if (typeof window.lintrk === "function" && ev === "brief_sent") window.lintrk("track", {});
+      if (typeof window.lintrk === "function" && ev === "brief_sent") window.lintrk("track", { conversion_id: 31307012 });
     } catch {}
   };
   window.__MV_TRACK = track;
