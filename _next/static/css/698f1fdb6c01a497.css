@@ -16,3 +16,19 @@ body.space-live.sp-past .nav.nav-opening{background:rgba(5,7,15,.95);transition:
 }
 .footer{padding-bottom:64px}
 @media(max-width:899px){.footer{padding-bottom:56px}}
+/* Retire fixed scene text before the article enters the viewport. */
+.space-layer.sp-past :is(#finale-copy,#chapter,#chapter-title,#sunrise-copy,#labels,.hud),
+body.sp-past .mv0{visibility:hidden;transition:none}
+@media(min-width:900px){
+.space-layer.sp-gate #chapter-title,
+.space-layer.has-station #chapter-title{visibility:hidden}
+.space-layer:not(.sp-gate) #gate-ui{visibility:hidden}
+.space-layer.has-station #labels .label.bh{visibility:hidden}
+body.space-live.sp-past .nav.nav-opening{background:#05070f;transition:none}
+}
+@media(min-width:900px) and (max-height:780px){
+.space .label.st b{font-size:clamp(32px,4.8vh,38px)}
+}
+@media(max-width:899px){
+.space .label.st.wide-world{background:rgba(4,7,16,.82);box-shadow:0 0 12px 10px rgba(4,7,16,.82);border-radius:4px}
+}
