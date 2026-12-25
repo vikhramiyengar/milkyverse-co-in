@@ -292,10 +292,13 @@ body:has(.cinema) #mv-brief-fab{display:none}
 .cinema [data-cat][aria-current=true]{color:#fff1e9;border-color:#f06a45;background:#d24d2e}
 .cinema [id=portfolio]{display:grid;grid-template-columns:minmax(0,1fr) clamp(256px,24vw,375px);gap:clamp(22px,2.2vw,40px);scroll-margin-top:160px}
 .cinema [data-short]{display:none}
+.cinema [data-reel-track]{overflow-anchor:none}
+.cinema [data-pinned]{position:sticky}
+.cinema [data-pinned] [data-hint]{color:var(--coral)}
 .cinema [data-stage]{min-width:0}
-.cinema [data-image]{display:block;width:100%;aspect-ratio:16/9;contain:size;cursor:zoom-in;touch-action:pan-y;background:#09090b}
+.cinema [data-image]{display:block;position:relative;isolation:isolate;overflow:hidden;width:100%;aspect-ratio:16/9;max-height:max(215px,100svh - 250px);contain:size;cursor:zoom-in;touch-action:pan-y;background:#09090b}
 .cinema [data-image] img,.cinema [data-grid] img,.cinema [data-strip] img{object-fit:contain;object-position:center}
-.cinema [data-image] img{width:100%;height:100%}
+.cinema [data-image] img{position:absolute;inset:0;width:100%;height:100%;background:#09090b center/contain no-repeat;box-shadow:0 -14px 38px #0006}
 .cinema [data-footer]{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:16px}
 .cinema small,.cinema [data-list-head],.cinema [data-position],.cinema sup{font:500 11px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.07em}
 .cinema [data-caption] small{display:flex;align-items:baseline;gap:12px;color:#b4b4ba;margin-bottom:4px}
@@ -366,6 +369,7 @@ body:has(.cinema) #mv-brief-fab{display:none}
   .navLinks{gap:16px}
 }
 @media(max-width:900px){
+  .cinema [data-image]{max-height:max(170px,100svh - 445px)}
   .cinema [id=portfolio]{display:block}
   .cinema [data-list]{height:auto;margin-top:18px}
   .cinema [data-strip]{flex-direction:row;gap:10px;scrollbar-width:none}
@@ -454,6 +458,7 @@ body:has(.cinema) #mv-brief-fab{display:none}
     <nav aria-label="Filter portfolio" data-cats>
       <a href="?cat=all" data-cat="all" aria-label="All"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg><span>All</span><span data-short>All</span></a><a href="?cat=arch" data-cat="arch" aria-label="Architecture & Interiors"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21h20M5 21V8l9-5v18m0-12 5 2v10M9 10v2m0 3v2"/></svg><span>Architecture & Interiors</span><span data-short>Architecture</span></a><a href="?cat=product" data-cat="product" aria-label="Product CGI"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/></svg><span>Product CGI</span><span data-short>Product</span></a><a href="?cat=hardware" data-cat="hardware" aria-label="Hardware & CAD"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v14H5z M9 9h6v6H9z M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3"/></svg><span>Hardware & CAD</span><span data-short>Hardware</span></a><a href="?cat=gaming" data-cat="gaming" aria-label="Gaming & UE5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h8q4 0 5 6l1 5q-1 5-6-1H8q-5 6-6 1l1-5q1-6 5-6ZM6 11.5h4m-2-2v4M15 12h.3m2-2h.3"/></svg><span>Gaming & UE5</span><span data-short>Gaming</span></a><a href="?cat=automotive" data-cat="automotive" aria-label="Automotive"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l3-6h12l3 6v7H3zM3 11h18M6 14h2m8 0h2M5 18v2m14-2v2"/></svg><span>Automotive</span><span data-short>Automotive</span></a>
     </nav>
+    <div data-reel-track>
     <section id="portfolio" aria-label="Showreel" aria-roledescription="carousel">
       <div data-stage>
         <button data-image type="button" aria-label="Open full resolution"></button>
@@ -469,10 +474,11 @@ body:has(.cinema) #mv-brief-fab{display:none}
         </div>
       </div>
       <div data-list>
-        <div data-list-head><span>In this reel</span><a href="#archive">Archive ↓</a></div>
+        <div data-list-head><span data-hint>In this reel</span><a href="#archive">Archive ↓</a></div>
         <div data-strip aria-label="Choose a frame"></div>
       </div>
     </section>
+    </div>
     <section id="archive" aria-labelledby="archive-title">
       <h2 id="archive-title">Frame archive<sup></sup></h2>
       <div data-grid></div>
@@ -738,6 +744,9 @@ body:has(.cinema) #mv-brief-fab{display:none}
   const strip = get("[data-strip]");
   const grid = get("[data-grid]");
   const image = get("[data-image]");
+  const track = get("[data-reel-track]");
+  const panel = get("#portfolio");
+  const cats = get("[data-cats]");
   const modal = get                   ("dialog");
   const master = get                  ("[data-master] img");
   const play = get("[data-action=play]");
@@ -784,17 +793,43 @@ body:has(.cinema) #mv-brief-fab{display:none}
     if (delta) parent.scrollBy({ [axis]: delta, behavior: reduced ? "instant" : "smooth" });
   }
 
-  function show(index        ) {
-    current = (index + reel.length) % reel.length;
-    const p = reel[current];
-    // Reuse the image so the browser keeps its current frame during a source change.
-    const img = image.querySelector("img") ?? new Image();
+  // Keep adjacent originals ready for both scroll directions. Show the thumbnail
+  // immediately if the user gets ahead of the full-resolution download.
+  const frames = new Map                          ();
+  const wrap = (i        ) => (i + reel.length) % reel.length;
+  let pin = 0, stride = 0, offset = 0, position = 0, target = 0, raf = 0;
+  let settle                                           ;
+  function frame(index        ) {
+    const ready = frames.get(index);
+    if (ready) return ready;
+    const p = reel[index];
+    const img = new Image();
     img.alt = p.line;
     img.decoding = "async";
-    img.loading = "eager";
-    img.fetchPriority = "high";
+    img.fetchPriority = index === current ? "high" : "low";
+    img.style.backgroundImage = 'url("' + ("/work/3d/thumb/" + p.slug + ".jpg") + '")';
+    img.onload = () => { img.style.backgroundImage = ""; };
     img.src = "/work/3d/" + p.slug + ".jpg";
-    if (!img.parentElement) image.append(img);
+    frames.set(index, img);
+    return img;
+  }
+
+  function resetLayer(img                  ) {
+    img.style.transform = img.style.opacity = img.style.zIndex = "";
+  }
+
+  function activate(index        ) {
+    current = index;
+    const p = reel[current];
+    const active = frame(current);
+    active.removeAttribute("aria-hidden");
+    resetLayer(active);
+    image.replaceChildren(active);
+    frame(wrap(current + 1));
+    frame(wrap(current - 1));
+    for (const key of frames.keys()) {
+      if (key !== current && key !== wrap(current + 1) && key !== wrap(current - 1)) frames.delete(key);
+    }
     image.setAttribute("aria-label", "View " + p.title + " in full resolution");
     get("[data-counter]").textContent = count(current, reel.length);
     get("[data-category]").textContent = caption(p);
@@ -802,6 +837,84 @@ body:has(.cinema) #mv-brief-fab{display:none}
     Array.from(strip.children).forEach((btn, i) => btn.setAttribute("aria-current", String(i === current)));
     reveal(strip, strip.children[current]               );
     clock(true);
+  }
+
+  function phase() {
+    return stride ? Math.max(0, Math.min(reel.length - 1, (pin - track.getBoundingClientRect().top) / stride)) : 0;
+  }
+
+  // Buttons and autoplay change the frame at the current scroll position.
+  // They never move the document or intercept native wheel/touch scrolling.
+  function show(index        ) {
+    cancelAnimationFrame(raf);
+    clearTimeout(settle);
+    raf = 0;
+    position = target = Math.round(phase());
+    offset = wrap(wrap(index) - position);
+    activate(wrap(index));
+  }
+
+  function paint() {
+    position += (target - position) * .24;
+    if (Math.abs(target - position) < .002) position = target;
+    const slot = Math.round(position);
+    const index = wrap(offset + slot);
+    if (index !== current) activate(index);
+    const active = frame(index);
+    const fraction = position - Math.floor(position);
+    const t = Math.max(0, Math.min(1, (fraction - .16) / .68));
+    if (t > 0 && t < 1) {
+      const back = frame(wrap(offset + Math.floor(position)));
+      const front = frame(wrap(offset + Math.ceil(position)));
+      const other = active === back ? front : back;
+      if (image.lastElementChild !== other) {
+        other.setAttribute("aria-hidden", "true");
+        image.replaceChildren(active, other);
+      }
+      const mix = t * t * (3 - 2 * t);
+      back.style.transform = "translateY(" + (-6 * mix) + "%) scale(" + (1 - .085 * mix) + ")";
+      back.style.opacity = String(1 - .65 * mix);
+      back.style.zIndex = "0";
+      front.style.opacity = "1";
+      front.style.zIndex = "1";
+      front.style.transform = "translateY(" + (100 - 100 * mix) + "%)";
+    } else if (image.childElementCount > 1) {
+      resetLayer(active);
+      image.replaceChildren(active);
+    }
+    progress.style.transform = "scaleX(" + (position / (reel.length - 1)) + ")";
+    raf = position === target ? 0 : requestAnimationFrame(paint);
+  }
+
+  let lastPhase = 0;
+  function scrub() {
+    if (!stride || modal.open) return;
+    const next = phase();
+    if (next === lastPhase) return;
+    lastPhase = next;
+    if (!paused) { paused = true; clock(true); }
+    target = next;
+    if (!raf) raf = requestAnimationFrame(paint);
+    // Settle to a complete image, even if the wheel stopped between two frames.
+    clearTimeout(settle);
+    settle = setTimeout(() => {
+      target = Math.round(next);
+      if (!raf) raf = requestAnimationFrame(paint);
+    }, 145);
+  }
+
+  function measure() {
+    const top = parseFloat(getComputedStyle(cats).top) + cats.offsetHeight;
+    const height = panel.offsetHeight;
+    const spare = innerHeight - top - height;
+    pin = top + Math.max(0, Math.min(60, spare * .35));
+    stride = !reduced && spare >= 0 && reel.length > 1
+      ? Math.round(Math.min(500, Math.max(240, innerHeight * (innerWidth <= 900 ? .4 : .5)))) : 0;
+    track.style.height = stride ? height + (reel.length - 1) * stride + "px" : "";
+    panel.style.top = stride ? pin + "px" : "";
+    panel.toggleAttribute("data-pinned", !!stride);
+    get("[data-hint]").textContent = stride ? "Scroll to explore ↓" : "In this reel";
+    scrub();
   }
 
   function card(p                       , i        , thumb         ) {
@@ -845,7 +958,11 @@ body:has(.cinema) #mv-brief-fab{display:none}
     strip.replaceChildren(...reel.map((p, i) => card(p, i, true)));
     strip.scrollTo(0, 0);
     grid.replaceChildren(...archive.map((p, i) => card(p, i, false)));
+    frames.clear();
+    offset = lastPhase = 0;
     show(0);
+    offset = 0;
+    measure();
   }
 
   function zoom(on         ) {
@@ -895,8 +1012,9 @@ body:has(.cinema) #mv-brief-fab{display:none}
       url.searchParams.set("cat", tab.dataset.cat );
       if (location.protocol === "file:") location.hash = tab.dataset.cat ;
       else history.replaceState(history.state, "", url);
-      select();
       if (root.getBoundingClientRect().top < 0) root.scrollIntoView({ behavior: "instant" });
+      select();
+      show(0);
       return;
     }
     const btn = target.closest("button");
@@ -912,7 +1030,7 @@ body:has(.cinema) #mv-brief-fab{display:none}
     else if (btn.dataset.action === "prev") step(-1);
     else if (btn.dataset.action === "next") step(1);
     else if (btn.dataset.action === "close") modal.close();
-    else if (btn === play) { paused = !paused; clock(); }
+    else if (btn === play) { paused = !paused; show(current); }
   }, { signal });
 
   let start                   ;
@@ -965,15 +1083,23 @@ body:has(.cinema) #mv-brief-fab{display:none}
     if (visible !== entry.isIntersecting) { visible = entry.isIntersecting; clock(); }
   });
   observer.observe(image);
+  const sizes = new ResizeObserver(measure);
+  sizes.observe(panel);
+  sizes.observe(cats);
+  window.addEventListener("resize", measure, { signal });
+  window.addEventListener("scroll", scrub, { signal, passive: true });
   select();
   return () => {
     events.abort();
+    sizes.disconnect();
+    cancelAnimationFrame(raf);
+    clearTimeout(settle);
     observer.disconnect();
     sticky.disconnect();
     clearTimeout(timer);
     modal.close();
   };
-})(document.querySelector('.cinema'), ...[[{"key":"all","label":"All","heading":"3D Showreel","subject":"3D","intro":"A selection of work across product, architecture, hardware, automotive and games.","icon":"M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"},{"key":"arch","label":"Architecture & Interiors","heading":"Architecture & Interiors","subject":"Architecture 3D","intro":"See how daylight, finishes and scale shape a space before construction begins.","icon":"M2 21h20M5 21V8l9-5v18m0-12 5 2v10M9 10v2m0 3v2"},{"key":"product","label":"Product CGI","heading":"Product CGI","subject":"Product CGI","intro":"Launch imagery for fragrance, skincare and consumer brands, from pack shots to campaign art.","icon":"M3 7l9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"},{"key":"hardware","label":"Hardware & CAD","heading":"Hardware & CAD","subject":"Hardware & CAD 3D","intro":"Exploded views and renders that show how a device works, down to the last component.","icon":"M5 5h14v14H5z M9 9h6v6H9z M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3"},{"key":"gaming","label":"Gaming & UE5","heading":"Gaming & UE5","subject":"Gaming & UE5 3D","intro":"Characters, props and environments for real-time worlds and cinematic reveals.","icon":"M8 6h8q4 0 5 6l1 5q-1 5-6-1H8q-5 6-6 1l1-5q1-6 5-6ZM6 11.5h4m-2-2v4M15 12h.3m2-2h.3"},{"key":"automotive","label":"Automotive","heading":"Automotive & VFX","subject":"Automotive & VFX 3D","intro":"Engineering cutaways, street composites and studio lighting for vehicle launches.","icon":"M3 11l3-6h12l3 6v7H3zM3 11h18M6 14h2m8 0h2M5 18v2m14-2v2"}],[{"slug":"arch-ridge-house","title":"Ridge House","cat":"arch","sector":"AI concept","h":450,"line":"A cantilevered villa at blue hour, with the timber soffit and hillside lights reflected in the infinity pool.","chips":["Residential","Blue hour","Exterior"]},{"slug":"arch-lake-terraces","title":"Lake Terraces","cat":"arch","sector":"AI concept","h":450,"line":"An aerial view of planted roofs and a winding lane stepping down the slope towards the lake.","chips":["Masterplan","Aerial view","Landscape"]},{"slug":"arch-courtyard","title":"Frangipani Court","cat":"arch","sector":"AI concept","h":450,"line":"Slatted teak throws strips of afternoon light across a reflecting pool and a courtyard of rammed earth.","chips":["Tropical residence","Daylight","Courtyard"]},{"slug":"arch-onyx-lobby","title":"Onyx Lobby","cat":"arch","sector":"AI concept","h":450,"line":"A backlit onyx desk catches the light of suspended glass globes in a walnut hotel lobby.","chips":["Hospitality","Interior","Material study"]},{"slug":"villa-exterior","title":"Villa Exterior","cat":"arch","sector":"Luxury villas · Hospitality","h":450,"line":"White volumes, a still pool and first sun across travertine.","chips":["4K exterior still","Day-to-dusk set","Brochure plate","Pre-launch deck"]},{"slug":"luxe-bathroom","title":"Luxurious Bathroom","cat":"arch","sector":"Interiors · Hospitality","h":534,"line":"Honed marble, fluted glass and a tub with a horizon.","chips":["4K interior still","Material board","Listing crops","Brochure plate"]},{"slug":"luxe-bedroom","title":"Luxurious Bedroom","cat":"arch","sector":"Interiors · Residential","h":534,"line":"Microcement, crumpled linen and soft daylight.","chips":["4K interior still","Material board","Listing crops","Pre-launch deck"]},{"slug":"living-room-2","title":"Living Room","cat":"arch","sector":"Interiors · Residential","h":450,"line":"A white sectional on polished concrete in north light.","chips":["4K interior still","Furniture swap ready","Listing crops","Brochure plate"]},{"slug":"minimal-dining","title":"Minimal Dining","cat":"arch","sector":"Interiors · Furniture","h":476,"line":"Oiled oak, matte plaster and morning sun through a sheer drape.","chips":["4K interior still","Furniture hero","Catalogue crops","Material board"]},{"slug":"product-emerald-tide","title":"Emerald Tide","cat":"product","sector":"AI concept","h":450,"line":"A gold ring rests on wet mother-of-pearl. Light through the emerald leaves a green reflection beneath it.","chips":["Fine jewellery","Macro","Refraction"]},{"slug":"product-rouge","title":"Rouge Satin","cat":"product","sector":"AI concept","h":450,"line":"A sweep of cherry pigment frames a velvet lipstick and its finely ribbed gold collar.","chips":["Beauty","Colour study","Campaign still"]},{"slug":"campaign-solea-no04","title":"Solea N°04","cat":"product","sector":"Studio R&D Spec · Luxury Beauty","h":450,"line":"Faceted smoked-amber flacon bursting through volcanic basalt with levitating liquid gold.","chips":["Hero launch plate","Gold-foil pack CGI","4:5 + 9:16 cuts","Fluid sim"]},{"slug":"pack-titanium-horology","title":"Titanium Horology Macro","cat":"product","sector":"Luxury · Watches & hardware","h":450,"line":"Brushed Grade-5 titanium, skeletonised bridges and sapphire crystal on wet basalt.","chips":["Macro hero still","360° turntable","9:16 paid hook","Finish variants"]},{"slug":"pack-botanical-serum","title":"Botanical Serum Pack","cat":"product","sector":"D2C · Skincare & beauty","h":450,"line":"Frosted amber glass, suspended oil micro-droplets and warm slate caustics.","chips":["PDP hero still","9:16 macro loop","Label-swap ready","Shade variants"]},{"slug":"pack-obsidian-beverage","title":"Obsidian Beverage Splash","cat":"product","sector":"D2C · Beverage & FMCG","h":450,"line":"Matte black aluminium, cold condensation beads and a frozen amber liquid ribbon.","chips":["High-speed CGI still","9:16 Reels opener","Flavour-swap ready","OOH key visual"]},{"slug":"campaign-kinetik-zerog","title":"Kinetik Zero G","cat":"product","sector":"Studio R&D Spec · Beverage CGI","h":450,"line":"Brushed gunmetal can smashing through shattered glacier ice and frozen citrus splash at 1/10,000s.","chips":["High-speed CGI","Ice & liquid sim","Flavour-swap master","OOH key visual"]},{"slug":"campaign-velox-mk4","title":"Velox MK4","cat":"product","sector":"Studio R&D Spec · Footwear CGI","h":450,"line":"Raw-carbon performance sneaker suspended in a brutalist wind tunnel with emerald airflow trails.","chips":["Launch key visual","Knit & carbon shader","Aero trail sim","Colourway swaps"]},{"slug":"honey-product","title":"Honey Pack CGI","cat":"product","sector":"D2C · Food & beverage","h":1066,"line":"Optical glass, raw honey and turned oak under a single amber key.","chips":["PDP hero still","9:16 pour loop","Label-swap ready","Macro crops"]},{"slug":"ad-solea-commercial","title":"Luxury Beauty · Ad Template","cat":"product","sector":"Studio R&D Spec · 4:5 + 9:16 Kit","h":450,"line":"Finished Meta Feed 4:5 and Reels 9:16 launch templates composited over our master fragrance CGI study.","chips":["4:5 Meta static","9:16 Reels opener","Vector typography","Offer-swap ready"]},{"slug":"ad-kinetik-commercial","title":"Beverage · Paid Ad Template","cat":"product","sector":"Studio R&D Spec · 4:5 + 9:16 Kit","h":450,"line":"Scroll-stopping paid social and Reels creative template built directly on our ice-shatter beverage scene.","chips":["4:5 Feed ad","9:16 Reels hook","Zero physical shoot","Rapid SKU variants"]},{"slug":"ad-velox-commercial","title":"Footwear · Launch Ad Template","cat":"product","sector":"Studio R&D Spec · 4:5 + 9:16 Kit","h":450,"line":"Multi-placement launch ad architecture pairing wind-tunnel footwear CGI with crisp editorial vector copy.","chips":["4:5 Feed static","9:16 Story / Reels","PDP hero plate","OOH billboard"]},{"slug":"hardware-mono-speaker","title":"Mono Speaker","cat":"hardware","sector":"AI concept","h":450,"line":"An exploded speaker concept separates the walnut housing, amplifier, driver and woven grille.","chips":["Audio","Exploded view","Industrial design"]},{"slug":"campaign-aether-one","title":"Aether One","cat":"hardware","sector":"Studio R&D Spec · Audio Hardware","h":450,"line":"CNC bead-blasted titanium headphones with exploded copper planar driver and acoustic wave ripples.","chips":["Exploded CAD CGI","4K hardware plate","Investor deck hero","Turntable ready"]},{"slug":"proto-aura-ring","title":"Biometric Smart Ring CGI","cat":"hardware","sector":"Industrial Look-Dev · Exploded CAD","h":450,"line":"Exploded Grade-5 titanium smart ring study revealing gold-trace flex-PCB, optical PPG LEDs and curved micro-battery.","chips":["Exploded CAD study","PCB & optics shader","Pre-tooling hero","Series-A deck"]},{"slug":"proto-kestrel-drone","title":"Modular Recon Drone","cat":"hardware","sector":"Hardware CGI · Robotics CAD","h":450,"line":"Forged-carbon folding quad-rotor concept with detached LiDAR and thermal gimbal pod showing gold pogo-pin mount.","chips":["Modular payload CAD","Carbon & amber PBR","Investor keynote","360° turntable"]},{"slug":"proto-orbit-ar","title":"Spatial AR Eyewear","cat":"hardware","sector":"Industrial Look-Dev · Optics CAD","h":450,"line":"Smoked-titanium spatial AR glasses concept with micro-OLED waveguide lenses and exposed hinge engineering.","chips":["Pre-tooling CAD","Optics shader","Investor deck hero","360° turntable"]},{"slug":"proto-synth-m1","title":"Modular Field Synth","cat":"hardware","sector":"Hardware CGI · CNC Design","h":450,"line":"Bead-blasted CNC aluminum portable synthesizer study with exploded rotary encoder stack and crisp OLED display.","chips":["Exploded CAD view","CMFP material study","Kickstarter hero","Packaging plate"]},{"slug":"proto-vectr-r4","title":"Autonomous Quadruped","cat":"hardware","sector":"Industrial Look-Dev · Carbon CAD","h":450,"line":"Forged-carbon autonomous inspection quadruped concept with anodized amber dampers, articulated joints and LiDAR.","chips":["Robotics CAD CGI","Kinematics-ready","Trade-show still","Series-A deck"]},{"slug":"cad-optical-gimbal","title":"Exploded LiDAR Gimbal","cat":"hardware","sector":"Industrial · Deep-tech CAD","h":450,"line":"Carbon-fibre housing, coated optical elements, copper stators and micro-fasteners.","chips":["Exploded CAD view","4K cutaway plate","Investor deck still","Assembly loop"]},{"slug":"ad-aether-commercial","title":"Audio Hardware · Ad Template","cat":"hardware","sector":"Studio R&D Spec · 4:5 + 9:16 Kit","h":450,"line":"Hardware launch ad template turning one exploded CAD assembly into paid social, Reels, and PDP assets.","chips":["4:5 Product ad","9:16 Driver reveal","Pre-tooling ready","Deck-ready stills"]},{"slug":"ad-orbit-commercial","title":"AR Eyewear · Launch Ad Template","cat":"hardware","sector":"Studio R&D Spec · 4:5 + 9:16 Kit","h":450,"line":"Concept launch ad template demonstrating how one pre-tooling hardware CAD asset converts into 4:5 and 9:16 ads.","chips":["4:5 Launch template","9:16 Reels opener","Vector typography","Pre-order ready"]},{"slug":"ad-synth-commercial","title":"Field Synth · Launch Ad Template","cat":"hardware","sector":"Studio R&D Spec · 4:5 + 9:16 Kit","h":450,"line":"Concept crowdfunding and paid social launch template built directly over the exploded CNC synthesizer study.","chips":["4:5 Paid static","9:16 Exploded Reel","CMFP swap ready","Crowdfunding kit"]},{"slug":"ad-vectr-commercial","title":"Robotics · Enterprise Launch Kit","cat":"hardware","sector":"Studio R&D Spec · 4:5 + 9:16 Kit","h":450,"line":"Concept enterprise B2B, LinkedIn and Series-A visual launch kit anchored by the autonomous quadruped hardware CGI.","chips":["4:5 LinkedIn template","9:16 Kinematics cut","Keynote plates","Enterprise B2B"]},{"slug":"auto-salt-run","title":"Salt Run","cat":"automotive","sector":"AI concept","h":450,"line":"A vermilion longtail crosses a salt flat, its wheels blurred against the mountains.","chips":["Electric coupé","Panning study","Exterior"]},{"slug":"auto-apex-moto","title":"Eclipse","cat":"automotive","sector":"AI concept","h":450,"line":"Side lighting traces the satin bodywork and exposed suspension of an electric café racer.","chips":["Motorcycle","Studio lighting","Profile"]},{"slug":"proto-ev-hypercar","title":"EV Hypercar","cat":"automotive","sector":"Hardware CGI · Automotive Cutaway","h":450,"line":"Forged-carbon electric hypercar sectioned to reveal axial-flux motors, titanium pushrod dampers and solid-state battery pack.","chips":["Engineering cutaway","Carbon & titanium PBR","Keynote hero plate","4K turntable"]},{"slug":"automotive-studio","title":"Automotive Studio","cat":"automotive","sector":"Automotive · Studio","h":450,"line":"Carbon fibre and clearcoat under garage fluorescents, doors raised.","chips":["4K studio still","Turntable-ready scene","16:9 film plate","9:16 cut"]},{"slug":"real-world-cgi","title":"Street Composite","cat":"automotive","sector":"Automotive · Launch film","h":450,"line":"A CGI car parked on a real street, matched to overcast light.","chips":["Camera-matched composite","Launch key visual","OOH plate","9:16 cut"]},{"slug":"sci-fi-automotive","title":"Sci-Fi Automotive","cat":"automotive","sector":"Automotive · Concept","h":450,"line":"Iridescent paint and neon spill on a wet floor.","chips":["Concept key visual","4K still","Loop-ready scene","9:16 cut"]},{"slug":"abandoned-car","title":"Abandoned Car","cat":"automotive","sector":"Hard-surface · Environment","h":356,"line":"Oxidised steel and cracked glass in tall grass at last light.","chips":["Weathered hard-surface","Environment still","Wide film plate","Detail crops"]},{"slug":"game-cloud-harbour","title":"Cloud Harbour","cat":"gaming","sector":"AI concept","h":450,"line":"A red-sailed merchant ship docks between sandstone spires above a bank of clouds.","chips":["Fantasy","Environment design","Key art"]},{"slug":"game-unit09-mech","title":"Unit-09","cat":"gaming","sector":"AAA Gaming · Original UE5 Concept","h":450,"line":"Weathered tactical recon mech kneeling inside a flooded brutalist hangar under volumetric Lumen light.","chips":["UE5 Lumen scene","Rigged hard-surface","4K PBR trim sheets","Trailer keyframe"]},{"slug":"game-aegis-cockpit","title":"Orbital Fighter Cockpit","cat":"gaming","sector":"AAA Gaming · First-Person Interior","h":450,"line":"First-person orbital interceptor cockpit with brushed-titanium HOTAS, volumetric glass HUD and planetary horizon.","chips":["UE5 interior level","Volumetric HUD","Material wear pass","60 FPS ready"]},{"slug":"game-valkyrie-bust","title":"Cybernetic Pilot Bust","cat":"gaming","sector":"AAA Gaming · UE5 MetaHuman","h":450,"line":"Real-time cybernetic pilot portrait with pore-level skin shading, titanium jaw seam and forged-carbon collar.","chips":["UE5 MetaHuman","Subsurface skin","Hard-surface suit","Cinematic close-up"]},{"slug":"game-kronos-leviathan","title":"Abyssal Boss Creature","cat":"gaming","sector":"AAA Gaming · Creature Key Art","h":450,"line":"Colossal bio-mechanical sea leviathan erupting from a midnight storm ocean with molten-gold carapace fissures.","chips":["Creature sculpt","Ocean & spray sim","Key art plate","Boss reveal"]},{"slug":"game-cyber-alley","title":"Rain-Soaked Megacity Level","cat":"gaming","sector":"AAA Gaming · UE5 Environment Art","h":450,"line":"Midnight brutalist sci-fi alley with ray-traced puddles, volumetric cyan fog, steam vents and overhead conduits.","chips":["UE5 Lumen & ray-trace","Modular level kit","Weather shaders","Atmospheric lighting"]},{"slug":"game-obsidian-citadel","title":"Obsidian Citadel Boss Arena","cat":"gaming","sector":"AAA Gaming · Environment Concept","h":450,"line":"Colossal dark-fantasy boss arena anchored by a fractured levitating golden monolith and storm-lit god rays.","chips":["Environment concept","Modular kitbash","Lighting pass","Key art plate"]},{"slug":"game-exo-armor","title":"Tactical Exo-Armor Turntable","cat":"gaming","sector":"AAA Gaming · Character Look-Dev","h":450,"line":"Full-body sci-fi exosuit character look-dev on dark concrete turntable with ceramic plates and titanium actuators.","chips":["Game-ready character","4K PBR armor","Turntable look-dev","Rig-ready topology"]},{"slug":"game-mk07-carbine","title":"Rail-Carbine Hero Prop","cat":"gaming","sector":"AAA Gaming · PBR Hero Weapon","h":450,"line":"First-person hero rail-carbine with glowing emerald plasma coils, machined receiver and wear-map detailing.","chips":["FPS hero weapon","LOD0–LOD3 ready","4K PBR maps","Engine-ready FBX"]},{"slug":"tank-banger","title":"Armoured Vehicle","cat":"gaming","sector":"Hard-surface · Cinematic","h":436,"line":"Armour plate, chipped enamel and concrete rubble.","chips":["Hard-surface model","Cinematic still","Film plate","Breakdown frames"]},{"slug":"calm-before-the-storm","title":"Calm Before the Storm","cat":"gaming","sector":"Cinematic · Environment","h":370,"line":"Two figures, one fire and a patient sea under storm cloud.","chips":["Cinematic key frame","Wide film plate","Campaign still","9:16 crop"]}],["arch-ridge-house","product-emerald-tide","hardware-mono-speaker","auto-salt-run","game-cloud-harbour"],4500,"mailto:connect@milkyverse.co.in?subject=3D%20Brief"]);
+})(document.querySelector('.cinema'), ...[[{"key":"all","label":"All","heading":"3D Showreel","subject":"3D","intro":"A selection of work across product, architecture, hardware, automotive and games.","icon":"M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"},{"key":"arch","label":"Architecture & Interiors","heading":"Architecture & Interiors","subject":"Architecture 3D","intro":"See how daylight, finishes and scale shape a space before construction begins.","icon":"M2 21h20M5 21V8l9-5v18m0-12 5 2v10M9 10v2m0 3v2"},{"key":"product","label":"Product CGI","heading":"Product CGI","subject":"Product CGI","intro":"Launch imagery for fragrance, skincare and consumer brands, from pack shots to campaign art.","icon":"M3 7l9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"},{"key":"hardware","label":"Hardware & CAD","heading":"Hardware & CAD","subject":"Hardware & CAD 3D","intro":"Exploded views and renders that show how a device works, down to the last component.","icon":"M5 5h14v14H5z M9 9h6v6H9z M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3"},{"key":"gaming","label":"Gaming & UE5","heading":"Gaming & UE5","subject":"Gaming & UE5 3D","intro":"Characters, props and environments for real-time worlds and cinematic reveals.","icon":"M8 6h8q4 0 5 6l1 5q-1 5-6-1H8q-5 6-6 1l1-5q1-6 5-6ZM6 11.5h4m-2-2v4M15 12h.3m2-2h.3"},{"key":"automotive","label":"Automotive","heading":"Automotive & VFX","subject":"Automotive & VFX 3D","intro":"Engineering cutaways, street composites and studio lighting for vehicle launches.","icon":"M3 11l3-6h12l3 6v7H3zM3 11h18M6 14h2m8 0h2M5 18v2m14-2v2"}],[{"slug":"arch-ridge-house","title":"Ridge House","cat":"arch","sector":"AI concept","h":450,"line":"A cantilevered villa at blue hour, with the timber soffit and hillside lights reflected in the infinity pool.","chips":["Residential","Blue hour","Exterior"]},{"slug":"arch-lake-terraces","title":"Lake Terraces","cat":"arch","sector":"AI concept","h":450,"line":"An aerial view of planted roofs and a winding lane stepping down the slope towards the lake.","chips":["Masterplan","Aerial view","Landscape"]},{"slug":"arch-courtyard","title":"Frangipani Court","cat":"arch","sector":"AI concept","h":450,"line":"Slatted teak throws strips of afternoon light across a reflecting pool and a courtyard of rammed earth.","chips":["Tropical residence","Daylight","Courtyard"]},{"slug":"arch-onyx-lobby","title":"Onyx Lobby","cat":"arch","sector":"AI concept","h":450,"line":"A backlit onyx desk catches the light of suspended glass globes in a walnut hotel lobby.","chips":["Hospitality","Interior","Material study"]},{"slug":"villa-exterior","title":"Villa Exterior","cat":"arch","sector":"Luxury villas · Hospitality","h":450,"line":"White volumes, a still pool and first sun across travertine.","chips":["4K exterior still","Day-to-dusk set","Brochure plate","Pre-launch deck"]},{"slug":"luxe-bathroom","title":"Luxurious Bathroom","cat":"arch","sector":"Interiors · Hospitality","h":534,"line":"Honed marble, fluted glass and a tub with a horizon.","chips":["4K interior still","Material board","Listing crops","Brochure plate"]},{"slug":"luxe-bedroom","title":"Luxurious Bedroom","cat":"arch","sector":"Interiors · Residential","h":534,"line":"Microcement, crumpled linen and soft daylight.","chips":["4K interior still","Material board","Listing crops","Pre-launch deck"]},{"slug":"living-room-2","title":"Living Room","cat":"arch","sector":"Interiors · Residential","h":450,"line":"A white sectional on polished concrete in north light.","chips":["4K interior still","Furniture swap ready","Listing crops","Brochure plate"]},{"slug":"minimal-dining","title":"Minimal Dining","cat":"arch","sector":"Interiors · Furniture","h":476,"line":"Oiled oak, matte plaster and morning sun through a sheer drape.","chips":["4K interior still","Furniture hero","Catalogue crops","Material board"]},{"slug":"product-emerald-tide","title":"Emerald Tide","cat":"product","sector":"AI concept","h":450,"line":"A gold ring rests on wet mother-of-pearl. Light through the emerald leaves a green reflection beneath it.","chips":["Fine jewellery","Macro","Refraction"]},{"slug":"product-rouge","title":"Rouge Satin","cat":"product","sector":"AI concept","h":450,"line":"A sweep of cherry pigment frames a velvet lipstick and its finely ribbed gold collar.","chips":["Beauty","Colour study","Campaign still"]},{"slug":"campaign-solea-no04","title":"Solea N°04","cat":"product","sector":"Studio R&D Spec · Luxury Beauty","h":450,"line":"Faceted smoked-amber flacon bursting through volcanic basalt with levitating liquid gold.","chips":["Hero launch plate","Gold-foil pack CGI","4:5 + 9:16 cuts","Fluid sim"]},{"slug":"pack-titanium-horology","title":"Titanium Horology Macro","cat":"product","sector":"Luxury · Watches & hardware","h":450,"line":"Brushed Grade-5 titanium, skeletonised bridges and sapphire crystal on wet basalt.","chips":["Macro hero still","360° turntable","9:16 paid hook","Finish variants"]},{"slug":"pack-botanical-serum","title":"Botanical Serum Pack","cat":"product","sector":"D2C · Skincare & beauty","h":450,"line":"Frosted amber glass, suspended oil micro-droplets and warm slate caustics.","chips":["PDP hero still","9:16 macro loop","Label-swap ready","Shade variants"]},{"slug":"pack-obsidian-beverage","title":"Obsidian Beverage Splash","cat":"product","sector":"D2C · Beverage & FMCG","h":450,"line":"Matte black aluminium, cold condensation beads and a frozen amber liquid ribbon.","chips":["High-speed CGI still","9:16 Reels opener","Flavour-swap ready","OOH key visual"]},{"slug":"campaign-kinetik-zerog","title":"Kinetik Zero G","cat":"product","sector":"Studio R&D Spec · Beverage CGI","h":450,"line":"Brushed gunmetal can smashing through shattered glacier ice and frozen citrus splash at 1/10,000s.","chips":["High-speed CGI","Ice & liquid sim","Flavour-swap master","OOH key visual"]},{"slug":"campaign-velox-mk4","title":"Velox MK4","cat":"product","sector":"Studio R&D Spec · Footwear CGI","h":450,"line":"Raw-carbon performance sneaker suspended in a brutalist wind tunnel with emerald airflow trails.","chips":["Launch key visual","Knit & carbon shader","Aero trail sim","Colourway swaps"]},{"slug":"honey-product","title":"Honey Pack CGI","cat":"product","sector":"D2C · Food & beverage","h":1066,"line":"Optical glass, raw honey and turned oak under a single amber key.","chips":["PDP hero still","9:16 pour loop","Label-swap ready","Macro crops"]},{"slug":"hardware-mono-speaker","title":"Mono Speaker","cat":"hardware","sector":"AI concept","h":450,"line":"An exploded speaker concept separates the walnut housing, amplifier, driver and woven grille.","chips":["Audio","Exploded view","Industrial design"]},{"slug":"campaign-aether-one","title":"Aether One","cat":"hardware","sector":"Studio R&D Spec · Audio Hardware","h":450,"line":"CNC bead-blasted titanium headphones with exploded copper planar driver and acoustic wave ripples.","chips":["Exploded CAD CGI","4K hardware plate","Investor deck hero","Turntable ready"]},{"slug":"proto-aura-ring","title":"Biometric Smart Ring CGI","cat":"hardware","sector":"Industrial Look-Dev · Exploded CAD","h":450,"line":"Exploded Grade-5 titanium smart ring study revealing gold-trace flex-PCB, optical PPG LEDs and curved micro-battery.","chips":["Exploded CAD study","PCB & optics shader","Pre-tooling hero","Series-A deck"]},{"slug":"proto-kestrel-drone","title":"Modular Recon Drone","cat":"hardware","sector":"Hardware CGI · Robotics CAD","h":450,"line":"Forged-carbon folding quad-rotor concept with detached LiDAR and thermal gimbal pod showing gold pogo-pin mount.","chips":["Modular payload CAD","Carbon & amber PBR","Investor keynote","360° turntable"]},{"slug":"proto-orbit-ar","title":"Spatial AR Eyewear","cat":"hardware","sector":"Industrial Look-Dev · Optics CAD","h":450,"line":"Smoked-titanium spatial AR glasses concept with micro-OLED waveguide lenses and exposed hinge engineering.","chips":["Pre-tooling CAD","Optics shader","Investor deck hero","360° turntable"]},{"slug":"proto-synth-m1","title":"Modular Field Synth","cat":"hardware","sector":"Hardware CGI · CNC Design","h":450,"line":"Bead-blasted CNC aluminum portable synthesizer study with exploded rotary encoder stack and crisp OLED display.","chips":["Exploded CAD view","CMFP material study","Kickstarter hero","Packaging plate"]},{"slug":"proto-vectr-r4","title":"Autonomous Quadruped","cat":"hardware","sector":"Industrial Look-Dev · Carbon CAD","h":450,"line":"Forged-carbon autonomous inspection quadruped concept with anodized amber dampers, articulated joints and LiDAR.","chips":["Robotics CAD CGI","Kinematics-ready","Trade-show still","Series-A deck"]},{"slug":"cad-optical-gimbal","title":"Exploded LiDAR Gimbal","cat":"hardware","sector":"Industrial · Deep-tech CAD","h":450,"line":"Carbon-fibre housing, coated optical elements, copper stators and micro-fasteners.","chips":["Exploded CAD view","4K cutaway plate","Investor deck still","Assembly loop"]},{"slug":"auto-salt-run","title":"Salt Run","cat":"automotive","sector":"AI concept","h":450,"line":"A vermilion longtail crosses a salt flat, its wheels blurred against the mountains.","chips":["Electric coupé","Panning study","Exterior"]},{"slug":"auto-apex-moto","title":"Eclipse","cat":"automotive","sector":"AI concept","h":450,"line":"Side lighting traces the satin bodywork and exposed suspension of an electric café racer.","chips":["Motorcycle","Studio lighting","Profile"]},{"slug":"proto-ev-hypercar","title":"EV Hypercar","cat":"automotive","sector":"Hardware CGI · Automotive Cutaway","h":450,"line":"Forged-carbon electric hypercar sectioned to reveal axial-flux motors, titanium pushrod dampers and solid-state battery pack.","chips":["Engineering cutaway","Carbon & titanium PBR","Keynote hero plate","4K turntable"]},{"slug":"automotive-studio","title":"Automotive Studio","cat":"automotive","sector":"Automotive · Studio","h":450,"line":"Carbon fibre and clearcoat under garage fluorescents, doors raised.","chips":["4K studio still","Turntable-ready scene","16:9 film plate","9:16 cut"]},{"slug":"real-world-cgi","title":"Street Composite","cat":"automotive","sector":"Automotive · Launch film","h":450,"line":"A CGI car parked on a real street, matched to overcast light.","chips":["Camera-matched composite","Launch key visual","OOH plate","9:16 cut"]},{"slug":"sci-fi-automotive","title":"Sci-Fi Automotive","cat":"automotive","sector":"Automotive · Concept","h":450,"line":"Iridescent paint and neon spill on a wet floor.","chips":["Concept key visual","4K still","Loop-ready scene","9:16 cut"]},{"slug":"abandoned-car","title":"Abandoned Car","cat":"automotive","sector":"Hard-surface · Environment","h":356,"line":"Oxidised steel and cracked glass in tall grass at last light.","chips":["Weathered hard-surface","Environment still","Wide film plate","Detail crops"]},{"slug":"game-cloud-harbour","title":"Cloud Harbour","cat":"gaming","sector":"AI concept","h":450,"line":"A red-sailed merchant ship docks between sandstone spires above a bank of clouds.","chips":["Fantasy","Environment design","Key art"]},{"slug":"game-unit09-mech","title":"Unit-09","cat":"gaming","sector":"AAA Gaming · Original UE5 Concept","h":450,"line":"Weathered tactical recon mech kneeling inside a flooded brutalist hangar under volumetric Lumen light.","chips":["UE5 Lumen scene","Rigged hard-surface","4K PBR trim sheets","Trailer keyframe"]},{"slug":"game-aegis-cockpit","title":"Orbital Fighter Cockpit","cat":"gaming","sector":"AAA Gaming · First-Person Interior","h":450,"line":"First-person orbital interceptor cockpit with brushed-titanium HOTAS, volumetric glass HUD and planetary horizon.","chips":["UE5 interior level","Volumetric HUD","Material wear pass","60 FPS ready"]},{"slug":"game-valkyrie-bust","title":"Cybernetic Pilot Bust","cat":"gaming","sector":"AAA Gaming · UE5 MetaHuman","h":450,"line":"Real-time cybernetic pilot portrait with pore-level skin shading, titanium jaw seam and forged-carbon collar.","chips":["UE5 MetaHuman","Subsurface skin","Hard-surface suit","Cinematic close-up"]},{"slug":"game-kronos-leviathan","title":"Abyssal Boss Creature","cat":"gaming","sector":"AAA Gaming · Creature Key Art","h":450,"line":"Colossal bio-mechanical sea leviathan erupting from a midnight storm ocean with molten-gold carapace fissures.","chips":["Creature sculpt","Ocean & spray sim","Key art plate","Boss reveal"]},{"slug":"game-cyber-alley","title":"Rain-Soaked Megacity Level","cat":"gaming","sector":"AAA Gaming · UE5 Environment Art","h":450,"line":"Midnight brutalist sci-fi alley with ray-traced puddles, volumetric cyan fog, steam vents and overhead conduits.","chips":["UE5 Lumen & ray-trace","Modular level kit","Weather shaders","Atmospheric lighting"]},{"slug":"game-obsidian-citadel","title":"Obsidian Citadel Boss Arena","cat":"gaming","sector":"AAA Gaming · Environment Concept","h":450,"line":"Colossal dark-fantasy boss arena anchored by a fractured levitating golden monolith and storm-lit god rays.","chips":["Environment concept","Modular kitbash","Lighting pass","Key art plate"]},{"slug":"game-exo-armor","title":"Tactical Exo-Armor Turntable","cat":"gaming","sector":"AAA Gaming · Character Look-Dev","h":450,"line":"Full-body sci-fi exosuit character look-dev on dark concrete turntable with ceramic plates and titanium actuators.","chips":["Game-ready character","4K PBR armor","Turntable look-dev","Rig-ready topology"]},{"slug":"game-mk07-carbine","title":"Rail-Carbine Hero Prop","cat":"gaming","sector":"AAA Gaming · PBR Hero Weapon","h":450,"line":"First-person hero rail-carbine with glowing emerald plasma coils, machined receiver and wear-map detailing.","chips":["FPS hero weapon","LOD0–LOD3 ready","4K PBR maps","Engine-ready FBX"]},{"slug":"tank-banger","title":"Armoured Vehicle","cat":"gaming","sector":"Hard-surface · Cinematic","h":436,"line":"Armour plate, chipped enamel and concrete rubble.","chips":["Hard-surface model","Cinematic still","Film plate","Breakdown frames"]},{"slug":"calm-before-the-storm","title":"Calm Before the Storm","cat":"gaming","sector":"Cinematic · Environment","h":370,"line":"Two figures, one fire and a patient sea under storm cloud.","chips":["Cinematic key frame","Wide film plate","Campaign still","9:16 crop"]}],["arch-ridge-house","product-emerald-tide","hardware-mono-speaker","auto-salt-run","game-cloud-harbour"],4500,"mailto:connect@milkyverse.co.in?subject=3D%20Brief"]);
 
   // tab groups: roving tabindex, arrow keys, one panel per tab
   $$('[role="tablist"]').forEach(function(list){
