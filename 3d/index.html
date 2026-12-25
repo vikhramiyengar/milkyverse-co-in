@@ -3,18 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>3D, UE5 Gaming &amp; Commercial CGI Showreel — Milkyverse Studio Mumbai</title>
+  <title>3D Showreel &amp; CGI Portfolio — Milkyverse Studio Mumbai</title>
   <meta name="description" content="Milkyverse is a 3D, Unreal Engine 5, and commercial CGI studio in Mumbai. AAA gaming environments and characters, hardware CAD look-dev, and campaign CGI delivered with engine-ready .uproject/.fbx/.blend source files or 4K launch cuts.">
   <meta name="theme-color" content="#09090B">
   <link rel="canonical" href="https://milkyverse.co.in/3d/">
   <link rel="icon" href="/icon.svg" type="image/svg+xml" sizes="any">
-  <link rel="preload" as="image" href="/work/3d/thumb/game-unit09-mech.jpg" fetchpriority="high">
   <link rel="preload" as="font" type="font/woff2" href="/fonts/21ca8f3f56c22ca2-s.p.1cp9-4nby68jc.woff2" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"></noscript>
-  <meta property="og:title" content="3D, UE5 Gaming &amp; Commercial CGI Showreel — Milkyverse">
+  <meta property="og:title" content="3D Showreel &amp; CGI Portfolio — Milkyverse">
   <meta property="og:description" content="AAA gaming environments and characters, hardware CAD look-dev and campaign CGI, delivered with engine-ready source files or 4K launch cuts.">
   <meta property="og:url" content="https://milkyverse.co.in/3d/">
   <meta property="og:site_name" content="Milkyverse">
@@ -71,7 +70,6 @@ a{color:inherit;text-decoration:none}
 /* the exposure filter on <main> would make it the containing block for the fixed nav */
 main:has(.page){filter:none}
 html:has(.page),body:has(.page){background:#09090B}
-html:has(.lb[open]){overflow:hidden}
 .page :where(h1,h2,h3,p,ul,dl,dd,figure){margin:0}
 .page :where(ul){padding:0;list-style:none}
 .page :where(button){font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
@@ -127,107 +125,13 @@ html:has(.lb[open]){overflow:hidden}
 .nav{position:fixed;inset:0 0 auto;z-index:50;background:rgba(9,9,11,.78);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.07)}
 .navIn{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:0 24px;height:60px;width:min(1328px,100% - 48px);margin-inline:auto}
 .brand{display:inline-flex;align-items:center;gap:10px;justify-self:start;font-size:15px;font-weight:600;letter-spacing:-.02em;color:var(--ink)}
-.brand i{width:8px;height:8px;border-radius:50%;background:var(--ink)}
 .navLinks{display:flex;gap:28px;font-size:13px;color:var(--mut)}
 .navLinks a{white-space:nowrap;transition:color .15s}
 .navLinks a:hover{color:var(--ink)}
 .navLinks a[aria-current="page"]{color:var(--ink);font-weight:500}
 .navIn .btn{justify-self:end}
 
-/* hero: display headline over the frameless showreel stage */
-.hero{position:relative;padding:116px 0 84px}
-.heroHead{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:28px 64px;align-items:end;margin-bottom:40px}
-.status{display:inline-flex;align-items:center;gap:10px;margin-bottom:22px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;line-height:1.5;color:var(--warm)}
-.dot{width:6px;height:6px;flex:none;border-radius:50%;background:#10B981;box-shadow:0 0 0 3px rgba(16,185,129,.15)}
-.h1{padding-bottom:.1em;font-family:var(--disp);font-size:clamp(44px,6.4vw,92px);font-weight:650;letter-spacing:-.06em;line-height:.92;text-wrap:balance;
-  background:linear-gradient(180deg,#FFFFFF 35%,#A1A1AA 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
-.h1 small{display:block;margin-bottom:16px;font-family:var(--sans);font-size:clamp(17px,1.6vw,23px);font-weight:400;letter-spacing:-.02em;line-height:1.3;-webkit-text-fill-color:var(--mut);color:var(--mut)}
-.h1 em{-webkit-text-fill-color:var(--coral);color:var(--coral)}
-.sub{margin-bottom:24px;font-size:16px;line-height:1.6;color:var(--mut)}
 .ctas{display:flex;flex-wrap:wrap;gap:12px}
-
-/* showreel stage: frameless cinema frame, one image element per pass, so a mode switch never refetches */
-.stg{position:relative}
-.stgView{position:relative;aspect-ratio:21/9;overflow:hidden;border-radius:18px;background:#050506;touch-action:pan-y;user-select:none;-webkit-user-select:none;
-  box-shadow:0 0 0 1px rgba(255,255,255,.09),0 60px 140px -50px #000,0 0 140px -40px rgba(240,106,69,.16)}
-.stgView img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none;animation:stgCut 1.1s var(--ez) both}
-@keyframes stgCut{from{opacity:0;transform:scale(1.05)}}
-.stgView::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(5,5,6,.5),transparent 20%,transparent 72%,rgba(5,5,6,.6))}
-.stg[data-mode="wipe"] .stgView{cursor:ew-resize}
-.stg[data-mode="loupe"] .stgView{cursor:crosshair;touch-action:none}
-/* clay / topology pass: the same frame, desaturated under a hairline mesh, clipped from the handle rightwards */
-.clay{position:absolute;inset:0;clip-path:inset(0 0 0 calc(var(--p,.56) * 100%))}
-.clay img,.lbFig[data-pass="clay"] img{filter:grayscale(1) contrast(1.12) brightness(.92)}
-.clay::after,.lbFig[data-pass="clay"]::after{content:"";position:absolute;inset:0;pointer-events:none;
-  background-image:linear-gradient(rgba(255,255,255,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.1) 1px,transparent 1px);background-size:28px 28px}
-.handle{position:absolute;top:0;bottom:0;left:calc(var(--p,.56) * 100%);z-index:2;width:36px;margin-left:-18px;cursor:ew-resize}
-.handle::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:1px;background:#FAFAFA}
-.handle i{position:absolute;top:50%;left:50%;display:grid;place-items:center;width:36px;height:36px;margin:-18px;border-radius:50%;background:#FAFAFA;color:#09090B;box-shadow:0 0 0 5px rgba(255,255,255,.14),0 2px 8px rgba(0,0,0,.5)}
-.cap{position:absolute;bottom:16px;z-index:3;padding:7px 10px;border-radius:6px;background:rgba(9,9,11,.6);border:1px solid var(--line2);color:var(--ink2);pointer-events:none;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.cap[data-at="l"]{left:16px}
-.cap[data-at="r"]{right:16px;color:var(--mut)}
-.stg:not([data-mode="wipe"]) :is(.clay,.handle,.cap[data-k="wipe"]){display:none}
-.stg:not([data-mode="loupe"]) :is(.lens,.cap[data-k="loupe"]){display:none}
-.lens{position:absolute;left:var(--x,50%);top:var(--y,50%);z-index:2;width:200px;height:200px;margin:-100px;border-radius:50%;border:1px solid rgba(255,255,255,.7);pointer-events:none;
-  background-color:#050506;background-repeat:no-repeat;box-shadow:0 0 0 5px rgba(255,255,255,.1),0 12px 40px rgba(0,0,0,.6)}
-/* player HUD inside the frame, chapter timeline and transport beneath it */
-.reelHud{position:absolute;top:16px;left:16px;right:16px;z-index:6;display:flex;justify-content:space-between;align-items:center;gap:10px;pointer-events:none}
-.reelNow,.reelCount{display:inline-flex;align-items:center;gap:8px;min-width:0;padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(9,9,11,.5);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
-  font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;line-height:1;color:var(--ink2);white-space:nowrap}
-.reelNow span{overflow:hidden;text-overflow:ellipsis}
-.reelDot{width:6px;height:6px;flex:none;border-radius:50%;background:#10B981;box-shadow:0 0 8px rgba(16,185,129,.8)}
-.stg[data-playing="false"] .reelDot{background:var(--dim);box-shadow:none}
-.reelProg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
-.reelSeg{display:flex;flex-direction:column;gap:10px;min-width:0;padding:6px 0 4px;text-align:left}
-.reelBar{position:relative;display:block;height:2px;border-radius:2px;background:rgba(255,255,255,.14);overflow:hidden;transition:background .2s}
-.reelSeg:hover .reelBar{background:rgba(255,255,255,.3)}
-.reelBar i{position:absolute;inset:0;background:#FAFAFA;transform-origin:left center;transform:scaleX(0)}
-.reelSeg[data-state="done"] .reelBar i{transform:scaleX(1)}
-.reelSeg[data-state="active"] .reelBar i{animation:reelFill var(--rm,4500ms) linear forwards}
-.stg[data-playing="false"] .reelSeg[data-state="active"] .reelBar i{animation:none;transform:scaleX(1)}
-@keyframes reelFill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.reelSeg span{overflow:hidden;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;line-height:1.4;text-overflow:ellipsis;white-space:nowrap;color:var(--dim);transition:color .2s}
-.reelSeg span b{margin-right:10px;font-weight:400;color:#52525B}
-.reelSeg:hover span,.reelSeg[data-state="active"] span{color:var(--ink)}
-.reelSeg[data-state="active"] span b{color:var(--warm)}
-.stgDock{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 16px;margin-top:14px}
-.reelCtrl{display:inline-flex;align-items:center;gap:9px;height:36px;padding:0 14px 0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:var(--ink);font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;transition:border-color .15s,background .15s}
-.reelCtrl:hover{border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.08)}
-.reelCtrl .ico{width:13px;height:13px;fill:currentColor;stroke-width:1.6}
-/* commercial deployment preview: the selected render framed for storefront, paid social and decks */
-.stg[data-mode="deploy"] .stgView{display:none}
-.stg:not([data-mode="deploy"]) .deploy{display:none}
-.deploy{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.42fr) minmax(0,1.1fr);gap:16px;align-items:center;padding:24px;border-radius:18px;background:#050506;box-shadow:0 0 0 1px rgba(255,255,255,.09)}
-.dep{display:flex;flex-direction:column;gap:10px;min-width:0}
-.dep img{width:100%;height:100%;object-fit:cover}
-.mock{overflow:hidden;border-radius:10px;border:1px solid var(--line2);background:var(--s1)}
-.pdp{display:grid;grid-template-columns:1.1fr .9fr;aspect-ratio:16/10}
-.pdpSide{display:flex;flex-direction:column;gap:9px;padding:16px;border-left:1px solid var(--line)}
-.pdpSide b{font-size:14px;font-weight:600;letter-spacing:-.02em;line-height:1.3}
-.bar{height:7px;border-radius:4px;background:rgba(255,255,255,.08)}
-.sw{display:flex;gap:6px}
-.sw i{width:16px;height:16px;border-radius:50%;border:1px solid var(--line2);background:#3F3F46}
-.sw i:first-child{background:#FAFAFA;box-shadow:0 0 0 2px var(--s1),0 0 0 3px rgba(255,255,255,.5)}
-.sw i:last-child{background:#18181B}
-.buy{display:grid;place-items:center;height:30px;margin-top:auto;border-radius:6px;background:#FAFAFA;color:#09090B;font-size:11.5px;font-weight:600}
-.reel{position:relative;aspect-ratio:9/16}
-.reel img{position:absolute;inset:0}
-.reel::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 22%,transparent 62%,rgba(0,0,0,.7))}
-.reelUi{position:absolute;inset:auto 10px 10px;z-index:1;display:flex;flex-direction:column;gap:6px;font-size:10.5px;font-weight:500;line-height:1.3;color:#FAFAFA}
-.reelUi em{display:grid;place-items:center;height:24px;border-radius:5px;background:rgba(255,255,255,.92);color:#09090B;font-weight:600}
-.reelTag{position:absolute;top:10px;left:10px;z-index:1}
-.deck{display:grid;grid-template-columns:.8fr 1.2fr;aspect-ratio:16/9}
-.deckSide{display:flex;flex-direction:column;gap:9px;padding:16px}
-.deckSide b{font-size:15px;font-weight:600;letter-spacing:-.025em;line-height:1.25}
-.deckSide .label:last-child{margin-top:auto}
-/* engine-ready / white-label handoff bar */
-.tele{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr;margin-top:20px;overflow:hidden;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.02)}
-.tele div{display:flex;flex-direction:column;gap:6px;min-width:0;padding:16px 20px;border-left:1px solid var(--line);font-size:13.5px;font-weight:500;line-height:1.4;color:var(--ink2)}
-.tele div:first-child{border-left:0}
-.tele b{font-weight:500;color:var(--em)}
-.teleLead{background:linear-gradient(90deg,rgba(16,185,129,.07),transparent 70%)}
-.teleSub{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.04em;color:var(--mut)}
-
 /* sections */
 .sec{position:relative;padding:96px 0;border-top:1px solid var(--hair);scroll-margin-top:60px}
 .secHead{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:20px 64px;align-items:end;margin-bottom:40px}
@@ -237,47 +141,6 @@ html:has(.lb[open]){overflow:hidden}
 .note a{color:var(--ink);text-decoration:underline;text-decoration-color:rgba(255,255,255,.3);text-underline-offset:3px;white-space:nowrap}
 .note a:hover{text-decoration-color:var(--ink)}
 .body{margin-top:20px;font-size:16px;line-height:1.65;color:var(--mut)}
-
-/* portfolio gallery */
-.galBar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 16px;margin-bottom:14px}
-.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.gCard{display:flex;flex-direction:column;min-width:0;overflow:hidden;text-align:left;animation:fade .4s var(--ez);transition:border-color .2s,transform .4s var(--ez),box-shadow .4s var(--ez)}
-.gCard:hover,.gCard:focus-visible{border-color:rgba(255,255,255,.24);transform:translateY(-3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 22px 50px -24px #000}
-.gShot{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--bg);border-bottom:1px solid var(--line)}
-.gShot img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ez)}
-.gCard:hover .gShot img{transform:scale(1.05)}
-.gShot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(9,9,11,.55));opacity:0;transition:opacity .4s}
-.gCard:hover .gShot::after{opacity:1}
-.gShot .pill{position:absolute;top:10px;left:10px;background:rgba(9,9,11,.78);color:var(--ink2);border:1px solid var(--line2)}
-.gMeta{display:flex;flex-direction:column;flex:1;gap:4px;padding:14px 16px 12px}
-.gMeta b{font-size:15px;font-weight:600;letter-spacing:-.02em;line-height:1.3;color:var(--ink)}
-.gMeta > span:not(.label){font-size:13px;line-height:1.5;color:var(--mut)}
-.gFoot{display:flex;justify-content:space-between;gap:10px;margin-top:auto;padding-top:10px}
-.gCard .gFoot{margin-top:auto;border-top:1px solid var(--hair);padding-top:10px}
-.gFoot em{flex:none;color:var(--mut);transition:color .2s}
-.gCard:hover .gFoot em{color:var(--ink)}
-.gFoot span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.gMeta > span:not(.label) + .gFoot{margin-top:10px}
-
-/* lightbox */
-.lb{width:min(1240px,100vw - 32px);max-width:none;max-height:calc(100dvh - 32px);padding:0;border:1px solid var(--line2);border-radius:16px;background:var(--s1);color:var(--ink);overflow:hidden;box-shadow:0 30px 120px rgba(0,0,0,.7)}
-.lb[open]{display:grid;grid-template-columns:minmax(0,1fr) 340px}
-.lb::backdrop{background:rgba(5,5,6,.82);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.lbFig{position:relative;display:grid;place-items:center;min-height:320px;background:#050506}
-.lbFig img{width:100%;height:auto;max-height:calc(100dvh - 34px);object-fit:contain}
-.lbFig[data-busy]::before{content:"Loading full resolution";position:absolute;top:14px;left:14px;z-index:1;padding:6px 9px;border-radius:6px;background:rgba(9,9,11,.78);border:1px solid var(--line2);
-  font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
-.lbSide{display:flex;flex-direction:column;gap:16px;padding:20px;border-left:1px solid var(--line);overflow-y:auto}
-.lbTop{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.lbSide h3{font-size:22px;font-weight:600;letter-spacing:-.025em;line-height:1.2}
-.lbSide > p{font-size:14px;line-height:1.6;color:var(--mut)}
-.lbSide .seg{align-self:flex-start}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.lbNav{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}
-.lbNav .label{margin-right:auto}
-.iconBtn{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:var(--ink2);transition:background .15s,border-color .15s}
-.iconBtn:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16)}
-.iconBtn[data-flip] .ico{transform:scaleX(-1)}
 
 /* deployment matrix */
 .chans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
@@ -363,61 +226,17 @@ html:has(.lb[open]){overflow:hidden}
 .rv[data-in]{opacity:1;transform:none}
 
 @media (max-width:1000px){
-  .heroHead,.secHead,.faqWrap,.cad{grid-template-columns:minmax(0,1fr)}
+  .secHead,.faqWrap,.cad{grid-template-columns:minmax(0,1fr)}
   .faqWrap{gap:40px}
   .cadD{border-left:0;border-top:1px solid var(--line)}
-  .gal{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .tele{grid-template-columns:repeat(3,1fr)}
-  .teleLead{grid-column:1/-1}
-  .tele div:nth-child(2){border-left:0}
-  .tele div:nth-child(n+2){border-top:1px solid var(--line)}
   .chans{grid-template-columns:minmax(0,1fr)}
-  .stgView{aspect-ratio:16/9}
-  .lb[open]{grid-template-columns:minmax(0,1fr);overflow-y:auto}
-  .lbFig{min-height:0}
-  .lbFig img{max-height:56dvh}
-  .lbSide{border-left:0;border-top:1px solid var(--line);overflow:visible}
 }
 @media (max-width:720px){
-  .navIn{grid-template-columns:1fr auto;height:auto;padding-top:9px}
-  .navLinks{grid-column:1/-1;grid-row:2;gap:20px;padding:10px 0 12px;overflow-x:auto;scrollbar-width:none}
-  .navLinks::-webkit-scrollbar{display:none}
-  .hero{padding:132px 0 56px}
-  .heroHead{margin-bottom:28px}
-  .h1{font-size:clamp(40px,12.4vw,64px)}
   .sec{padding:72px 0;scroll-margin-top:92px}
   .secHead{margin-bottom:32px}
   .seg{display:flex}
   .segD{display:none}
   .segM{display:inline}
-  .stgView{aspect-ratio:4/3;border-radius:14px}
-  .reelHud{top:10px;left:10px;right:10px}
-  .reelNow,.reelCount{padding:6px 9px;font-size:9.5px}
-  .cap{bottom:10px;padding:5px 7px;font-size:9px}
-  .cap[data-at="l"]{left:10px}
-  .cap[data-at="r"]{right:10px}
-  .cap[data-at="r"][data-k="wipe"]{display:none}
-  .reelProg{gap:6px}
-  .reelSeg span{font-size:9.5px;letter-spacing:.04em}
-  .reelSeg span b{display:none}
-  .stgDock .seg{flex:1 0 100%}
-  .stgDock .seg button{flex:1;justify-content:center}
-  .tele{grid-template-columns:minmax(0,1fr)}
-  .tele div:nth-child(n){border-left:0}
-  .lens{width:150px;height:150px;margin:-75px}
-  /* deployment frames, compare cards become swipeable rails on phones */
-  .deploy{display:flex;align-items:stretch;gap:12px;padding:16px;border-radius:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
-  .deploy::-webkit-scrollbar{display:none}
-  .dep{flex:0 0 86%;scroll-snap-align:start;justify-content:flex-end}
-  .dep[data-k="reel"]{flex-basis:46%}
-  .tele div{padding:14px 16px}
-  .gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .gMeta{padding:12px 12px 10px}
-  .gMeta > span:not(.label){display:none}
-  .gFoot em{display:none}
-  .lb{width:calc(100vw - 16px);max-height:calc(100dvh - 16px)}
-  .lbFig img{max-height:44dvh}
-  .lbSide{padding:16px}
   .chan,.cadMain,.cadD{padding:22px 20px}
   .sums{grid-template-columns:minmax(0,1fr)}
   .h2hBar .seg{flex:1 0 100%}
@@ -440,514 +259,237 @@ html:has(.lb[open]){overflow:hidden}
   .close{padding-bottom:64px}
   .closeCard .ctas .btn{flex:1 1 100%}
 }
-/* scroll-theatre: eight full-bleed sticky chapters. app/3d/theatre.ts drives --py (plate drift),
-   --sc / --dim (depth as the next chapter covers this one) and the chapter rail; without it the
-   chapters still pin and stack. Badges are .rsTag / .rsOpen, never .reelTag. */
-.theatre{position:relative;margin-bottom:104px}
-.reelStack{position:relative;display:flex;flex-direction:column;gap:7vh;width:min(1680px,100% - 32px);margin-inline:auto}
-.reelCard{position:sticky;top:76px;height:calc(100vh - 92px);height:calc(100svh - 92px);min-height:440px;max-height:920px;overflow:hidden;isolation:isolate;border-radius:22px;background:#050506;cursor:pointer;
-  box-shadow:0 0 0 1px rgba(255,255,255,.1),0 -34px 90px -34px #000;transform-origin:center top;transform:scale(var(--sc,1));will-change:transform;transition:box-shadow .3s}
-.reelCard:hover,.reelCard:focus-visible{box-shadow:0 0 0 1px rgba(255,255,255,.28),0 -34px 90px -34px #000}
-.reelCard[data-covered]{visibility:hidden}
-.reelCard::after{content:"";position:absolute;inset:0;z-index:3;background:#050506;opacity:var(--dim,0);pointer-events:none}
-.reelPlate{position:absolute;inset:-9% 0;transform:translate3d(0,var(--py,0px),0);will-change:transform}
-.reelPlate img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.16,1,.3,1)}
-.reelCard:hover .reelPlate img{transform:scale(1.03)}
-.reelVig{position:absolute;inset:0;z-index:1;pointer-events:none;
-  background:linear-gradient(180deg,rgba(5,5,6,.62) 0%,rgba(5,5,6,0) 26%,rgba(5,5,6,.1) 48%,rgba(5,5,6,.93) 100%),linear-gradient(90deg,rgba(5,5,6,.5),transparent 46%)}
-.reelIn{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:space-between;height:100%;padding:clamp(18px,2.2vw,34px) clamp(18px,3vw,48px) clamp(22px,3vw,46px)}
-.rsTop{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.rsTag,.rsOpen{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(9,9,11,.5);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
-  font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;line-height:1;color:#FAFAFA;white-space:nowrap}
-.rsTag i{width:6px;height:6px;border-radius:50%;background:#10B981}
-.rsOpen{background:rgba(255,255,255,.1);transition:background .2s,color .2s,border-color .2s}
-.reelCard:hover .rsOpen,.reelCard:focus-visible .rsOpen{background:#FAFAFA;border-color:#FAFAFA;color:#09090B}
-.reelBot{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(16px,2.6vw,44px);align-items:end}
-.reelBot > *{transition:opacity .9s var(--ez),transform 1s var(--ez)}
-.reelBot > :nth-child(2){transition-delay:.08s}
-.reelBot > :nth-child(3){transition-delay:.18s}
-.reelStack[data-fx] .reelCard:not([data-in]) .reelBot > *{opacity:0;transform:translateY(28px)}
-.reelNo{font-family:var(--disp);font-size:clamp(84px,11.5vw,196px);font-weight:700;letter-spacing:-.07em;line-height:.76;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.42)}
-.reelTxt .label{display:block;margin-bottom:12px;letter-spacing:.14em;color:var(--warm)}
-.reelTxt h3{font-family:var(--disp);font-size:clamp(30px,4.6vw,78px);font-weight:650;letter-spacing:-.055em;line-height:.94;color:#FAFAFA;text-wrap:balance;text-shadow:0 4px 40px rgba(0,0,0,.55)}
-.reelTxt p{max-width:54ch;margin-top:14px;font-size:15.5px;line-height:1.55;color:var(--ink3)}
-.reelChips{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
-.reelChips span{padding:7px 11px;border-radius:8px;border:1px solid rgba(255,255,255,.14);background:rgba(9,9,11,.46);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);font-family:var(--mono);font-size:11px;letter-spacing:.04em;line-height:1.2;color:var(--ink2);white-space:nowrap}
-/* floating chapter rail, desktop only: shown while the theatre is on screen */
-.rail{position:fixed;top:50%;right:max(34px,calc((100vw - 1680px) / 2 + 18px));z-index:40;display:none;flex-direction:column;padding:10px 10px 10px 12px;border-radius:14px;border:1px solid rgba(255,255,255,.1);background:rgba(9,9,11,.5);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
-  opacity:0;visibility:hidden;transform:translate(14px,-50%);transition:opacity .35s,transform .5s var(--ez),visibility 0s .35s}
-.rail[data-on]{opacity:1;visibility:visible;transform:translate(0,-50%);transition-delay:0s}
-.rail button{position:relative;display:flex;justify-content:flex-end;align-items:center;gap:10px;height:28px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;line-height:1;color:var(--dim);transition:color .2s}
-.rail button i{width:12px;height:1px;background:currentColor;transition:width .4s var(--ez),background .2s}
-.rail button:hover{color:var(--ink2)}
-.rail button[aria-current="true"]{color:var(--ink)}
-.rail button[aria-current="true"] i{width:28px;background:var(--warm)}
-.rail button span{position:absolute;top:50%;right:calc(100% + 18px);padding:7px 10px;border-radius:7px;border:1px solid var(--line2);background:rgba(9,9,11,.86);color:var(--ink2);white-space:nowrap;opacity:0;pointer-events:none;transform:translate(8px,-50%);transition:opacity .2s,transform .3s var(--ez)}
-.rail button:hover span,.rail button:focus-visible span{opacity:1;transform:translate(0,-50%)}
-/* while the rail is present, chapter copy keeps clear of its column */
-@media (min-width:1100px) and (min-height:620px){
-  .rail{display:flex}
-  .reelIn{padding-right:128px}
-}
-.archiveSplit{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:20px;scroll-margin-top:84px}
-.archiveSplit h3{margin-top:6px;font-size:clamp(22px,2.4vw,30px);font-weight:600;letter-spacing:-.03em;line-height:1.15;color:var(--ink)}
-@media (max-width:720px){
-  .theatre{margin-bottom:72px}
-  .reelStack{gap:5vh;width:calc(100% - 20px)}
-  .reelCard{top:100px;height:calc(100vh - 116px);height:calc(100svh - 116px);min-height:400px;border-radius:16px}
-  .reelBot{grid-template-columns:minmax(0,1fr);gap:14px}
-  .reelNo{font-size:64px}
-  .reelTxt h3{font-size:clamp(30px,9.4vw,44px)}
-  .reelTxt p{font-size:14px}
-  .reelChips{flex-direction:row;flex-wrap:wrap;align-items:center}
-  .rsTag,.rsOpen{padding:7px 10px;font-size:9.5px}
-}
-
 @media (prefers-reduced-motion:reduce){
   .rv{opacity:1;transform:none;transition:none}
-  .fade,.gCard,.stgView img,.backdrop::before,.backdrop::after{animation:none}
-  .h2hCols,.gCard,.gShot img,.reelCard,.reelPlate img,.reelBot > *,.rail{transition:none}
-  .reelSeg[data-state="active"] .reelBar i{animation:none;transform:scaleX(1)}
+  .fade,.backdrop::before,.backdrop::after{animation:none}
+  .h2hCols{transition:none}
+}
+
+.page{--rail:min(1420px,92%);--nav-height:70px}
+html:has(.cinema dialog[open]){overflow:hidden}
+/* The fixed header already opens this form. Keep the artwork clear. */
+body:has(.cinema) #mv-brief-fab{display:none}
+.navIn,.cinema{width:var(--rail);margin-inline:auto}
+.navIn{height:var(--nav-height)}
+.brand{font:600 25px/1 var(--disp);letter-spacing:-.06em;gap:0}
+.brand span,.cinema em{color:var(--coral)}
+.brand svg{width:32px;height:32px;margin-right:9px}
+.navLinks a[aria-current]{color:var(--coral)}
+.navIn .btn{color:white;background:#d24d2e;border:none;border-radius:24px;height:38px;padding:0 19px;letter-spacing:-.02em}
+.navIn .btn:hover{background:#e55b39}
+.grain{opacity:.035}
+.cinema{position:relative;padding-top:var(--nav-height);isolation:isolate}
+.cinema svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.cinema [data-intro]{display:flex;align-items:end;justify-content:space-between;gap:26px;padding:clamp(20px,3.2vh,42px) 0 6px}
+.cinema h1,.cinema h2{font-family:var(--disp);line-height:1.04;letter-spacing:-.058em;font-weight:550;text-wrap:balance}
+.cinema h1{font-size:clamp(42px,4.7vw,76px)}
+.cinema [data-summary]{font-size:clamp(14px,1.12vw,18px);line-height:1.5;color:#bcbabe;max-width:min(39ch,34%);padding-bottom:4px;letter-spacing:-.016em}
+.cinema [data-cats]{position:sticky;top:var(--nav-height);display:flex;gap:8px;padding:16px 0 20px;overflow-x:auto;scrollbar-width:none;z-index:4}
+.cinema [data-cats][data-stuck]{background:#09090b;box-shadow:0 0 0 1px #09090b}
+.cinema [data-cat]{display:flex;align-items:center;gap:9px;white-space:nowrap;font-size:13px;font-weight:500;letter-spacing:-.015em;border:1px solid #ffffff24;background:#161618ae;border-radius:50px;padding:9px 17px;color:#ceced2;transition:background .2s,border-color .2s}
+.cinema [data-cat] svg{width:16px;height:16px}
+.cinema [data-cat]:hover{border-color:#ffffff60;color:white}
+.cinema [data-cat][aria-current=true]{color:#fff1e9;border-color:#f06a45;background:#d24d2e}
+.cinema [id=portfolio]{display:grid;grid-template-columns:minmax(0,1fr) clamp(256px,24vw,375px);gap:clamp(22px,2.2vw,40px);scroll-margin-top:160px}
+.cinema [data-short]{display:none}
+.cinema [data-stage]{min-width:0}
+.cinema [data-image]{display:block;width:100%;aspect-ratio:16/9;contain:size;cursor:zoom-in;touch-action:pan-y;background:#09090b}
+.cinema [data-image] img,.cinema [data-grid] img,.cinema [data-strip] img{object-fit:contain;object-position:center}
+.cinema [data-image] img{width:100%;height:100%}
+.cinema [data-footer]{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:16px}
+.cinema small,.cinema [data-list-head],.cinema [data-position],.cinema sup{font:500 11px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.07em}
+.cinema [data-caption] small{display:flex;align-items:baseline;gap:12px;color:#b4b4ba;margin-bottom:4px}
+.cinema [data-counter]{color:var(--coral);white-space:nowrap}
+.cinema [data-category]{border-left:1px solid #ffffff38;padding-left:12px}
+.cinema [data-caption] h2{font-size:clamp(24px,2.25vw,38px);letter-spacing:-.04em}
+.cinema [data-controls],.cinema [data-toolbar]{display:flex;gap:8px;align-items:center}
+.cinema [data-action]{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:#141416;border:1px solid #ffffff2a;color:white}
+.cinema [data-action=expand]{margin-left:8px;border:0;background:none}
+.cinema [data-action=prev] svg{transform:rotate(180deg)}
+.cinema [data-action=play]{background:#f8f6f2;color:#181818}
+.cinema [data-action=play] svg{fill:currentColor;stroke-width:2.7}
+.cinema [data-action]:hover{background:#d24d2e;color:white}
+.cinema [data-progress]{height:2px;background:#ffffff26;pointer-events:none}
+.cinema [data-progress] i{display:block;height:100%;background:var(--coral);transform-origin:left}
+.cinema [data-list]{display:flex;flex-direction:column;height:0;min-height:100%;gap:10px}
+.cinema [data-list-head]{display:flex;justify-content:space-between;align-items:center;color:#a7a7ac;min-height:24px}
+.cinema [data-list-head] a{color:#fff}
+.cinema [data-list-head] a:hover{color:var(--coral)}
+.cinema [data-strip]{display:flex;flex-direction:column;overflow:auto;flex:1;scrollbar-width:thin;scrollbar-color:#555 transparent}
+.cinema [data-strip] button{display:flex;position:relative;align-items:center;gap:16px;padding:8px 6px 8px 12px;text-align:left;flex:0 0 max(92px,20%);border-top:1px solid var(--line2);color:#ccc}
+.cinema [data-strip] img{width:43%;height:auto;aspect-ratio:16/9;max-height:100%;flex:none}
+.cinema [data-strip] span{display:grid;gap:5px}
+.cinema [data-strip] small{color:#949498;font-size:10px}
+.cinema [data-strip] b{font-size:clamp(14px,1.14vw,18px);font-weight:500;line-height:1.18;letter-spacing:-.023em}
+.cinema [data-strip] button:hover{background:#ffffff0c;color:#fff}
+.cinema [data-strip] button[aria-current=true]{background:linear-gradient(90deg,#f06a451c,transparent);color:white}
+.cinema [data-strip] button[aria-current=true]::before{content:"";position:absolute;inset:12% auto 12% 0;width:2px;background:var(--coral)}
+.cinema [data-strip] [aria-current=true] small{color:var(--coral)}
+.cinema [data-strip] [aria-current=true] small::before{content:"▶";margin-right:7px}
+.cinema [id=archive]{margin-top:clamp(40px,4.5vw,70px);padding:36px 0 92px;border-top:1px solid var(--line2);scroll-margin-top:155px}
+.cinema [id=archive] h2{font-size:clamp(32px,3.45vw,54px);margin-bottom:32px}
+.cinema sup{color:var(--coral);vertical-align:top;margin-left:12px}
+.cinema [data-grid]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 20px}
+.cinema [data-grid] button{text-align:left;overflow:hidden;align-self:start}
+@media(min-width:561px){
+  .cinema [data-grid] img{aspect-ratio:16/9}
+}
+.cinema [data-grid] img{width:100%;height:auto;background:#09090b;transition:filter .25s}
+.cinema [data-grid] button:hover img{filter:brightness(1.17)}
+.cinema [data-grid] span{display:flex;flex-direction:column;gap:5px;margin-top:14px}
+.cinema [data-grid] small{color:var(--mut);font-size:10px}
+.cinema [data-grid] b{font-size:clamp(17px,1.5vw,24px);line-height:1.22;font-weight:500;letter-spacing:-.035em}
+.cinema [data-grid] b::after{content:" ↗";font-size:.8em;color:var(--coral);opacity:0}
+.cinema [data-grid] button:hover b::after{opacity:1}
+.cinema dialog{width:min(95vw,1450px);max-height:96dvh;color:white;background:#101012;border:1px solid #ffffff24;border-radius:16px;padding:0;margin:auto;overscroll-behavior:contain}
+.cinema dialog::backdrop{background:#000d;backdrop-filter:blur(10px)}
+.cinema [data-viewer]{padding:16px 24px 20px}
+.cinema [data-position]{margin-right:auto}
+.cinema [data-master]{width:100%;display:block;overflow:hidden;background:#070708;cursor:zoom-in;touch-action:pan-y;margin:12px 0 20px}
+.cinema [data-master][data-zoom=true]{cursor:zoom-out;touch-action:none}
+.cinema [data-master] img{width:100%;height:auto;max-height:max(180px,100dvh - 280px);object-fit:contain}
+.cinema [data-info]{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.cinema [data-info] h2{font-size:30px;margin-bottom:6px}
+.cinema [data-info] p{color:var(--ink3)}
+.cinema [data-info] small{display:block;color:var(--mut);margin:8px 0}
+.cinema [data-brief]{color:var(--coral)}
+@media(min-width:901px) and (max-height:820px){
+  .page{--nav-height:58px;--rail:min(92%,max(890px,calc(178svh - 510px + 26vw)),1420px)}
+  .cinema [data-intro]{padding:18px 0 2px}
+  .cinema h1{font-size:clamp(38px,4vw,56px)}
+  .cinema [data-cats]{padding:12px 0 16px}
+  .cinema [data-footer]{padding-top:12px}
+}
+@media(max-width:1100px){
+  .cinema [data-cat]{padding:8px 12px;font-size:12px}
+  .cinema [data-strip] button{gap:10px;padding:6px 4px 6px 10px}
+  .navLinks{gap:16px}
+}
+@media(max-width:900px){
+  .cinema [id=portfolio]{display:block}
+  .cinema [data-list]{height:auto;margin-top:18px}
+  .cinema [data-strip]{flex-direction:row;gap:10px;scrollbar-width:none}
+  .cinema [data-strip] button{display:block;flex:0 0 128px;min-width:0;padding:3px;border:1px solid transparent}
+  .cinema [data-strip] button[aria-current=true]{border-color:var(--coral);background:none}
+  .cinema [data-strip] button[aria-current=true]::before,.cinema [data-strip] span{display:none}
+  .cinema [data-strip] img{width:100%}
+  .cinema [data-grid]{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cinema [data-intro]{display:block}
+  .cinema [data-summary]{max-width:56ch;margin-top:9px}
+  .navLinks{font-size:12px;gap:12px}
+  .brand{font-size:21px}
+}
+@media(max-width:760px){
+  .page{--nav-height:86px;--rail:calc(100% - 32px)}
+  .navIn{grid-template-columns:1fr auto;grid-template-rows:52px 34px;column-gap:8px}
+  .navLinks{grid-column:1/-1;grid-row:2;justify-content:space-between;overflow:auto;scrollbar-width:none}
+  .navIn .btn{font-size:12px;padding:0 14px;height:34px}
+  .cinema [data-intro]{padding:20px 0 4px}
+  .cinema h1{font-size:clamp(32px,9vw,46px)}
+  .cinema [data-summary]{font-size:14px;line-height:1.4}
+  .cinema [data-cats]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:12px 0 16px}
+  .cinema [data-cat]{padding:8px 0;gap:6px;justify-content:center;font-size:12px}
+  .cinema [data-cat] svg{width:14px;height:14px}
+  .cinema [data-cat] span:first-of-type{display:none}
+  .cinema [data-short]{display:inline}
+  .cinema [data-footer]{gap:6px;padding-top:12px}
+  .cinema [data-caption] small{font-size:10px;letter-spacing:0;gap:7px}
+  .cinema [data-category]{padding-left:7px}
+  .cinema [data-caption] h2{font-size:22px;overflow-wrap:anywhere}
+  .cinema [data-action]{width:38px;height:38px}
+  .cinema [data-controls]{gap:4px}
+  .cinema [data-action=expand]{margin:0}
+  .cinema [data-strip] button{flex-basis:105px}
+  .cinema [data-strip]{gap:6px}
+  .cinema [id=archive]{margin-top:30px;padding:24px 0 58px;scroll-margin-top:198px}
+  .cinema [id=archive] h2{margin-bottom:20px}
+  .cinema [data-grid]{gap:26px 14px}
+  .cinema [data-grid] b{font-size:19px}
+  .cinema [data-grid] small{letter-spacing:.02em}
+  .cinema [data-grid] span{margin-top:9px}
+  .cinema [data-viewer]{padding:12px}
+  .cinema [data-info] h2{font-size:23px}
+  .cinema [data-info] p{font-size:13px}
+  .cinema [data-info] small{font-size:10px}
+  .cinema [data-master] img{max-height:max(160px,100dvh - 340px)}
+  .cinema [data-position]{font-size:10px;letter-spacing:0}
+}
+@media(max-width:560px){
+  .cinema [data-grid]{grid-template-columns:minmax(0,1fr)}
+  .cinema [data-footer]{display:grid;grid-template-columns:1fr auto;gap:4px}
+  .cinema [data-caption]{display:contents}
+  .cinema [data-caption] small{grid-column:1/-1;margin-bottom:0}
+  .cinema [data-caption] h2{font-size:clamp(18px,5.4vw,24px);text-wrap:pretty;min-height:2.08em;align-content:center}
+}
+@media(max-width:369px){
+  .cinema [data-cat] svg{display:none}
+  .cinema [data-controls]{gap:0}
+  .brand{font-size:19px}
+  .navIn .btn{padding-inline:9px}
 }
   </style>
   <noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript>
-<script src="/brand/mv-track.js" defer></script></head>
+  <script src="/brand/mv-track.js" defer></script>
+</head>
 <body>
-<div class="page">
+<div class="page" data-portfolio>
   <div class="backdrop" aria-hidden="true"><i class="lattice"></i><i class="spot"></i></div>
   <i class="grain" aria-hidden="true"></i>
   <header class="nav">
     <div class="navIn">
-      <a class="brand" href="/" aria-label="Milkyverse home"><i aria-hidden="true"></i>milkyverse</a>
+      <a class="brand" href="/" aria-label="Milkyverse home"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><ellipse cx="20" cy="20" rx="8" ry="19" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="8" ry="19" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3" fill="currentColor"/></svg>milkyverse<span>.</span></a>
       <nav class="navLinks" aria-label="Main navigation">
-        <a href="/#work">Work</a><a href="/3d/" aria-current="page">3D &amp; WebGL</a><a href="/ai/">AI</a><a href="/performance/">Performance</a><a href="/cro/">CRO</a>
+        <a href="/work/">Work</a><a href="/3d/" aria-current="page">3D &amp; WebGL</a><a href="/ai/">AI</a><a href="/performance/">Performance</a><a href="/cro/">CRO</a>
       </nav>
-      <a class="btn btnP btnSm" href="mailto:connect@milkyverse.co.in?subject=3D%20Brief">Request 3D brief</a>
+      <a class="btn btnP btnSm" href="mailto:connect@milkyverse.co.in?subject=3D%20Brief">Start a project ↗</a>
     </div>
   </header>
 
   <main>
-    <section class="hero">
-      <div class="wrap">
-        <div class="heroHead">
-          <div>
-            <p class="status"><i class="dot" aria-hidden="true"></i>Showreel 2026 · Mumbai</p>
-            <h1 class="h1"><small>Real-time 3D, Unreal Engine 5 &amp; commercial CGI studio</small>Worlds, hardware &amp; launch films<em>.</em></h1>
-          </div>
-          <div>
-            <p class="sub">Unreal Engine 5 environments, hard-surface hardware look-dev and campaign CGI — built once as a clean master scene and delivered with engine-ready raw files or 4K launch cuts.</p>
-            <div class="ctas">
-              <a class="btn btnP" href="mailto:connect@milkyverse.co.in?subject=3D%20Brief">Request 3D brief →</a>
-              <a class="btn" href="#portfolio">Scroll the showreel ↓</a>
-            </div>
-          </div>
-        </div>
-        <div class="stg" id="stage" data-mode="wipe" data-playing="true" style="--rm:4500ms">
-          <div class="stgView" style="--p:.56">
-            <div class="reelHud">
-              <span class="reelNow"><i class="reelDot" aria-hidden="true"></i><span data-st="name">UNIT-09 · Mech</span></span>
-              <span class="reelCount" data-reel-pos>01 / 04</span>
-            </div>
-            <img data-si data-main src="/work/3d/thumb/game-unit09-mech.jpg" alt="UNIT-09 tactical recon mech kneeling in a flooded brutalist hangar with volumetric shafts, Unreal Engine 5 Lumen render" width="800" height="450" fetchpriority="high" loading="eager" decoding="sync" draggable="false">
-            <div class="clay" aria-hidden="true"><img data-si src="/work/3d/thumb/game-unit09-mech.jpg" alt="" width="800" height="450" loading="eager" decoding="async" draggable="false"></div>
-            <div class="handle" role="slider" tabindex="0" aria-label="Beauty pass against clay and topology view" aria-valuemin="0" aria-valuemax="100" aria-valuenow="56"><i><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="M4 12h16"/></svg></i></div>
-            <div class="lens" aria-hidden="true"></div>
-            <span class="label cap" data-at="l" data-k="wipe" data-st="beauty">Final beauty pass · UE5 Lumen &amp; weather</span>
-            <span class="label cap" data-at="r" data-k="wipe">Clay / topology view · drag to inspect</span>
-            <span class="label cap" data-at="l" data-k="loupe">Macro loupe · 2.5× · move to inspect surface and light</span>
-          </div>
-          <div class="deploy">
-            <figure class="dep" data-k="pdp">
-              <div class="mock pdp">
-                <img data-si src="/work/3d/thumb/game-unit09-mech.jpg" alt="" width="800" height="450" loading="lazy" decoding="async">
-                <div class="pdpSide"><span class="label">Product page</span><b data-st="product">UNIT-09 · Original game concept</b><i class="bar" style="width:88%"></i><i class="bar" style="width:64%"></i><span class="sw" aria-hidden="true"><i></i><i></i><i></i></span><span class="buy">Add to cart</span></div>
-              </div>
-              <figcaption class="label">01 · Shopify PDP hero</figcaption>
-            </figure>
-            <figure class="dep" data-k="reel">
-              <div class="mock reel">
-                <img data-si src="/work/3d/thumb/game-unit09-mech.jpg" alt="" width="800" height="450" loading="lazy" decoding="async">
-                <span class="pill reelTag" data-tone="rec">Sponsored</span>
-                <div class="reelUi"><span data-st="name">UNIT-09 · Mech</span><em>Shop now</em></div>
-              </div>
-              <figcaption class="label">02 · 9:16 Reels ad</figcaption>
-            </figure>
-            <figure class="dep" data-k="deck">
-              <div class="mock deck">
-                <div class="deckSide"><span class="label">Pre-launch</span><b data-st="product">UNIT-09 · Original game concept</b><i class="bar" style="width:90%"></i><i class="bar" style="width:72%"></i><i class="bar" style="width:50%"></i><span class="label">Slide 04</span></div>
-                <img data-si src="/work/3d/thumb/game-unit09-mech.jpg" alt="" width="800" height="450" loading="lazy" decoding="async">
-              </div>
-              <figcaption class="label">03 · 16:9 deck slide</figcaption>
-            </figure>
-          </div>
-          <div class="reelProg" role="group" aria-label="Showreel chapters">
-            <button type="button" class="reelSeg" data-state="active" aria-pressed="true" aria-label="Play chapter 01: UNIT-09 · Mech"><i class="reelBar"><i></i></i><span><b>01</b>UNIT-09 · Mech</span></button><button type="button" class="reelSeg" data-state="idle" aria-pressed="false" aria-label="Play chapter 02: AEGIS-7 · Cockpit"><i class="reelBar"><i></i></i><span><b>02</b>AEGIS-7 · Cockpit</span></button><button type="button" class="reelSeg" data-state="idle" aria-pressed="false" aria-label="Play chapter 03: VALKYRIE // 04"><i class="reelBar"><i></i></i><span><b>03</b>VALKYRIE // 04</span></button><button type="button" class="reelSeg" data-state="idle" aria-pressed="false" aria-label="Play chapter 04: KRONOS · Boss"><i class="reelBar"><i></i></i><span><b>04</b>KRONOS · Boss</span></button>
-          </div>
-          <div class="stgDock">
-            <button type="button" class="reelCtrl" data-reel-toggle aria-pressed="true" aria-label="Pause showreel">
-              <span data-reel-ico><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5v13"/><path d="M15 5.5v13"/></svg></span>
-              <span data-reel-label>Showreel · Playing</span>
-            </button>
-            <div class="seg segSm" role="group" aria-label="Stage mode" data-stg="modes">
-              <button type="button" data-k="wipe" aria-pressed="true"><span class="segD">Beauty ↔ Clay</span><span class="segM">Wipe</span></button><button type="button" data-k="loupe" aria-pressed="false"><span class="segD">Macro Loupe</span><span class="segM">Loupe</span></button><button type="button" data-k="deploy" aria-pressed="false"><span class="segD">Deployment Preview</span><span class="segM">Deploy</span></button>
-            </div>
-          </div>
-          <div class="tele">
-            <div class="teleLead"><span class="label">Engine-Ready &amp; White-Label Handoff</span>.uproject · .fbx · .blend · multi-pass EXR AOVs under NDA<span class="teleSub">For gaming studios &amp; ad agencies</span></div><div><span class="label">Delivery Format</span>4K stills · AV1 / MP4 loops</div><div><span class="label">Web Payload &lt;1.2 MB</span><b>No 3D model on first load</b></div><div><span class="label">Commercial Outputs</span>PDP hero · 9:16 paid ads · decks</div>
+    <div class="cinema">
+    <header data-intro>
+      <h1><span data-heading>3D Showreel</span><em>.</em></h1>
+      <p data-summary></p>
+    </header>
+    <nav aria-label="Filter portfolio" data-cats>
+      <a href="?cat=all" data-cat="all" aria-label="All"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg><span>All</span><span data-short>All</span></a><a href="?cat=arch" data-cat="arch" aria-label="Architecture & Interiors"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21h20M5 21V8l9-5v18m0-12 5 2v10M9 10v2m0 3v2"/></svg><span>Architecture & Interiors</span><span data-short>Architecture</span></a><a href="?cat=product" data-cat="product" aria-label="Product CGI"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/></svg><span>Product CGI</span><span data-short>Product</span></a><a href="?cat=hardware" data-cat="hardware" aria-label="Hardware & CAD"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v14H5z M9 9h6v6H9z M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3"/></svg><span>Hardware & CAD</span><span data-short>Hardware</span></a><a href="?cat=gaming" data-cat="gaming" aria-label="Gaming & UE5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h8q4 0 5 6l1 5q-1 5-6-1H8q-5 6-6 1l1-5q1-6 5-6ZM6 11.5h4m-2-2v4M15 12h.3m2-2h.3"/></svg><span>Gaming & UE5</span><span data-short>Gaming</span></a><a href="?cat=automotive" data-cat="automotive" aria-label="Automotive"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l3-6h12l3 6v7H3zM3 11h18M6 14h2m8 0h2M5 18v2m14-2v2"/></svg><span>Automotive</span><span data-short>Automotive</span></a>
+    </nav>
+    <section id="portfolio" aria-label="Showreel" aria-roledescription="carousel">
+      <div data-stage>
+        <button data-image type="button" aria-label="Open full resolution"></button>
+        <div data-progress><i></i></div>
+        <div data-footer>
+          <div data-caption><small><span data-counter></span><span data-category></span></small><h2></h2></div>
+          <div data-controls>
+            <button type="button" data-action="prev" aria-label="Previous frame"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+            <button type="button" data-action="play" aria-label="Pause slideshow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5v13"/><path d="M15 5.5v13"/></svg></button>
+            <button type="button" data-action="next" aria-label="Next frame"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+            <button type="button" data-action="expand" aria-label="Expand frame"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
           </div>
         </div>
+      </div>
+      <div data-list>
+        <div data-list-head><span>In this reel</span><a href="#archive">Archive ↓</a></div>
+        <div data-strip aria-label="Choose a frame"></div>
       </div>
     </section>
-
-    <section class="sec" id="portfolio" aria-labelledby="pf-h">
-      <div class="wrap">
-        <div class="secHead">
-          <div>
-            <p class="label rv">Scroll showreel · 08 chapters</p>
-            <h2 id="pf-h" class="h2 rv">Eight flagship chapters, pinned frame by frame.</h2>
-          </div>
-          <p class="note rv">Keep scrolling: each chapter holds, then falls back in depth as the next one glides over it. Open any frame for the full-resolution master and its clay pass, or go straight to <a href="#archive">all 41 pieces ↓</a></p>
-        </div>
-      </div>
-      <div class="theatre">
-        <div class="reelStack" id="reel-stack" role="group" aria-label="Featured 3D showreel chapters">
-          <article class="reelCard" data-open="0" data-full="/work/3d/game-unit09-mech.jpg" tabindex="0" role="button" aria-label="Chapter 01: open Tactical Mech Hangar in the cinema lightbox">
-            <div class="reelPlate"><img src="/work/3d/thumb/game-unit09-mech.jpg" alt="Tactical Mech Hangar — Weathered tactical recon mech kneeling inside a flooded brutalist hangar under volumetric Lumen light." width="800" height="450" loading="lazy" decoding="async"></div>
-            <div class="reelVig" aria-hidden="true"></div>
-            <div class="reelIn">
-              <div class="rsTop">
-                <span class="rsTag"><i aria-hidden="true"></i>01 / 08 · Gaming · UE5</span>
-                <span class="rsOpen">Open in cinema ↗</span>
-              </div>
-              <div class="reelBot">
-                <span class="reelNo" aria-hidden="true">01</span>
-                <div class="reelTxt">
-                  <span class="label">AAA Gaming · Original UE5 Concept</span>
-                  <h3>Tactical Mech Hangar</h3>
-                  <p>Weathered tactical recon mech kneeling inside a flooded brutalist hangar under volumetric Lumen light.</p>
-                </div>
-                <div class="reelChips"><span>UE5 Lumen scene</span><span>Rigged hard-surface</span><span>4K PBR trim sheets</span></div>
-              </div>
-            </div>
-          </article>
-          <article class="reelCard" data-open="1" data-full="/work/3d/game-aegis-cockpit.jpg" tabindex="0" role="button" aria-label="Chapter 02: open Orbital Fighter Cockpit in the cinema lightbox">
-            <div class="reelPlate"><img src="/work/3d/thumb/game-aegis-cockpit.jpg" alt="Orbital Fighter Cockpit — First-person orbital interceptor cockpit with brushed-titanium HOTAS, volumetric glass HUD and planetary horizon." width="800" height="450" loading="lazy" decoding="async"></div>
-            <div class="reelVig" aria-hidden="true"></div>
-            <div class="reelIn">
-              <div class="rsTop">
-                <span class="rsTag"><i aria-hidden="true"></i>02 / 08 · Gaming · UE5</span>
-                <span class="rsOpen">Open in cinema ↗</span>
-              </div>
-              <div class="reelBot">
-                <span class="reelNo" aria-hidden="true">02</span>
-                <div class="reelTxt">
-                  <span class="label">AAA Gaming · First-Person Interior</span>
-                  <h3>Orbital Fighter Cockpit</h3>
-                  <p>First-person orbital interceptor cockpit with brushed-titanium HOTAS, volumetric glass HUD and planetary horizon.</p>
-                </div>
-                <div class="reelChips"><span>UE5 interior level</span><span>Volumetric HUD</span><span>Material wear pass</span></div>
-              </div>
-            </div>
-          </article>
-          <article class="reelCard" data-open="2" data-full="/work/3d/game-valkyrie-bust.jpg" tabindex="0" role="button" aria-label="Chapter 03: open Cybernetic Pilot Bust in the cinema lightbox">
-            <div class="reelPlate"><img src="/work/3d/thumb/game-valkyrie-bust.jpg" alt="Cybernetic Pilot Bust — Real-time cybernetic pilot portrait with pore-level skin shading, titanium jaw seam and forged-carbon collar." width="800" height="450" loading="lazy" decoding="async"></div>
-            <div class="reelVig" aria-hidden="true"></div>
-            <div class="reelIn">
-              <div class="rsTop">
-                <span class="rsTag"><i aria-hidden="true"></i>03 / 08 · Gaming · UE5</span>
-                <span class="rsOpen">Open in cinema ↗</span>
-              </div>
-              <div class="reelBot">
-                <span class="reelNo" aria-hidden="true">03</span>
-                <div class="reelTxt">
-                  <span class="label">AAA Gaming · UE5 MetaHuman</span>
-                  <h3>Cybernetic Pilot Bust</h3>
-                  <p>Real-time cybernetic pilot portrait with pore-level skin shading, titanium jaw seam and forged-carbon collar.</p>
-                </div>
-                <div class="reelChips"><span>UE5 MetaHuman</span><span>Subsurface skin</span><span>Hard-surface suit</span></div>
-              </div>
-            </div>
-          </article>
-          <article class="reelCard" data-open="3" data-full="/work/3d/game-kronos-leviathan.jpg" tabindex="0" role="button" aria-label="Chapter 04: open Abyssal Boss Creature in the cinema lightbox">
-            <div class="reelPlate"><img src="/work/3d/thumb/game-kronos-leviathan.jpg" alt="Abyssal Boss Creature — Colossal bio-mechanical sea leviathan erupting from a midnight storm ocean with molten-gold carapace fissures." width="800" height="450" loading="lazy" decoding="async"></div>
-            <div class="reelVig" aria-hidden="true"></div>
-            <div class="reelIn">
-              <div class="rsTop">
-                <span class="rsTag"><i aria-hidden="true"></i>04 / 08 · Gaming · UE5</span>
-                <span class="rsOpen">Open in cinema ↗</span>
-              </div>
-              <div class="reelBot">
-                <span class="reelNo" aria-hidden="true">04</span>
-                <div class="reelTxt">
-                  <span class="label">AAA Gaming · Creature Key Art</span>
-                  <h3>Abyssal Boss Creature</h3>
-                  <p>Colossal bio-mechanical sea leviathan erupting from a midnight storm ocean with molten-gold carapace fissures.</p>
-                </div>
-                <div class="reelChips"><span>Creature sculpt</span><span>Ocean &amp; spray sim</span><span>Key art plate</span></div>
-              </div>
-            </div>
-          </article>
-          <article class="reelCard" data-open="4" data-full="/work/3d/game-cyber-alley.jpg" tabindex="0" role="button" aria-label="Chapter 05: open Rain-Soaked Megacity Level in the cinema lightbox">
-            <div class="reelPlate"><img src="/work/3d/thumb/game-cyber-alley.jpg" alt="Rain-Soaked Megacity Level — Midnight brutalist sci-fi alley with ray-traced puddles, volumetric cyan fog, steam vents and overhead conduits." width="800" height="450" loading="lazy" decoding="async"></div>
-            <div class="reelVig" aria-hidden="true"></div>
-            <div class="reelIn">
-              <div class="rsTop">
-                <span class="rsTag"><i aria-hidden="true"></i>05 / 08 · Gaming · UE5</span>
-                <span class="rsOpen">Open in cinema ↗</span>
-              </div>
-              <div class="reelBot">
-                <span class="reelNo" aria-hidden="true">05</span>
-                <div class="reelTxt">
-                  <span class="label">AAA Gaming · UE5 Environment Art</span>
-                  <h3>Rain-Soaked Megacity Level</h3>
-                  <p>Midnight brutalist sci-fi alley with ray-traced puddles, volumetric cyan fog, steam vents and overhead conduits.</p>
-                </div>
-                <div class="reelChips"><span>UE5 Lumen &amp; ray-trace</span><span>Modular level kit</span><span>Weather shaders</span></div>
-              </div>
-            </div>
-          </article>
-          <article class="reelCard" data-open="9" data-full="/work/3d/proto-aura-ring.jpg" tabindex="0" role="button" aria-label="Chapter 06: open Biometric Smart Ring CGI in the cinema lightbox">
-            <div class="reelPlate"><img src="/work/3d/thumb/proto-aura-ring.jpg" alt="Biometric Smart Ring CGI — Exploded Grade-5 titanium smart ring study revealing gold-trace flex-PCB, optical PPG LEDs and curved micro-battery." width="800" height="450" loading="lazy" decoding="async"></div>
-            <div class="reelVig" aria-hidden="true"></div>
-            <div class="reelIn">
-              <div class="rsTop">
-                <span class="rsTag"><i aria-hidden="true"></i>06 / 08 · Hardware · CAD</span>
-                <span class="rsOpen">Open in cinema ↗</span>
-              </div>
-              <div class="reelBot">
-                <span class="reelNo" aria-hidden="true">06</span>
-                <div class="reelTxt">
-                  <span class="label">Industrial Look-Dev · Exploded CAD</span>
-                  <h3>Biometric Smart Ring CGI</h3>
-                  <p>Exploded Grade-5 titanium smart ring study revealing gold-trace flex-PCB, optical PPG LEDs and curved micro-battery.</p>
-                </div>
-                <div class="reelChips"><span>Exploded CAD study</span><span>PCB &amp; optics shader</span><span>Pre-tooling hero</span></div>
-              </div>
-            </div>
-          </article>
-          <article class="reelCard" data-open="10" data-full="/work/3d/proto-kestrel-drone.jpg" tabindex="0" role="button" aria-label="Chapter 07: open Modular Recon Drone in the cinema lightbox">
-            <div class="reelPlate"><img src="/work/3d/thumb/proto-kestrel-drone.jpg" alt="Modular Recon Drone — Forged-carbon folding quad-rotor concept with detached LiDAR and thermal gimbal pod showing gold pogo-pin mount." width="800" height="450" loading="lazy" decoding="async"></div>
-            <div class="reelVig" aria-hidden="true"></div>
-            <div class="reelIn">
-              <div class="rsTop">
-                <span class="rsTag"><i aria-hidden="true"></i>07 / 08 · Hardware · CAD</span>
-                <span class="rsOpen">Open in cinema ↗</span>
-              </div>
-              <div class="reelBot">
-                <span class="reelNo" aria-hidden="true">07</span>
-                <div class="reelTxt">
-                  <span class="label">Hardware CGI · Robotics CAD</span>
-                  <h3>Modular Recon Drone</h3>
-                  <p>Forged-carbon folding quad-rotor concept with detached LiDAR and thermal gimbal pod showing gold pogo-pin mount.</p>
-                </div>
-                <div class="reelChips"><span>Modular payload CAD</span><span>Carbon &amp; amber PBR</span><span>Investor keynote</span></div>
-              </div>
-            </div>
-          </article>
-          <article class="reelCard" data-open="18" data-full="/work/3d/ad-solea-commercial.jpg" tabindex="0" role="button" aria-label="Chapter 08: open Luxury Beauty · Ad Template in the cinema lightbox">
-            <div class="reelPlate"><img src="/work/3d/thumb/ad-solea-commercial.jpg" alt="Luxury Beauty · Ad Template — Finished Meta Feed 4:5 and Reels 9:16 launch templates composited over our master fragrance CGI study." width="800" height="450" loading="lazy" decoding="async"></div>
-            <div class="reelVig" aria-hidden="true"></div>
-            <div class="reelIn">
-              <div class="rsTop">
-                <span class="rsTag"><i aria-hidden="true"></i>08 / 08 · Ad System</span>
-                <span class="rsOpen">Open in cinema ↗</span>
-              </div>
-              <div class="reelBot">
-                <span class="reelNo" aria-hidden="true">08</span>
-                <div class="reelTxt">
-                  <span class="label">Studio R&amp;D Spec · 4:5 + 9:16 Kit</span>
-                  <h3>Luxury Beauty · Ad Template</h3>
-                  <p>Finished Meta Feed 4:5 and Reels 9:16 launch templates composited over our master fragrance CGI study.</p>
-                </div>
-                <div class="reelChips"><span>4:5 Meta static</span><span>9:16 Reels opener</span><span>Vector typography</span></div>
-              </div>
-            </div>
-          </article>
-        </div>
-        <nav class="rail" id="reel-rail" aria-label="Showreel chapters">
-          <button type="button" aria-label="Go to chapter 01: Tactical Mech Hangar"><span class="label">Tactical Mech Hangar</span>01<i></i></button><button type="button" aria-label="Go to chapter 02: Orbital Fighter Cockpit"><span class="label">Orbital Fighter Cockpit</span>02<i></i></button><button type="button" aria-label="Go to chapter 03: Cybernetic Pilot Bust"><span class="label">Cybernetic Pilot Bust</span>03<i></i></button><button type="button" aria-label="Go to chapter 04: Abyssal Boss Creature"><span class="label">Abyssal Boss Creature</span>04<i></i></button><button type="button" aria-label="Go to chapter 05: Rain-Soaked Megacity Level"><span class="label">Rain-Soaked Megacity Level</span>05<i></i></button><button type="button" aria-label="Go to chapter 06: Biometric Smart Ring CGI"><span class="label">Biometric Smart Ring CGI</span>06<i></i></button><button type="button" aria-label="Go to chapter 07: Modular Recon Drone"><span class="label">Modular Recon Drone</span>07<i></i></button><button type="button" aria-label="Go to chapter 08: Luxury Beauty · Ad Template"><span class="label">Luxury Beauty · Ad Template</span>08<i></i></button>
-        </nav>
-      </div>
-      <div class="wrap">
-        <div class="rv">
-          <div class="archiveSplit" id="archive">
-            <div><span class="label">Complete index · 41 master frames</span><h3>The full archive, filtered by discipline.</h3></div>
-          </div>
-          <div class="galBar">
-            <div class="seg" role="group" aria-label="Filter by vertical" id="filters">
-              <button type="button" data-k="all" aria-pressed="true"><span class="segD">All</span><span class="segM">All</span><i>41</i></button><button type="button" data-k="gaming" aria-pressed="false"><span class="segD">Gaming &amp; UE5</span><span class="segM">Gaming</span><i>08</i></button><button type="button" data-k="proto" aria-pressed="false"><span class="segD">Hardware &amp; CAD</span><span class="segM">Hardware</span><i>06</i></button><button type="button" data-k="ads" aria-pressed="false"><span class="segD">Ad Systems</span><span class="segM">Ads</span><i>07</i></button><button type="button" data-k="pack" aria-pressed="false"><span class="segD">Pack CGI</span><span class="segM">Pack</span><i>06</i></button><button type="button" data-k="hard" aria-pressed="false"><span class="segD">Hard-Surface</span><span class="segM">Hard-surface</span><i>07</i></button><button type="button" data-k="arch" aria-pressed="false"><span class="segD">Archviz</span><span class="segM">Archviz</span><i>05</i></button><button type="button" data-k="real" aria-pressed="false"><span class="segD">Real-World</span><span class="segM">Real-world</span><i>02</i></button>
-            </div>
-            <span class="label" aria-live="polite" id="gal-ct">41 / 41 pieces · open any frame</span>
-          </div>
-          <div class="gal" id="gal">
-            <button type="button" class="panel gCard" data-i="0" data-cat="gaming" aria-haspopup="dialog" aria-label="Open Tactical Mech Hangar at full resolution">
-              <span class="gShot"><img src="/work/3d/thumb/game-unit09-mech.jpg" alt="Tactical Mech Hangar — Weathered tactical recon mech kneeling inside a flooded brutalist hangar under volumetric Lumen light." width="800" height="450" loading="lazy" decoding="async"><span class="pill">01 · Gaming · UE5</span></span>
-              <span class="gMeta"><span class="label">AAA Gaming · Original UE5 Concept</span><b>Tactical Mech Hangar</b><span>Weathered tactical recon mech kneeling inside a flooded brutalist hangar under volumetric Lumen light.</span><span class="label gFoot"><span>UE5 Lumen scene</span><em>View full-res</em></span></span>
-            </button>
-            <button type="button" class="panel gCard" data-i="1" data-cat="gaming" aria-haspopup="dialog" aria-label="Open Orbital Fighter Cockpit at full resolution">
-              <span class="gShot"><img src="/work/3d/thumb/game-aegis-cockpit.jpg" alt="Orbital Fighter Cockpit — First-person orbital interceptor cockpit with brushed-titanium HOTAS, volumetric glass HUD and planetary horizon." width="800" height="450" loading="lazy" decoding="async"><span class="pill">02 · Gaming · UE5</span></span>
-              <span class="gMeta"><span class="label">AAA Gaming · First-Person Interior</span><b>Orbital Fighter Cockpit</b><span>First-person orbital interceptor cockpit with brushed-titanium HOTAS, volumetric glass HUD and planetary horizon.</span><span class="label gFoot"><span>UE5 interior level</span><em>View full-res</em></span></span>
-            </button>
-            <button type="button" class="panel gCard" data-i="2" data-cat="gaming" aria-haspopup="dialog" aria-label="Open Cybernetic Pilot Bust at full resolution">
-              <span class="gShot"><img src="/work/3d/thumb/game-valkyrie-bust.jpg" alt="Cybernetic Pilot Bust — Real-time cybernetic pilot portrait with pore-level skin shading, titanium jaw seam and forged-carbon collar." width="800" height="450" loading="lazy" decoding="async"><span class="pill">03 · Gaming · UE5</span></span>
-              <span class="gMeta"><span class="label">AAA Gaming · UE5 MetaHuman</span><b>Cybernetic Pilot Bust</b><span>Real-time cybernetic pilot portrait with pore-level skin shading, titanium jaw seam and forged-carbon collar.</span><span class="label gFoot"><span>UE5 MetaHuman</span><em>View full-res</em></span></span>
-            </button>
-            <button type="button" class="panel gCard" data-i="3" data-cat="gaming" aria-haspopup="dialog" aria-label="Open Abyssal Boss Creature at full resolution">
-              <span class="gShot"><img src="/work/3d/thumb/game-kronos-leviathan.jpg" alt="Abyssal Boss Creature — Colossal bio-mechanical sea leviathan erupting from a midnight storm ocean with molten-gold carapace fissures." width="800" height="450" loading="lazy" decoding="async"><span class="pill">04 · Gaming · UE5</span></span>
-              <span class="gMeta"><span class="label">AAA Gaming · Creature Key Art</span><b>Abyssal Boss Creature</b><span>Colossal bio-mechanical sea leviathan erupting from a midnight storm ocean with molten-gold carapace fissures.</span><span class="label gFoot"><span>Creature sculpt</span><em>View full-res</em></span></span>
-            </button>
-            <button type="button" class="panel gCard" data-i="4" data-cat="gaming" aria-haspopup="dialog" aria-label="Open Rain-Soaked Megacity Level at full resolution">
-              <span class="gShot"><img src="/work/3d/thumb/game-cyber-alley.jpg" alt="Rain-Soaked Megacity Level — Midnight brutalist sci-fi alley with ray-traced puddles, volumetric cyan fog, steam vents and overhead conduits." width="800" height="450" loading="lazy" decoding="async"><span class="pill">05 · Gaming · UE5</span></span>
-              <span class="gMeta"><span class="label">AAA Gaming · UE5 Environment Art</span><b>Rain-Soaked Megacity Level</b><span>Midnight brutalist sci-fi alley with ray-traced puddles, volumetric cyan fog, steam vents and overhead conduits.</span><span class="label gFoot"><span>UE5 Lumen &amp; ray-trace</span><em>View full-res</em></span></span>
-            </button>
-            <button type="button" class="panel gCard" data-i="5" data-cat="gaming" aria-haspopup="dialog" aria-label="Open Tactical Exo-Armor Turntable at full resolution">
-              <span class="gShot"><img src="/work/3d/thumb/game-exo-armor.jpg" alt="Tactical Exo-Armor Turntable — Full-body sci-fi exosuit character look-dev on dark concrete turntable with ceramic plates and titanium actuators." width="800" height="450" loading="lazy" decoding="async"><span class="pill">06 · Gaming · UE5</span></span>
-              <span class="gMeta"><span class="label">AAA Gaming · Character Look-Dev</span><b>Tactical Exo-Armor Turntable</b><span>Full-body sci-fi exosuit character look-dev on dark concrete turntable with ceramic plates and titanium actuators.</span><span class="label gFoot"><span>Game-ready character</span><em>View full-res</em></span></span>
-            </button>
-            <button type="button" class="panel gCard" data-i="6" data-cat="gaming" aria-haspopup="dialog" aria-label="Open Rail-Carbine Hero Prop at full resolution">
-              <span class="gShot"><img src="/work/3d/thumb/game-mk07-carbine.jpg" alt="Rail-Carbine Hero Prop — First-person hero rail-carbine with glowing emerald plasma coils, machined receiver and wear-map detailing." width="800" height="450" loading="lazy" decoding="async"><span class="pill">07 · Gaming · UE5</span></span>
-              <span class="gMeta"><span class="label">AAA Gaming · PBR Hero Weapon</span><b>Rail-Carbine Hero Prop</b><span>First-person hero rail-carbine with glowing emerald plasma coils, machined receiver and wear-map detailing.</span><span class="label gFoot"><span>FPS hero weapon</span><em>View full-res</em></span></span>
-            </button>
-            <button type="button" class="panel gCard" data-i="7" data-cat="gaming" aria-haspopup="dialog" aria-label="Open Obsidian Citadel Boss Arena at full resolution">
-              <span class="gShot"><img src="/work/3d/thumb/game-obsidian-citadel.jpg" alt="Obsidian Citadel Boss Arena — Colossal dark-fantasy boss arena anchored by a fractured levitating golden monolith and storm-lit god rays." width="800" height="450" loading="lazy" decoding="async"><span class="pill">08 · Gaming · UE5</span></span>
-              <span class="gMeta"><span class="label">AAA Gaming · Environment Concept</span><b>Obsidian Citadel Boss Arena</b><span>Colossal dark-fantasy boss arena anchored by a fractured levitating golden monolith and storm-lit god rays.</span><span class="label gFoot"><span>Environment concept</span><em>View full-res</em></span></span>
-            </button>
-            <button type="button" class="panel gCard" data-i="8" data-cat="proto" aria-haspopup="dialog" aria-label="Open EV Hypercar Cutaway CAD at full resolution">
-              <span class="gShot"><img src="/work/3d/thumb/proto-ev-hypercar.jpg" alt="EV Hypercar Cutaway CAD — Forged-carbon electric hypercar sectioned to reveal axial-flux motors, titanium pushrod dampers and solid-state battery pack." width="800" height="450" loading="lazy" decoding="async"><span class="pill">09 · Hardware · CAD</span></span>
-              <span class="gMeta"><span class="label">Hardware CGI · Automotive Cutaway</span><b>EV Hypercar Cutaway CAD</b><span>Forged-carbon electric hypercar sectioned to reveal axial-flux motors, titanium pushrod dampers and solid-state battery pack.</span><span class="label gFoot"><span>Engineering cutaway</span><em>View full-res</em></span></span>
-            </button>
-            <button type="button" class="panel gCard" data-i="9" data-cat="proto" aria-haspopup="dialog" aria-label="Open Biometric Smart Ring CGI at full resolution">
-              <span class="gShot"><img src="/work/3d/thumb/proto-aura-ring.jpg" alt="Biometric Smart Ring CGI — Exploded Grade-5 titanium smart ring study revealing gold-trace flex-PCB, optical PPG LEDs and curved micro-battery." width="800" height="450" loading="lazy" decoding="async"><span class="pill">10 · Hardware · CAD</span></span>
-              <span class="gMeta"><span class="label">Industrial Look-Dev · Exploded CAD</span><b>Biometric Smart Ring CGI</b><span>Exploded Grade-5 titanium smart ring study revealing gold-trace flex-PCB, optical PPG LEDs and curved micro-battery.</span><span class="label gFoot"><span>Exploded CAD study</span><em>View full-res</em></span></span>
-            </button>
-            <button type="button" class="panel gCard" data-i="10" data-cat="proto" aria-haspopup="dialog" aria-label="Open Modular Recon Drone at full resolution">
-              <span class="gShot"><img src="/work/3d/thumb/proto-kestrel-drone.jpg" alt="Modular Recon Drone — Forged-carbon folding quad-rotor concept with detached LiDAR and thermal gimbal pod showing gold pogo-pin mount." width="800" height="450" loading="lazy" decoding="async"><span class="pill">11 · Hardware · CAD</span></span>
-              <span class="gMeta"><span class="label">Hardware CGI · Robotics CAD</span><b>Modular Recon Drone</b><span>Forged-carbon folding quad-rotor concept with detached LiDAR and thermal gimbal pod showing gold pogo-pin mount.</span><span class="label gFoot"><span>Modular payload CAD</span><em>View full-res</em></span></span>
-            </button>
-            <button type="button" class="panel gCard" data-i="11" data-cat="proto" aria-haspopup="dialog" aria-label="Open Spatial AR Eyewear at full resolution">
-              <span class="gShot"><img src="/work/3d/thumb/proto-orbit-ar.jpg" alt="Spatial AR Eyewear — Smoked-titanium spatial AR glasses concept with micro-OLED waveguide lenses and exposed hinge engineering." width="800" height="450" loading="lazy" decoding="async"><span class="pill">12 · Hardware · CAD</span></span>
-              <span class="gMeta"><span class="label">Industrial Look-Dev · Optics CAD</span><b>Spatial AR Eyewear</b><span>Smoked-titanium spatial AR glasses concept with micro-OLED waveguide lenses and exposed hinge engineering.</span><span class="label gFoot"><span>Pre-tooling CAD</span><em>View full-res</em></span></span>
-            </button>
-            <button type="button" class="panel gCard" data-i="12" data-cat="ads" aria-haspopup="dialog" aria-label="Open AR Eyewear · Launch Ad Template at full resolution">
-              <span class="gShot"><img src="/work/3d/thumb/ad-orbit-commercial.jpg" alt="AR Eyewear · Launch Ad Template — Concept launch ad template demonstrating how one pre-tooling hardware CAD asset converts into 4:5 and 9:16 ads." width="800" height="450" loading="lazy" decoding="async"><span class="pill">13 · Ad System</span></span>
-              <span class="gMeta"><span class="label">Studio R&amp;D Spec · 4:5 + 9:16 Kit</span><b>AR Eyewear · Launch Ad Template</b><span>Concept launch ad template demonstrating how one pre-tooling hardware CAD asset converts into 4:5 and 9:16 ads.</span><span class="label gFoot"><span>4:5 Launch template</span><em>View full-res</em></span></span>
-            </button>
-            <button type="button" class="panel gCard" data-i="13" data-cat="proto" aria-haspopup="dialog" aria-label="Open Modular Field Synth at full resolution">
-              <span class="gShot"><img src="/work/3d/thumb/proto-synth-m1.jpg" alt="Modular Field Synth — Bead-blasted CNC aluminum portable synthesizer study with exploded rotary encoder stack and crisp OLED display." width="800" height="450" loading="lazy" decoding="async"><span class="pill">14 · Hardware · CAD</span></span>
-              <span class="gMeta"><span class="label">Hardware CGI · CNC Design</span><b>Modular Field Synth</b><span>Bead-blasted CNC aluminum portable synthesizer study with exploded rotary encoder stack and crisp OLED display.</span><span class="label gFoot"><span>Exploded CAD view</span><em>View full-res</em></span></span>
-            </button>
-            <button type="button" class="panel gCard" data-i="14" data-cat="ads" aria-haspopup="dialog" aria-label="Open Field Synth · Launch Ad Template at full resolution">
-              <span class="gShot"><img src="/work/3d/thumb/ad-synth-commercial.jpg" alt="Field Synth · Launch Ad Template — Concept crowdfunding and paid social launch template built directly over the exploded CNC synthesizer study." width="800" height="450" loading="lazy" decoding="async"><span class="pill">15 · Ad System</span></span>
-              <span class="gMeta"><span class="label">Studio R&amp;D Spec · 4:5 + 9:16 Kit</span><b>Field Synth · Launch Ad Template</b><span>Concept crowdfunding and paid social launch template built directly over the exploded CNC synthesizer study.</span><span class="label gFoot"><span>4:5 Paid static</span><em>View full-res</em></span></span>
-            </button>
-            <button type="button" class="panel gCard" data-i="15" data-cat="proto" aria-haspopup="dialog" aria-label="Open Autonomous Quadruped at full resolution">
-              <span class="gShot"><img src="/work/3d/thumb/proto-vectr-r4.jpg" alt="Autonomous Quadruped — Forged-carbon autonomous inspection quadruped concept with anodized amber dampers, articulated joints and LiDAR." width="800" height="450" loading="lazy" decoding="async"><span class="pill">16 · Hardware · CAD</span></span>
-              <span class="gMeta"><span class="label">Industrial Look-Dev · Carbon CAD</span><b>Autonomous Quadruped</b><span>Forged-carbon autonomous inspection quadruped concept with anodized amber dampers, articulated joints and LiDAR.</span><span class="label gFoot"><span>Robotics CAD CGI</span><em>View full-res</em></span></span>
-            </button>
-            <button type="button" class="panel gCard" data-i="16" data-cat="ads" aria-haspopup="dialog" aria-label="Open Robotics · Enterprise Launch Kit at full resolution">
-              <span class="gShot"><img src="/work/3d/thumb/ad-vectr-commercial.jpg" alt="Robotics · Enterprise Launch Kit — Concept enterprise B2B, LinkedIn and Series-A visual launch kit anchored by the autonomous quadruped hardware CGI." width="800" height="450" loading="lazy" decoding="async"><span class="pill">17 · Ad System</span></span>
-              <span class="gMeta"><span class="label">Studio R&amp;D Spec · 4:5 + 9:16 Kit</span><b>Robotics · Enterprise Launch Kit</b><span>Concept enterprise B2B, LinkedIn and Series-A visual launch kit anchored by the autonomous quadruped hardware CGI.</span><span class="label gFoot"><span>4:5 LinkedIn template</span><em>View full-res</em></span></span>
-            </button>
-            <button type="button" class="panel gCard" data-i="17" data-cat="pack" aria-haspopup="dialog" aria-label="Open Amber Fragrance Flacon Study at full resolution">
-              <span class="gShot"><img src="/work/3d/thumb/campaign-solea-no04.jpg" alt="Amber Fragrance Flacon Study — Faceted smoked-amber flacon bursting through volcanic basalt with levitating liquid gold." width="800" height="450" loading="lazy" decoding="async"><span class="pill">18 · Pack CGI</span></span>
-              <span class="gMeta"><span class="label">Studio R&amp;D Spec · Luxury Beauty</span><b>Amber Fragrance Flacon Study</b><span>Faceted smoked-amber flacon bursting through volcanic basalt with levitating liquid gold.</span><span class="label gFoot"><span>Hero launch plate</span><em>View full-res</em></span></span>
-            </button>
-            <button type="button" class="panel gCard" data-i="18" data-cat="ads" aria-haspopup="dialog" aria-label="Open Luxury Beauty · Ad Template at full resolution">
-              <span class="gShot"><img src="/work/3d/thumb/ad-solea-commercial.jpg" alt="Luxury Beauty · Ad Template — Finished Meta Feed 4:5 and Reels 9:16 launch templates composited over our master fragrance CGI study." width="800" height="450" loading="lazy" decoding="async"><span class="pill">19 · Ad System</span></span>
-              <span class="gMeta"><span class="label">Studio R&amp;D Spec · 4:5 + 9:16 Kit</span><b>Luxury Beauty · Ad Template</b><span>Finished Meta Feed 4:5 and Reels 9:16 launch templates composited over our master fragrance CGI study.</span><span class="label gFoot"><span>4:5 Meta static</span><em>View full-res</em></span></span>
-            </button>
-            <button type="button" class="panel gCard" data-i="19" data-cat="pack" aria-haspopup="dialog" aria-label="Open High-Speed Beverage Splash at full resolution">
-              <span class="gShot"><img src="/work/3d/thumb/campaign-kinetik-zerog.jpg" alt="High-Speed Beverage Splash — Brushed gunmetal can smashing through shattered glacier ice and frozen citrus splash at 1/10,000s." width="800" height="450" loading="lazy" decoding="async"><span class="pill">20 · Pack CGI</span></span>
-              <span class="gMeta"><span class="label">Studio R&amp;D Spec · Beverage CGI</span><b>High-Speed Beverage Splash</b><span>Brushed gunmetal can smashing through shattered glacier ice and frozen citrus splash at 1/10,000s.</span><span class="label gFoot"><span>High-speed CGI</span><em>View full-res</em></span></span>
-            </button>
-            <button type="button" class="panel gCard" data-i="20" data-cat="ads" aria-haspopup="dialog" aria-label="Open Beverage · Paid Ad Template at full resolution">
-              <span class="gShot"><img src="/work/3d/thumb/ad-kinetik-commercial.jpg" alt="Beverage · Paid Ad Template — Scroll-stopping paid social and Reels creative template built directly on our ice-shatter beverage scene." width="800" height="450" loading="lazy" decoding="async"><span class="pill">21 · Ad System</span></span>
-              <span class="gMeta"><span class="label">Studio R&amp;D Spec · 4:5 + 9:16 Kit</span><b>Beverage · Paid Ad Template</b><span>Scroll-stopping paid social and Reels creative template built directly on our ice-shatter beverage scene.</span><span class="label gFoot"><span>4:5 Feed ad</span><em>View full-res</em></span></span>
-            </button>
-            <button type="button" class="panel gCard" data-i="21" data-cat="hard" aria-haspopup="dialog" aria-label="Open Aero Wind-Tunnel Footwear at full resolution">
-              <span class="gShot"><img src="/work/3d/thumb/campaign-velox-mk4.jpg" alt="Aero Wind-Tunnel Footwear — Raw-carbon performance sneaker suspended in a brutalist wind tunnel with emerald airflow trails." width="800" height="450" loading="lazy" decoding="async"><span class="pill">22 · Hard-surface</span></span>
-              <span class="gMeta"><span class="label">Studio R&amp;D Spec · Footwear CGI</span><b>Aero Wind-Tunnel Footwear</b><span>Raw-carbon performance sneaker suspended in a brutalist wind tunnel with emerald airflow trails.</span><span class="label gFoot"><span>Launch key visual</span><em>View full-res</em></span></span>
-            </button>
-            <button type="button" class="panel gCard" data-i="22" data-cat="ads" aria-haspopup="dialog" aria-label="Open Footwear · Launch Ad Template at full resolution">
-              <span class="gShot"><img src="/work/3d/thumb/ad-velox-commercial.jpg" alt="Footwear · Launch Ad Template — Multi-placement launch ad architecture pairing wind-tunnel footwear CGI with crisp editorial vector copy." width="800" height="450" loading="lazy" decoding="async"><span class="pill">23 · Ad System</span></span>
-              <span class="gMeta"><span class="label">Studio R&amp;D Spec · 4:5 + 9:16 Kit</span><b>Footwear · Launch Ad Template</b><span>Multi-placement launch ad architecture pairing wind-tunnel footwear CGI with crisp editorial vector copy.</span><span class="label gFoot"><span>4:5 Feed static</span><em>View full-res</em></span></span>
-            </button>
-            <button type="button" class="panel gCard" data-i="23" data-cat="hard" aria-haspopup="dialog" aria-label="Open Planar Titanium Headphones CAD at full resolution">
-              <span class="gShot"><img src="/work/3d/thumb/campaign-aether-one.jpg" alt="Planar Titanium Headphones CAD — CNC bead-blasted titanium headphones with exploded copper planar driver and acoustic wave ripples." width="800" height="450" loading="lazy" decoding="async"><span class="pill">24 · Hard-surface</span></span>
-              <span class="gMeta"><span class="label">Studio R&amp;D Spec · Audio Hardware</span><b>Planar Titanium Headphones CAD</b><span>CNC bead-blasted titanium headphones with exploded copper planar driver and acoustic wave ripples.</span><span class="label gFoot"><span>Exploded CAD CGI</span><em>View full-res</em></span></span>
-            </button>
-            <button type="button" class="panel gCard" data-i="24" data-cat="ads" aria-haspopup="dialog" aria-label="Open Audio Hardware · Ad Template at full resolution">
-              <span class="gShot"><img src="/work/3d/thumb/ad-aether-commercial.jpg" alt="Audio Hardware · Ad Template — Hardware launch ad template turning one exploded CAD assembly into paid social, Reels, and PDP assets." width="800" height="450" loading="lazy" decoding="async"><span class="pill">25 · Ad System</span></span>
-              <span class="gMeta"><span class="label">Studio R&amp;D Spec · 4:5 + 9:16 Kit</span><b>Audio Hardware · Ad Template</b><span>Hardware launch ad template turning one exploded CAD assembly into paid social, Reels, and PDP assets.</span><span class="label gFoot"><span>4:5 Product ad</span><em>View full-res</em></span></span>
-            </button>
-            <button type="button" class="panel gCard" data-i="25" data-cat="pack" aria-haspopup="dialog" aria-label="Open Botanical Serum Pack at full resolution">
-              <span class="gShot"><img src="/work/3d/thumb/pack-botanical-serum.jpg" alt="Botanical Serum Pack — Frosted amber glass, suspended oil micro-droplets and warm slate caustics." width="800" height="450" loading="lazy" decoding="async"><span class="pill">26 · Pack CGI</span></span>
-              <span class="gMeta"><span class="label">D2C · Skincare &amp; beauty</span><b>Botanical Serum Pack</b><span>Frosted amber glass, suspended oil micro-droplets and warm slate caustics.</span><span class="label gFoot"><span>PDP hero still</span><em>View full-res</em></span></span>
-            </button>
-            <button type="button" class="panel gCard" data-i="26" data-cat="hard" aria-haspopup="dialog" aria-label="Open Exploded LiDAR Gimbal at full resolution">
-              <span class="gShot"><img src="/work/3d/thumb/cad-optical-gimbal.jpg" alt="Exploded LiDAR Gimbal — Carbon-fibre housing, coated optical elements, copper stators and micro-fasteners." width="800" height="450" loading="lazy" decoding="async"><span class="pill">27 · Hard-surface</span></span>
-              <span class="gMeta"><span class="label">Industrial · Deep-tech CAD</span><b>Exploded LiDAR Gimbal</b><span>Carbon-fibre housing, coated optical elements, copper stators and micro-fasteners.</span><span class="label gFoot"><span>Exploded CAD view</span><em>View full-res</em></span></span>
-            </button>
-            <button type="button" class="panel gCard" data-i="27" data-cat="pack" aria-haspopup="dialog" aria-label="Open Titanium Horology Macro at full resolution">
-              <span class="gShot"><img src="/work/3d/thumb/pack-titanium-horology.jpg" alt="Titanium Horology Macro — Brushed Grade-5 titanium, skeletonised bridges and sapphire crystal on wet basalt." width="800" height="450" loading="lazy" decoding="async"><span class="pill">28 · Pack CGI</span></span>
-              <span class="gMeta"><span class="label">Luxury · Watches &amp; hardware</span><b>Titanium Horology Macro</b><span>Brushed Grade-5 titanium, skeletonised bridges and sapphire crystal on wet basalt.</span><span class="label gFoot"><span>Macro hero still</span><em>View full-res</em></span></span>
-            </button>
-            <button type="button" class="panel gCard" data-i="28" data-cat="pack" aria-haspopup="dialog" aria-label="Open Obsidian Beverage Splash at full resolution">
-              <span class="gShot"><img src="/work/3d/thumb/pack-obsidian-beverage.jpg" alt="Obsidian Beverage Splash — Matte black aluminium, cold condensation beads and a frozen amber liquid ribbon." width="800" height="450" loading="lazy" decoding="async"><span class="pill">29 · Pack CGI</span></span>
-              <span class="gMeta"><span class="label">D2C · Beverage &amp; FMCG</span><b>Obsidian Beverage Splash</b><span>Matte black aluminium, cold condensation beads and a frozen amber liquid ribbon.</span><span class="label gFoot"><span>High-speed CGI still</span><em>View full-res</em></span></span>
-            </button>
-            <button type="button" class="panel gCard" data-i="29" data-cat="pack" aria-haspopup="dialog" aria-label="Open Honey Pack CGI at full resolution">
-              <span class="gShot"><img src="/work/3d/thumb/honey-product.jpg" alt="Honey Pack CGI — Optical glass, raw honey and turned oak under a single amber key." width="800" height="1066" loading="lazy" decoding="async"><span class="pill">30 · Pack CGI</span></span>
-              <span class="gMeta"><span class="label">D2C · Food &amp; beverage</span><b>Honey Pack CGI</b><span>Optical glass, raw honey and turned oak under a single amber key.</span><span class="label gFoot"><span>PDP hero still</span><em>View full-res</em></span></span>
-            </button>
-            <button type="button" class="panel gCard" data-i="30" data-cat="arch" aria-haspopup="dialog" aria-label="Open Villa Exterior at full resolution">
-              <span class="gShot"><img src="/work/3d/thumb/villa-exterior.jpg" alt="Villa Exterior — White volumes, a still pool and first sun across travertine." width="800" height="450" loading="lazy" decoding="async"><span class="pill">31 · Archviz</span></span>
-              <span class="gMeta"><span class="label">Luxury villas · Hospitality</span><b>Villa Exterior</b><span>White volumes, a still pool and first sun across travertine.</span><span class="label gFoot"><span>4K exterior still</span><em>View full-res</em></span></span>
-            </button>
-            <button type="button" class="panel gCard" data-i="31" data-cat="hard" aria-haspopup="dialog" aria-label="Open Automotive Studio at full resolution">
-              <span class="gShot"><img src="/work/3d/thumb/automotive-studio.jpg" alt="Automotive Studio — Carbon fibre and clearcoat under garage fluorescents, doors raised." width="800" height="450" loading="lazy" decoding="async"><span class="pill">32 · Hard-surface</span></span>
-              <span class="gMeta"><span class="label">Automotive · Studio</span><b>Automotive Studio</b><span>Carbon fibre and clearcoat under garage fluorescents, doors raised.</span><span class="label gFoot"><span>4K studio still</span><em>View full-res</em></span></span>
-            </button>
-            <button type="button" class="panel gCard" data-i="32" data-cat="real" aria-haspopup="dialog" aria-label="Open Street Composite at full resolution">
-              <span class="gShot"><img src="/work/3d/thumb/real-world-cgi.jpg" alt="Street Composite — A CGI car parked on a real street, matched to overcast light." width="800" height="450" loading="lazy" decoding="async"><span class="pill">33 · Real-world</span></span>
-              <span class="gMeta"><span class="label">Automotive · Launch film</span><b>Street Composite</b><span>A CGI car parked on a real street, matched to overcast light.</span><span class="label gFoot"><span>Camera-matched composite</span><em>View full-res</em></span></span>
-            </button>
-            <button type="button" class="panel gCard" data-i="33" data-cat="arch" aria-haspopup="dialog" aria-label="Open Luxurious Bathroom at full resolution">
-              <span class="gShot"><img src="/work/3d/thumb/luxe-bathroom.jpg" alt="Luxurious Bathroom — Honed marble, fluted glass and a tub with a horizon." width="800" height="534" loading="lazy" decoding="async"><span class="pill">34 · Archviz</span></span>
-              <span class="gMeta"><span class="label">Interiors · Hospitality</span><b>Luxurious Bathroom</b><span>Honed marble, fluted glass and a tub with a horizon.</span><span class="label gFoot"><span>4K interior still</span><em>View full-res</em></span></span>
-            </button>
-            <button type="button" class="panel gCard" data-i="34" data-cat="hard" aria-haspopup="dialog" aria-label="Open Sci-Fi Automotive at full resolution">
-              <span class="gShot"><img src="/work/3d/thumb/sci-fi-automotive.jpg" alt="Sci-Fi Automotive — Iridescent paint and neon spill on a wet floor." width="800" height="450" loading="lazy" decoding="async"><span class="pill">35 · Hard-surface</span></span>
-              <span class="gMeta"><span class="label">Automotive · Concept</span><b>Sci-Fi Automotive</b><span>Iridescent paint and neon spill on a wet floor.</span><span class="label gFoot"><span>Concept key visual</span><em>View full-res</em></span></span>
-            </button>
-            <button type="button" class="panel gCard" data-i="35" data-cat="arch" aria-haspopup="dialog" aria-label="Open Luxurious Bedroom at full resolution">
-              <span class="gShot"><img src="/work/3d/thumb/luxe-bedroom.jpg" alt="Luxurious Bedroom — Microcement, crumpled linen and soft daylight." width="800" height="534" loading="lazy" decoding="async"><span class="pill">36 · Archviz</span></span>
-              <span class="gMeta"><span class="label">Interiors · Residential</span><b>Luxurious Bedroom</b><span>Microcement, crumpled linen and soft daylight.</span><span class="label gFoot"><span>4K interior still</span><em>View full-res</em></span></span>
-            </button>
-            <button type="button" class="panel gCard" data-i="36" data-cat="real" aria-haspopup="dialog" aria-label="Open Calm Before the Storm at full resolution">
-              <span class="gShot"><img src="/work/3d/thumb/calm-before-the-storm.jpg" alt="Calm Before the Storm — Two figures, one fire and a patient sea under storm cloud." width="800" height="370" loading="lazy" decoding="async"><span class="pill">37 · Real-world</span></span>
-              <span class="gMeta"><span class="label">Cinematic · Environment</span><b>Calm Before the Storm</b><span>Two figures, one fire and a patient sea under storm cloud.</span><span class="label gFoot"><span>Cinematic key frame</span><em>View full-res</em></span></span>
-            </button>
-            <button type="button" class="panel gCard" data-i="37" data-cat="arch" aria-haspopup="dialog" aria-label="Open Living Room at full resolution">
-              <span class="gShot"><img src="/work/3d/thumb/living-room-2.jpg" alt="Living Room — A white sectional on polished concrete in north light." width="800" height="450" loading="lazy" decoding="async"><span class="pill">38 · Archviz</span></span>
-              <span class="gMeta"><span class="label">Interiors · Residential</span><b>Living Room</b><span>A white sectional on polished concrete in north light.</span><span class="label gFoot"><span>4K interior still</span><em>View full-res</em></span></span>
-            </button>
-            <button type="button" class="panel gCard" data-i="38" data-cat="hard" aria-haspopup="dialog" aria-label="Open Armoured Vehicle at full resolution">
-              <span class="gShot"><img src="/work/3d/thumb/tank-banger.jpg" alt="Armoured Vehicle — Armour plate, chipped enamel and concrete rubble." width="800" height="436" loading="lazy" decoding="async"><span class="pill">39 · Hard-surface</span></span>
-              <span class="gMeta"><span class="label">Hard-surface · Cinematic</span><b>Armoured Vehicle</b><span>Armour plate, chipped enamel and concrete rubble.</span><span class="label gFoot"><span>Hard-surface model</span><em>View full-res</em></span></span>
-            </button>
-            <button type="button" class="panel gCard" data-i="39" data-cat="arch" aria-haspopup="dialog" aria-label="Open Minimal Dining at full resolution">
-              <span class="gShot"><img src="/work/3d/thumb/minimal-dining.jpg" alt="Minimal Dining — Oiled oak, matte plaster and morning sun through a sheer drape." width="800" height="476" loading="lazy" decoding="async"><span class="pill">40 · Archviz</span></span>
-              <span class="gMeta"><span class="label">Interiors · Furniture</span><b>Minimal Dining</b><span>Oiled oak, matte plaster and morning sun through a sheer drape.</span><span class="label gFoot"><span>4K interior still</span><em>View full-res</em></span></span>
-            </button>
-            <button type="button" class="panel gCard" data-i="40" data-cat="hard" aria-haspopup="dialog" aria-label="Open Abandoned Car at full resolution">
-              <span class="gShot"><img src="/work/3d/thumb/abandoned-car.jpg" alt="Abandoned Car — Oxidised steel and cracked glass in tall grass at last light." width="800" height="356" loading="lazy" decoding="async"><span class="pill">41 · Hard-surface</span></span>
-              <span class="gMeta"><span class="label">Hard-surface · Environment</span><b>Abandoned Car</b><span>Oxidised steel and cracked glass in tall grass at last light.</span><span class="label gFoot"><span>Weathered hard-surface</span><em>View full-res</em></span></span>
-            </button>
-          </div>
-        </div>
-      </div>
+    <section id="archive" aria-labelledby="archive-title">
+      <h2 id="archive-title">Frame archive<sup></sup></h2>
+      <div data-grid></div>
     </section>
+    <dialog aria-labelledby="viewer-title">
+      <div data-viewer>
+        <div data-toolbar>
+          <span data-position></span>
+          <button type="button" data-action="zoom" aria-label="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6M7 10h6m-3-3v6"/></svg></button>
+          <button type="button" data-action="close" aria-label="Close viewer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg></button>
+        </div>
+        <button data-master type="button" aria-label="Toggle magnification"><img alt=""></button>
+        <div data-info><div><h2 id="viewer-title"></h2><p></p><small></small></div>
+        <div data-controls><button type="button" data-action="prev" aria-label="Previous render"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button><button type="button" data-action="next" aria-label="Next render"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div></div>
+        <a data-brief data-mv-direct="1">Request a similar project ↗</a>
+      </div>
+    </dialog></div>
 
     <section class="sec" id="channels" aria-labelledby="ch-h">
       <div class="wrap">
@@ -1148,11 +690,11 @@ html:has(.lb[open]){overflow:hidden}
     <section class="close">
       <div class="wrap">
         <div class="closeCard rv">
-          <p class="label">Start with one hero SKU</p>
+          <p class="label">Start a 3D project</p>
           <h2 class="h2">Build the master once.</h2>
-          <p>Send the product, any CAD or dielines you have, and the channels the assets need to serve. We reply with a scoped shot list, the phases involved and the formats you will receive.</p>
+          <p>Send us your brief, reference images and any plans or CAD files you have. We reply with a scoped shot list, the phases involved and the formats you will receive.</p>
           <div class="ctas">
-            <a class="btn btnP" href="mailto:connect@milkyverse.co.in?subject=3D%20Brief">connect@milkyverse.co.in →</a>
+            <a class="btn btnP" href="mailto:connect@milkyverse.co.in?subject=3D%20Brief" data-mv-direct="1">connect@milkyverse.co.in →</a>
             <a class="btn" href="/performance/">Performance pod →</a>
             <a class="btn" href="/cro/">7-Day Shopify CRO Sprint →</a>
           </div>
@@ -1164,39 +706,15 @@ html:has(.lb[open]){overflow:hidden}
 
   <footer class="wrap label foot">
     <span>Milkyverse · Mumbai · 3D CGI &amp; Visualization Studio</span>
-    <span><a href="/">Back to studio</a> · <a href="/performance/">Performance</a> · <a href="/cro/">CRO Sprint</a> · <a href="mailto:connect@milkyverse.co.in">connect@milkyverse.co.in</a></span>
+    <span><a href="/">Back to studio</a> · <a href="/performance/">Performance</a> · <a href="/cro/">CRO Sprint</a> · <a data-mv-direct="1" href="mailto:connect@milkyverse.co.in">connect@milkyverse.co.in</a></span>
   </footer>
 
-  <dialog class="lb" id="lb" aria-label="Render viewer">
-    <figure class="lbFig" data-pass="beauty"><img alt="" width="800" height="450" decoding="async"></figure>
-    <div class="lbSide">
-      <div class="lbTop"><span class="label" data-lb="tag"></span><button type="button" class="iconBtn" data-lb="close" aria-label="Close viewer"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg></button></div>
-      <div><span class="label" data-lb="sector"></span><h3 data-lb="title"></h3></div>
-      <p data-lb="line"></p>
-      <div class="seg" role="group" aria-label="Render pass" data-lb="pass">
-        <button type="button" data-k="beauty" aria-pressed="true">Beauty</button>
-        <button type="button" data-k="clay" aria-pressed="false">Clay / Topology</button>
-      </div>
-      <div><span class="label">Deliverables</span><div class="chips" data-lb="chips" style="margin-top:8px"></div></div>
-      <a class="btn btnP" href="mailto:connect@milkyverse.co.in?subject=3D%20Brief">Request a similar build →</a>
-      <div class="lbNav">
-        <span class="label" data-lb="pos"></span>
-        <button type="button" class="iconBtn" data-flip data-lb="prev" aria-label="Previous render"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 7 7-7 7"/></svg></button>
-        <button type="button" class="iconBtn" data-lb="next" aria-label="Next render"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 7 7-7 7"/></svg></button>
-      </div>
-    </div>
-  </dialog>
 </div>
   <script>
 (function(){
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, phone = matchMedia('(max-width:720px)');
   var $$ = function(s, r){ return [].slice.call((r || document).querySelectorAll(s)); };
-  var clamp = function(v, lo, hi){ return Math.min(hi, Math.max(lo, v)); };
-  var pad = function(n){ return (n < 10 ? '0' : '') + n; };
   var press = function(btns, n){ btns.forEach(function(b, i){ b.setAttribute('aria-pressed', i === n); }); };
-  var SCENES = [{"k":"unit09","name":"UNIT-09 · Mech","src":"/work/3d/thumb/game-unit09-mech.jpg","full":"/work/3d/game-unit09-mech.jpg","w":800,"h":450,"alt":"UNIT-09 tactical recon mech kneeling in a flooded brutalist hangar with volumetric shafts, Unreal Engine 5 Lumen render","beauty":"Final beauty pass · UE5 Lumen & weather","product":"UNIT-09 · Original game concept"},{"k":"aegis7","name":"AEGIS-7 · Cockpit","src":"/work/3d/thumb/game-aegis-cockpit.jpg","full":"/work/3d/game-aegis-cockpit.jpg","w":800,"h":450,"alt":"First-person orbital fighter cockpit with brushed titanium HOTAS, volumetric glass HUD, and planetary horizon in UE5","beauty":"Final beauty pass · cockpit interior & HUD","product":"AEGIS-7 · Original game concept"},{"k":"valkyrie","name":"VALKYRIE // 04","src":"/work/3d/thumb/game-valkyrie-bust.jpg","full":"/work/3d/game-valkyrie-bust.jpg","w":800,"h":450,"alt":"Real-time UE5 MetaHuman cybernetic tactical pilot portrait with pore-level skin shading and forged-carbon collar","beauty":"Final beauty pass · UE5 MetaHuman skin","product":"VALKYRIE // 04 · Character look-dev"},{"k":"kronos","name":"KRONOS · Boss","src":"/work/3d/thumb/game-kronos-leviathan.jpg","full":"/work/3d/game-kronos-leviathan.jpg","w":800,"h":450,"alt":"Colossal armored bio-mechanical sea leviathan erupting from a stormy midnight ocean with molten-gold fissures","beauty":"Final beauty pass · creature & ocean sim","product":"KRONOS · Original boss key art"}];
-  var PIECES = [{"slug":"game-unit09-mech","title":"Tactical Mech Hangar","cat":"gaming","sector":"AAA Gaming · Original UE5 Concept","h":450,"line":"Weathered tactical recon mech kneeling inside a flooded brutalist hangar under volumetric Lumen light.","chips":["UE5 Lumen scene","Rigged hard-surface","4K PBR trim sheets","Trailer keyframe"]},{"slug":"game-aegis-cockpit","title":"Orbital Fighter Cockpit","cat":"gaming","sector":"AAA Gaming · First-Person Interior","h":450,"line":"First-person orbital interceptor cockpit with brushed-titanium HOTAS, volumetric glass HUD and planetary horizon.","chips":["UE5 interior level","Volumetric HUD","Material wear pass","60 FPS ready"]},{"slug":"game-valkyrie-bust","title":"Cybernetic Pilot Bust","cat":"gaming","sector":"AAA Gaming · UE5 MetaHuman","h":450,"line":"Real-time cybernetic pilot portrait with pore-level skin shading, titanium jaw seam and forged-carbon collar.","chips":["UE5 MetaHuman","Subsurface skin","Hard-surface suit","Cinematic close-up"]},{"slug":"game-kronos-leviathan","title":"Abyssal Boss Creature","cat":"gaming","sector":"AAA Gaming · Creature Key Art","h":450,"line":"Colossal bio-mechanical sea leviathan erupting from a midnight storm ocean with molten-gold carapace fissures.","chips":["Creature sculpt","Ocean & spray sim","Key art plate","Boss reveal"]},{"slug":"game-cyber-alley","title":"Rain-Soaked Megacity Level","cat":"gaming","sector":"AAA Gaming · UE5 Environment Art","h":450,"line":"Midnight brutalist sci-fi alley with ray-traced puddles, volumetric cyan fog, steam vents and overhead conduits.","chips":["UE5 Lumen & ray-trace","Modular level kit","Weather shaders","Atmospheric lighting"]},{"slug":"game-exo-armor","title":"Tactical Exo-Armor Turntable","cat":"gaming","sector":"AAA Gaming · Character Look-Dev","h":450,"line":"Full-body sci-fi exosuit character look-dev on dark concrete turntable with ceramic plates and titanium actuators.","chips":["Game-ready character","4K PBR armor","Turntable look-dev","Rig-ready topology"]},{"slug":"game-mk07-carbine","title":"Rail-Carbine Hero Prop","cat":"gaming","sector":"AAA Gaming · PBR Hero Weapon","h":450,"line":"First-person hero rail-carbine with glowing emerald plasma coils, machined receiver and wear-map detailing.","chips":["FPS hero weapon","LOD0–LOD3 ready","4K PBR maps","Engine-ready FBX"]},{"slug":"game-obsidian-citadel","title":"Obsidian Citadel Boss Arena","cat":"gaming","sector":"AAA Gaming · Environment Concept","h":450,"line":"Colossal dark-fantasy boss arena anchored by a fractured levitating golden monolith and storm-lit god rays.","chips":["Environment concept","Modular kitbash","Lighting pass","Key art plate"]},{"slug":"proto-ev-hypercar","title":"EV Hypercar Cutaway CAD","cat":"proto","sector":"Hardware CGI · Automotive Cutaway","h":450,"line":"Forged-carbon electric hypercar sectioned to reveal axial-flux motors, titanium pushrod dampers and solid-state battery pack.","chips":["Engineering cutaway","Carbon & titanium PBR","Keynote hero plate","4K turntable"]},{"slug":"proto-aura-ring","title":"Biometric Smart Ring CGI","cat":"proto","sector":"Industrial Look-Dev · Exploded CAD","h":450,"line":"Exploded Grade-5 titanium smart ring study revealing gold-trace flex-PCB, optical PPG LEDs and curved micro-battery.","chips":["Exploded CAD study","PCB & optics shader","Pre-tooling hero","Series-A deck"]},{"slug":"proto-kestrel-drone","title":"Modular Recon Drone","cat":"proto","sector":"Hardware CGI · Robotics CAD","h":450,"line":"Forged-carbon folding quad-rotor concept with detached LiDAR and thermal gimbal pod showing gold pogo-pin mount.","chips":["Modular payload CAD","Carbon & amber PBR","Investor keynote","360° turntable"]},{"slug":"proto-orbit-ar","title":"Spatial AR Eyewear","cat":"proto","sector":"Industrial Look-Dev · Optics CAD","h":450,"line":"Smoked-titanium spatial AR glasses concept with micro-OLED waveguide lenses and exposed hinge engineering.","chips":["Pre-tooling CAD","Optics shader","Investor deck hero","360° turntable"]},{"slug":"ad-orbit-commercial","title":"AR Eyewear · Launch Ad Template","cat":"ads","sector":"Studio R&D Spec · 4:5 + 9:16 Kit","h":450,"line":"Concept launch ad template demonstrating how one pre-tooling hardware CAD asset converts into 4:5 and 9:16 ads.","chips":["4:5 Launch template","9:16 Reels opener","Vector typography","Pre-order ready"]},{"slug":"proto-synth-m1","title":"Modular Field Synth","cat":"proto","sector":"Hardware CGI · CNC Design","h":450,"line":"Bead-blasted CNC aluminum portable synthesizer study with exploded rotary encoder stack and crisp OLED display.","chips":["Exploded CAD view","CMFP material study","Kickstarter hero","Packaging plate"]},{"slug":"ad-synth-commercial","title":"Field Synth · Launch Ad Template","cat":"ads","sector":"Studio R&D Spec · 4:5 + 9:16 Kit","h":450,"line":"Concept crowdfunding and paid social launch template built directly over the exploded CNC synthesizer study.","chips":["4:5 Paid static","9:16 Exploded Reel","CMFP swap ready","Crowdfunding kit"]},{"slug":"proto-vectr-r4","title":"Autonomous Quadruped","cat":"proto","sector":"Industrial Look-Dev · Carbon CAD","h":450,"line":"Forged-carbon autonomous inspection quadruped concept with anodized amber dampers, articulated joints and LiDAR.","chips":["Robotics CAD CGI","Kinematics-ready","Trade-show still","Series-A deck"]},{"slug":"ad-vectr-commercial","title":"Robotics · Enterprise Launch Kit","cat":"ads","sector":"Studio R&D Spec · 4:5 + 9:16 Kit","h":450,"line":"Concept enterprise B2B, LinkedIn and Series-A visual launch kit anchored by the autonomous quadruped hardware CGI.","chips":["4:5 LinkedIn template","9:16 Kinematics cut","Keynote plates","Enterprise B2B"]},{"slug":"campaign-solea-no04","title":"Amber Fragrance Flacon Study","cat":"pack","sector":"Studio R&D Spec · Luxury Beauty","h":450,"line":"Faceted smoked-amber flacon bursting through volcanic basalt with levitating liquid gold.","chips":["Hero launch plate","Gold-foil pack CGI","4:5 + 9:16 cuts","Fluid sim"]},{"slug":"ad-solea-commercial","title":"Luxury Beauty · Ad Template","cat":"ads","sector":"Studio R&D Spec · 4:5 + 9:16 Kit","h":450,"line":"Finished Meta Feed 4:5 and Reels 9:16 launch templates composited over our master fragrance CGI study.","chips":["4:5 Meta static","9:16 Reels opener","Vector typography","Offer-swap ready"]},{"slug":"campaign-kinetik-zerog","title":"High-Speed Beverage Splash","cat":"pack","sector":"Studio R&D Spec · Beverage CGI","h":450,"line":"Brushed gunmetal can smashing through shattered glacier ice and frozen citrus splash at 1/10,000s.","chips":["High-speed CGI","Ice & liquid sim","Flavour-swap master","OOH key visual"]},{"slug":"ad-kinetik-commercial","title":"Beverage · Paid Ad Template","cat":"ads","sector":"Studio R&D Spec · 4:5 + 9:16 Kit","h":450,"line":"Scroll-stopping paid social and Reels creative template built directly on our ice-shatter beverage scene.","chips":["4:5 Feed ad","9:16 Reels hook","Zero physical shoot","Rapid SKU variants"]},{"slug":"campaign-velox-mk4","title":"Aero Wind-Tunnel Footwear","cat":"hard","sector":"Studio R&D Spec · Footwear CGI","h":450,"line":"Raw-carbon performance sneaker suspended in a brutalist wind tunnel with emerald airflow trails.","chips":["Launch key visual","Knit & carbon shader","Aero trail sim","Colourway swaps"]},{"slug":"ad-velox-commercial","title":"Footwear · Launch Ad Template","cat":"ads","sector":"Studio R&D Spec · 4:5 + 9:16 Kit","h":450,"line":"Multi-placement launch ad architecture pairing wind-tunnel footwear CGI with crisp editorial vector copy.","chips":["4:5 Feed static","9:16 Story / Reels","PDP hero plate","OOH billboard"]},{"slug":"campaign-aether-one","title":"Planar Titanium Headphones CAD","cat":"hard","sector":"Studio R&D Spec · Audio Hardware","h":450,"line":"CNC bead-blasted titanium headphones with exploded copper planar driver and acoustic wave ripples.","chips":["Exploded CAD CGI","4K hardware plate","Investor deck hero","Turntable ready"]},{"slug":"ad-aether-commercial","title":"Audio Hardware · Ad Template","cat":"ads","sector":"Studio R&D Spec · 4:5 + 9:16 Kit","h":450,"line":"Hardware launch ad template turning one exploded CAD assembly into paid social, Reels, and PDP assets.","chips":["4:5 Product ad","9:16 Driver reveal","Pre-tooling ready","Deck-ready stills"]},{"slug":"pack-botanical-serum","title":"Botanical Serum Pack","cat":"pack","sector":"D2C · Skincare & beauty","h":450,"line":"Frosted amber glass, suspended oil micro-droplets and warm slate caustics.","chips":["PDP hero still","9:16 macro loop","Label-swap ready","Shade variants"]},{"slug":"cad-optical-gimbal","title":"Exploded LiDAR Gimbal","cat":"hard","sector":"Industrial · Deep-tech CAD","h":450,"line":"Carbon-fibre housing, coated optical elements, copper stators and micro-fasteners.","chips":["Exploded CAD view","4K cutaway plate","Investor deck still","Assembly loop"]},{"slug":"pack-titanium-horology","title":"Titanium Horology Macro","cat":"pack","sector":"Luxury · Watches & hardware","h":450,"line":"Brushed Grade-5 titanium, skeletonised bridges and sapphire crystal on wet basalt.","chips":["Macro hero still","360° turntable","9:16 paid hook","Finish variants"]},{"slug":"pack-obsidian-beverage","title":"Obsidian Beverage Splash","cat":"pack","sector":"D2C · Beverage & FMCG","h":450,"line":"Matte black aluminium, cold condensation beads and a frozen amber liquid ribbon.","chips":["High-speed CGI still","9:16 Reels opener","Flavour-swap ready","OOH key visual"]},{"slug":"honey-product","title":"Honey Pack CGI","cat":"pack","sector":"D2C · Food & beverage","h":1066,"line":"Optical glass, raw honey and turned oak under a single amber key.","chips":["PDP hero still","9:16 pour loop","Label-swap ready","Macro crops"]},{"slug":"villa-exterior","title":"Villa Exterior","cat":"arch","sector":"Luxury villas · Hospitality","h":450,"line":"White volumes, a still pool and first sun across travertine.","chips":["4K exterior still","Day-to-dusk set","Brochure plate","Pre-launch deck"]},{"slug":"automotive-studio","title":"Automotive Studio","cat":"hard","sector":"Automotive · Studio","h":450,"line":"Carbon fibre and clearcoat under garage fluorescents, doors raised.","chips":["4K studio still","Turntable-ready scene","16:9 film plate","9:16 cut"]},{"slug":"real-world-cgi","title":"Street Composite","cat":"real","sector":"Automotive · Launch film","h":450,"line":"A CGI car parked on a real street, matched to overcast light.","chips":["Camera-matched composite","Launch key visual","OOH plate","9:16 cut"]},{"slug":"luxe-bathroom","title":"Luxurious Bathroom","cat":"arch","sector":"Interiors · Hospitality","h":534,"line":"Honed marble, fluted glass and a tub with a horizon.","chips":["4K interior still","Material board","Listing crops","Brochure plate"]},{"slug":"sci-fi-automotive","title":"Sci-Fi Automotive","cat":"hard","sector":"Automotive · Concept","h":450,"line":"Iridescent paint and neon spill on a wet floor.","chips":["Concept key visual","4K still","Loop-ready scene","9:16 cut"]},{"slug":"luxe-bedroom","title":"Luxurious Bedroom","cat":"arch","sector":"Interiors · Residential","h":534,"line":"Microcement, crumpled linen and soft daylight.","chips":["4K interior still","Material board","Listing crops","Pre-launch deck"]},{"slug":"calm-before-the-storm","title":"Calm Before the Storm","cat":"real","sector":"Cinematic · Environment","h":370,"line":"Two figures, one fire and a patient sea under storm cloud.","chips":["Cinematic key frame","Wide film plate","Campaign still","9:16 crop"]},{"slug":"living-room-2","title":"Living Room","cat":"arch","sector":"Interiors · Residential","h":450,"line":"A white sectional on polished concrete in north light.","chips":["4K interior still","Furniture swap ready","Listing crops","Brochure plate"]},{"slug":"tank-banger","title":"Armoured Vehicle","cat":"hard","sector":"Hard-surface · Cinematic","h":436,"line":"Armour plate, chipped enamel and concrete rubble.","chips":["Hard-surface model","Cinematic still","Film plate","Breakdown frames"]},{"slug":"minimal-dining","title":"Minimal Dining","cat":"arch","sector":"Interiors · Furniture","h":476,"line":"Oiled oak, matte plaster and morning sun through a sheer drape.","chips":["4K interior still","Furniture hero","Catalogue crops","Material board"]},{"slug":"abandoned-car","title":"Abandoned Car","cat":"hard","sector":"Hard-surface · Environment","h":356,"line":"Oxidised steel and cracked glass in tall grass at last light.","chips":["Weathered hard-surface","Environment still","Wide film plate","Detail crops"]}];
-  var TAG = {"gaming":"Gaming · UE5","proto":"Hardware · CAD","ads":"Ad System","pack":"Pack CGI","arch":"Archviz","hard":"Hard-surface","real":"Real-world"};
 
   // reveal: anything that cannot be observed is simply shown
   try{
@@ -1214,258 +732,248 @@ html:has(.lb[open]){overflow:hidden}
     }
   }catch(err){ $$('.rv').forEach(function(el){ el.setAttribute('data-in', ''); }); }
 
-  // hero showreel stage: auto-playing chapters + wipe, loupe and deployment preview
-  (function(){
-    var stg = document.getElementById('stage'), view = stg.querySelector('.stgView'), handle = stg.querySelector('.handle'), lens = stg.querySelector('.lens');
-    var modeBtns = $$('[data-stg="modes"] button', stg), imgs = $$('[data-si]', stg), cuts = $$('img', view);
-    var segs = $$('.reelSeg', stg), toggleBtn = stg.querySelector('[data-reel-toggle]'), reelLabel = stg.querySelector('[data-reel-label]'), reelIco = stg.querySelector('[data-reel-ico]'), reelPos = stg.querySelector('[data-reel-pos]');
-    var ICO_PLAY = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.5v13l10-6.5-10-6.5Z"/></svg>', ICO_PAUSE = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5v13"/><path d="M15 5.5v13"/></svg>';
-    var REEL_MS = 4500, playing = !reduce, timer = null;
-    var scene = 0, mode = 'wipe', p = .56, lx = .5, ly = .5, drag = false, hot = false, sharp = {}, Z = 2.5;
-    var lean = navigator.connection && navigator.connection.saveData;
-    function restart(el){ el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; }
-    function frameOf(s){ return sharp[s.k] ? s.full : s.src; }
-    function setP(v){ p = clamp(v, .02, .98); view.style.setProperty('--p', p); handle.setAttribute('aria-valuenow', Math.round(p * 100)); }
-    function drawLens(){
-      var s = SCENES[scene], W = view.clientWidth, H = view.clientHeight, r = s.w / s.h, cw = Math.max(W, H * r), ch = cw / r, R = (phone.matches ? 150 : 200) / 2;
-      lens.style.setProperty('--x', lx * 100 + '%'); lens.style.setProperty('--y', ly * 100 + '%');
-      lens.style.backgroundImage = 'url(' + frameOf(s) + ')';
-      lens.style.backgroundSize = cw * Z + 'px ' + ch * Z + 'px';
-      lens.style.backgroundPosition = (R - (lx * W - (W - cw) / 2) * Z) + 'px ' + (R - (ly * H - (H - ch) / 2) * Z) + 'px';
-    }
-    // the 1920px master is fetched only on demand: once the loupe opens, or a mouse is over a large stage
-    function sharpen(){
-      var s = SCENES[scene];
-      if(sharp[s.k] || s.full === s.src || !(mode === 'loupe' || (hot && !lean))) return;
-      var im = new Image();
-      im.onload = function(){ sharp[s.k] = true; if(SCENES[scene] === s){ cuts.forEach(function(c){ c.src = s.full; }); drawLens(); } };
-      im.src = s.full;
-    }
-    function syncProg(){
-      segs.forEach(function(seg, i){
-        seg.setAttribute('data-state', i < scene ? 'done' : i === scene ? 'active' : 'idle');
-        seg.setAttribute('aria-pressed', i === scene);
-        if(i === scene) restart(seg.querySelector('.reelBar i'));
-      });
-      reelPos.textContent = pad(scene + 1) + ' / ' + pad(SCENES.length);
-    }
-    function scheduleNext(){
-      clearTimeout(timer);
-      if(!playing || mode !== 'wipe') return;
-      timer = setTimeout(function(){ setScene((scene + 1) % SCENES.length); }, REEL_MS);
-    }
-    function setPlaying(on){
-      playing = !!on;
-      stg.setAttribute('data-playing', playing ? 'true' : 'false');
-      toggleBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
-      toggleBtn.setAttribute('aria-label', playing ? 'Pause showreel' : 'Play showreel');
-      reelLabel.textContent = playing ? 'Showreel · Playing' : 'Showreel · Paused';
-      reelIco.innerHTML = playing ? ICO_PAUSE : ICO_PLAY;
-      if(playing){ syncProg(); scheduleNext(); } else clearTimeout(timer);
-    }
-    function setScene(n){
-      var s = SCENES[n], cut = n !== scene; scene = n;
-      imgs.forEach(function(im){ im.src = im.closest('.stgView') ? frameOf(s) : s.src; im.width = s.w; im.height = s.h; if(im.hasAttribute('data-main')) im.alt = s.alt; });
-      if(cut && !reduce) cuts.forEach(restart);
-      $$('[data-st]', stg).forEach(function(el){ el.textContent = s[el.getAttribute('data-st')]; });
-      sharpen(); drawLens(); syncProg(); scheduleNext();
-    }
-    function setMode(k){
-      mode = k; stg.setAttribute('data-mode', k);
-      modeBtns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-k') === k); });
-      if(k !== 'wipe') setPlaying(false);
-      sharpen(); drawLens();
-    }
-    segs.forEach(function(seg, i){ seg.addEventListener('click', function(){ setScene(i); }); });
-    modeBtns.forEach(function(b){ b.addEventListener('click', function(){ setMode(b.getAttribute('data-k')); }); });
-    toggleBtn.addEventListener('click', function(){ if(!playing && mode !== 'wipe') setMode('wipe'); setPlaying(!playing); });
-    function at(ev){ var r = view.getBoundingClientRect(); return [clamp((ev.clientX - r.left) / r.width, 0, 1), clamp((ev.clientY - r.top) / r.height, 0, 1)]; }
-    function look(ev){ var a = at(ev); lx = a[0]; ly = a[1]; drawLens(); }
-    view.addEventListener('pointerenter', function(ev){ if(ev.pointerType === 'mouse' && view.clientWidth > 860){ hot = true; sharpen(); } });
-    view.addEventListener('pointerdown', function(ev){
-      setPlaying(false);
-      drag = true; try{ view.setPointerCapture(ev.pointerId); }catch(err){}
-      if(mode === 'wipe') setP(at(ev)[0]); else look(ev);
-    });
-    view.addEventListener('pointermove', function(ev){
-      if(mode === 'wipe'){ if(drag) setP(at(ev)[0]); }
-      else if(mode === 'loupe' && (ev.pointerType === 'mouse' || drag)) look(ev);
-    });
-    ['pointerup', 'pointercancel'].forEach(function(t){ view.addEventListener(t, function(){ drag = false; }); });
-    handle.addEventListener('keydown', function(ev){
-      var d = ev.key === 'ArrowLeft' ? -.04 : ev.key === 'ArrowRight' ? .04 : 0;
-      if(!d) return;
-      setPlaying(false); ev.preventDefault(); setP(p + d);
-    });
-    addEventListener('resize', drawLens);
-    // the reel only runs while its tab is visible, and the next three light frames are warmed after load
-    document.addEventListener('visibilitychange', function(){ if(document.hidden) clearTimeout(timer); else if(playing){ syncProg(); scheduleNext(); } });
-    addEventListener('load', function(){ SCENES.slice(1).forEach(function(s){ new Image().src = s.src; }); });
-    setPlaying(playing);
-  })();
+  (function mountGallery(root             , categories                   , pieces               ,
+  featured          , duration        , mail        ) {
+  const get =                                      (selector        ) => root.querySelector   (selector) ;
+  const strip = get("[data-strip]");
+  const grid = get("[data-grid]");
+  const image = get("[data-image]");
+  const modal = get                   ("dialog");
+  const master = get                  ("[data-master] img");
+  const play = get("[data-action=play]");
+  const progress = get("[data-progress] i");
+  const tabs = Array.from(root.querySelectorAll                   ("[data-cat]"));
+  const events = new AbortController();
+  const { signal } = events;
+  const pad = (n        ) => String(n).padStart(2, "0");
+  const count = (i        , n        ) => pad(i + 1) + " / " + pad(n);
+  const label = (key        ) => categories.find(c => c.key === key) .label;
+  const caption = (p                       ) => label(p.cat) + (p.sector === "AI concept" ? " · AI concept" : "");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let reel                = [], archive                = [], viewing                = [];
+  let selected = "";
+  let current = 0, viewed = 0, paused = reduced, visible = true;
+  let timer                                           ;
+  let started = 0, elapsed = 0;
 
-  // gallery: filter tabs, then full resolution only inside the lightbox
-  (function(){
-    var cards = $$('#gal .gCard'), fbtns = $$('#filters button'), ct = document.getElementById('gal-ct');
-    var lb = document.getElementById('lb'), fig = lb.querySelector('.lbFig'), img = fig.querySelector('img'), passBtns = $$('[data-lb="pass"] button', lb);
-    var f = function(k){ return lb.querySelector('[data-lb="' + k + '"]'); };
-    var filter = 'all', cur = -1, token = 0;
-    function shown(){ var a = []; PIECES.forEach(function(x, i){ if(filter === 'all' || x.cat === filter) a.push(i); }); return a; }
-    // a chapter opened from the scroll-theatre may sit outside the active filter: it then steps through all pieces
-    function run(i){ var a = shown(); return a.indexOf(i) < 0 ? PIECES.map(function(x, n){ return n; }) : a; }
-    fbtns.forEach(function(b){
-      b.addEventListener('click', function(){
-        filter = b.getAttribute('data-k');
-        fbtns.forEach(function(x){ x.setAttribute('aria-pressed', x === b); });
-        cards.forEach(function(c){ c.hidden = filter !== 'all' && c.getAttribute('data-cat') !== filter; });
-        ct.textContent = pad(shown().length) + ' / ' + PIECES.length + ' pieces · open any frame';
-      });
-    });
-    function setPass(k){ fig.setAttribute('data-pass', k); passBtns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-k') === k); }); }
-    function open(i){
-      var x = PIECES[i], list = run(i), my = ++token, full = '/work/3d/' + x.slug + '.jpg';
-      cur = i; setPass('beauty');
-      img.src = '/work/3d/thumb/' + x.slug + '.jpg'; img.height = x.h; img.alt = x.title + ' — ' + x.line;
-      lb.setAttribute('aria-label', x.title + ', full resolution');
-      f('tag').textContent = pad(i + 1) + ' · ' + TAG[x.cat]; f('sector').textContent = x.sector; f('title').textContent = x.title; f('line').textContent = x.line;
-      f('chips').innerHTML = x.chips.map(function(c){ return '<span class="pill">' + c + '</span>'; }).join('');
-      f('pos').textContent = pad(list.indexOf(i) + 1) + ' / ' + pad(list.length) + ' · Esc to close';
-      // full resolution on demand; the thumbnail stays if it cannot be fetched
-      fig.setAttribute('data-busy', '');
-      var im = new Image();
-      im.onload = function(){ if(my !== token) return; img.src = full; fig.removeAttribute('data-busy'); };
-      im.onerror = function(){ if(my === token) fig.removeAttribute('data-busy'); };
-      im.src = full;
-      if(!lb.open) lb.showModal();
+  function clock(reset = false) {
+    if (timer !== undefined) elapsed += performance.now() - started;
+    clearTimeout(timer);
+    timer = undefined;
+    if (reset) elapsed = 0;
+    const running = !paused && visible && !document.hidden && !modal.open;
+    play.setAttribute("aria-label", paused ? "Play slideshow" : "Pause slideshow");
+    play.innerHTML = paused ? '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7Z"/></svg>'
+      : '<svg viewBox="0 0 24 24"><path d="M9 6v12m6-12v12"/></svg>';
+    progress.style.transition = "none";
+    progress.style.transform = "scaleX(" + Math.min(1, elapsed / duration) + ")";
+    if (!running) return;
+    const left = Math.max(0, duration - elapsed);
+    void progress.offsetWidth;
+    progress.style.transition = "transform " + left + "ms linear";
+    progress.style.transform = "scaleX(1)";
+    started = performance.now();
+    timer = setTimeout(() => show(current + 1), left);
+  }
+
+  function reveal(parent             , el             ) {
+    const axis = parent.scrollHeight > parent.clientHeight + 1 ? "top" : "left";
+    const a = el.getBoundingClientRect(), b = parent.getBoundingClientRect();
+    const end = axis === "top" ? "bottom" : "right";
+    const delta = Math.min(0, a[axis] - b[axis]) || Math.max(0, a[end] - b[end]);
+    if (delta) parent.scrollBy({ [axis]: delta, behavior: reduced ? "instant" : "smooth" });
+  }
+
+  function show(index        ) {
+    current = (index + reel.length) % reel.length;
+    const p = reel[current];
+    // Reuse the image so the browser keeps its current frame during a source change.
+    const img = image.querySelector("img") ?? new Image();
+    img.alt = p.line;
+    img.decoding = "async";
+    img.loading = "eager";
+    img.fetchPriority = "high";
+    img.src = "/work/3d/" + p.slug + ".jpg";
+    if (!img.parentElement) image.append(img);
+    image.setAttribute("aria-label", "View " + p.title + " in full resolution");
+    get("[data-counter]").textContent = count(current, reel.length);
+    get("[data-category]").textContent = caption(p);
+    get("[data-caption] h2").textContent = p.title;
+    Array.from(strip.children).forEach((btn, i) => btn.setAttribute("aria-current", String(i === current)));
+    reveal(strip, strip.children[current]               );
+    clock(true);
+  }
+
+  function card(p                       , i        , thumb         ) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.dataset.frame = String(i);
+    const img = new Image();
+    img.loading = thumb ? "eager" : "lazy";
+    img.width = 800;
+    img.height = p.h;
+    img.alt = "";
+    img.src = "/work/3d/thumb/" + p.slug + ".jpg";
+    const copy = document.createElement("span");
+    const meta = document.createElement("small");
+    meta.textContent = thumb ? pad(i + 1) + (p.sector === "AI concept" ? " · AI" : "") : caption(p);
+    const title = document.createElement("b");
+    title.textContent = p.title;
+    copy.append(meta, title);
+    btn.append(img, copy);
+    btn.setAttribute("aria-label", (thumb ? "Show " : "Open ") + p.title);
+    return btn;
+  }
+
+  function select() {
+    const params = new URLSearchParams(location.search);
+    const c = categories.find(x => x.key === params.get("cat"))
+      || categories.find(x => x.key === location.hash.slice(1)) || categories[0];
+    if (selected === c.key) return;
+    selected = c.key;
+    const all = c.key === "all";
+    archive = all ? pieces : pieces.filter(p => p.cat === c.key);
+    reel = all ? featured.map(slug => pieces.find(p => p.slug === slug) ) : archive;
+    if (modal.open) modal.close();
+    get("[data-heading]").textContent = c.heading;
+    get("[data-summary]").textContent = c.intro;
+    get("sup").textContent = pad(archive.length);
+    const href = mail.split("?")[0] + "?subject=" + encodeURIComponent(c.subject + " Brief");
+    root.closest("[data-portfolio]") .querySelectorAll                   ('a[href^="mailto:"],a[data-brief]').forEach(a => a.href = href);
+    for (const tab of tabs) tab.setAttribute("aria-current", String(tab.dataset.cat === c.key));
+    reveal(get("[data-cats]"), tabs.find(t => t.dataset.cat === c.key) );
+    strip.replaceChildren(...reel.map((p, i) => card(p, i, true)));
+    strip.scrollTo(0, 0);
+    grid.replaceChildren(...archive.map((p, i) => card(p, i, false)));
+    show(0);
+  }
+
+  function zoom(on         ) {
+    if (!on) master.style.transformOrigin = "center";
+    master.style.transform = on ? "scale(2.5)" : "";
+    get("[data-action=zoom]").setAttribute("aria-label", on ? "Zoom out" : "Zoom in");
+    get("[data-master]").dataset.zoom = String(on);
+  }
+
+  function view(index        ) {
+    viewed = (index + viewing.length) % viewing.length;
+    const p = viewing[viewed];
+    zoom(false);
+    master.style.aspectRatio = "800 / " + p.h;
+    master.src = "/work/3d/" + p.slug + ".jpg";
+    master.alt = p.line;
+    get("[data-position]").textContent = count(viewed, viewing.length) + "   ·   " + caption(p);
+    get("#viewer-title").textContent = p.title;
+    get("[data-info] p").textContent = p.line;
+    get("[data-info] small").textContent = p.chips.join("  /  ");
+    if (!modal.open) {
+      modal.showModal();
+      clock();
     }
-    function step(d){ if(cur < 0) return; var list = run(cur), n = list.indexOf(cur); open(list[(n + d + list.length) % list.length]); }
-    cards.forEach(function(c){ c.addEventListener('click', function(){ open(Number(c.getAttribute('data-i'))); }); });
-    // scroll-theatre chapters open the same cinema lightbox
-    $$('#reel-stack .reelCard').forEach(function(rc){
-      var idx = Number(rc.getAttribute('data-open'));
-      rc.addEventListener('click', function(){ open(idx); });
-      rc.addEventListener('keydown', function(ev){ if(ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); open(idx); } });
-    });
-    passBtns.forEach(function(b){ b.addEventListener('click', function(){ setPass(b.getAttribute('data-k')); }); });
-    f('close').addEventListener('click', function(){ lb.close(); });
-    f('prev').addEventListener('click', function(){ step(-1); });
-    f('next').addEventListener('click', function(){ step(1); });
-    lb.addEventListener('click', function(ev){ if(ev.target === lb) lb.close(); });
-    lb.addEventListener('close', function(){ token++; cur = -1; });
-    lb.addEventListener('keydown', function(ev){
-      if(ev.key === 'ArrowRight') step(1); else if(ev.key === 'ArrowLeft') step(-1);
-    });
-  })();
+  }
 
-  // scroll-theatre choreography (app/3d/theatre.ts)
-  try{ (function mountTheatre(stack             , rail                    )             {
-  const cards = Array.from(stack.children)                 ;
-  const btns = (rail ? Array.from(rail.querySelectorAll("button")) : [])                       ;
-  const n = cards.length;
-  if (!n) return () => {};
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const conn = (navigator                                           ).connection;
-  const clamp = (v        , lo        , hi        ) => Math.min(hi, Math.max(lo, v));
-  const depth           = cards.map(() => -1);
-  const sharp            = cards.map(() => false);
-  let H = 0;
-  let pitch = 0;
-  let stick = 0;
-  let vh = 0;
-  let wide = false;
-  let active = -1;
-  let on = false;
-  let raf = 0;
+  function step(n        ) {
+    if (modal.open) view(viewed + n);
+    else show(current + n);
+  }
+  modal.addEventListener("close", () => clock(), { signal });
+  get("[data-master]").addEventListener("pointermove", ev => {
+    if (ev.pointerType === "touch") return;
+    const box = get("[data-master]").getBoundingClientRect();
+    master.style.transformOrigin = ((ev.clientX - box.left) / box.width * 100) + "% " +
+      ((ev.clientY - box.top) / box.height * 100) + "%";
+  }, { signal });
 
-  const measure = () => {
-    H = cards[0].offsetHeight;
-    pitch = H + (parseFloat(getComputedStyle(stack).rowGap) || 0);
-    stick = parseFloat(getComputedStyle(cards[0]).top) || 0;
-    vh = window.innerHeight;
-    wide = stack.clientWidth > 860 && !(conn && conn.saveData);
-  };
-
-  /* the 1920px master replaces the 800px thumbnail just before a chapter arrives, on wide screens only */
-  const sharpen = (i        ) => {
-    sharp[i] = true;
-    const img = cards[i].querySelector("img");
-    const full = cards[i].getAttribute("data-full");
-    if (!img || !full) return;
-    const pre = new Image();
-    pre.onload = () => {
-      img.src = full;
-    };
-    pre.src = full;
-  };
-
-  const frame = () => {
-    raf = 0;
-    const y0 = stack.getBoundingClientRect().top;
-    let a = 0;
-    for (let i = 0; i < n; i++) {
-      const c = cards[i];
-      const d = y0 + i * pitch; /* where the chapter would sit if it were not pinned */
-      if (d < vh * 0.8 && !c.hasAttribute("data-in")) c.setAttribute("data-in", "");
-      if (d - stick < vh * 0.5) a = i;
-      if (wide && !sharp[i] && d < vh * 1.6) sharpen(i);
-      if (reduce) continue;
-      const o = i < n - 1 ? clamp((stick + H - (y0 + (i + 1) * pitch)) / H, 0, 1) : 0;
-      if (o !== depth[i]) {
-        depth[i] = o;
-        c.style.setProperty("--sc", (1 - o * 0.06).toFixed(4));
-        c.style.setProperty("--dim", (o * 0.6).toFixed(3));
-        if (o >= 0.999) c.setAttribute("data-covered", "");
-        else c.removeAttribute("data-covered");
-      }
-      if (o < 0.999 && d < vh + 80) c.style.setProperty("--py", (clamp((d - stick) / vh, -1, 1) * H * 0.08).toFixed(1) + "px");
+  root.addEventListener("click", ev => {
+    const target = ev.target               ;
+    const tab = target.closest                   ("[data-cat]");
+    if (tab) {
+      if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+      ev.preventDefault();
+      const url = new URL(location.href);
+      url.hash = "";
+      url.searchParams.set("cat", tab.dataset.cat );
+      if (location.protocol === "file:") location.hash = tab.dataset.cat ;
+      else history.replaceState(history.state, "", url);
+      select();
+      if (root.getBoundingClientRect().top < 0) root.scrollIntoView({ behavior: "instant" });
+      return;
     }
-    const show = y0 < vh * 0.55 && y0 + (n - 1) * pitch + H * 0.55 > stick;
-    if (rail && show !== on) {
-      on = show;
-      if (on) rail.setAttribute("data-on", "");
-      else rail.removeAttribute("data-on");
-    }
-    if (a !== active) {
-      active = a;
-      btns.forEach((b, i) => {
-        if (i === a) b.setAttribute("aria-current", "true");
-        else b.removeAttribute("aria-current");
-      });
-    }
-  };
+    const btn = target.closest("button");
+    if (target === modal) modal.close();
+    if (!btn) return;
+    if (btn.dataset.frame !== undefined) {
+      if (grid.contains(btn)) { viewing = archive; view(Number(btn.dataset.frame)); }
+      else show(Number(btn.dataset.frame));
+    } else if (btn === image || btn.dataset.action === "expand") {
+      viewing = reel;
+      view(current);
+    } else if (btn.hasAttribute("data-master") || btn.dataset.action === "zoom") zoom(!master.style.transform);
+    else if (btn.dataset.action === "prev") step(-1);
+    else if (btn.dataset.action === "next") step(1);
+    else if (btn.dataset.action === "close") modal.close();
+    else if (btn === play) { paused = !paused; clock(); }
+  }, { signal });
 
-  const onScroll = () => {
-    if (!raf) raf = requestAnimationFrame(frame);
-  };
-  const onResize = () => {
-    measure();
-    onScroll();
-  };
-  const jump = (i        ) => {
-    const top = stack.getBoundingClientRect().top + window.scrollY + i * pitch - stick + 1;
-    window.scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
-  };
-  const offs = btns.map((b, i) => {
-    const go = () => jump(i);
-    b.addEventListener("click", go);
-    return () => b.removeEventListener("click", go);
+  let start                   ;
+  root.addEventListener("touchstart", e => {
+    if (master.style.transform && (e.target           ).closest("[data-master]")) {
+      start = undefined;
+      return;
+    }
+    start = (e.target           ).closest("[data-image],[data-master]") ? e.touches[0] : undefined;
+  }, { passive: true, signal });
+  master.parentElement .addEventListener("touchmove", e => {
+    if (!master.style.transform || e.touches.length !== 1) return;
+    const box = master.parentElement .getBoundingClientRect();
+    const x = Math.max(0, Math.min(1, (e.touches[0].clientX - box.left) / box.width));
+    const y = Math.max(0, Math.min(1, (e.touches[0].clientY - box.top) / box.height));
+    master.style.transformOrigin = (x * 100) + "% " + (y * 100) + "%";
+  }, { signal, passive: true });
+  root.addEventListener("touchcancel", () => { start = undefined; }, { signal });
+  root.addEventListener("touchend", e => {
+    if (!start) return;
+    const dx = e.changedTouches[0].clientX - start.clientX;
+    const dy = e.changedTouches[0].clientY - start.clientY;
+    start = undefined;
+    if (Math.abs(dx) > Math.max(40, Math.abs(dy) * 1.4)) {
+      if (e.cancelable) e.preventDefault();
+      step(dx < 0 ? 1 : -1);
+    }
+  }, { passive: false, signal });
+  document.addEventListener("keydown", e => {
+    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || (!visible && !modal.open)) return;
+    if (document.querySelector("dialog[open]") && !modal.open) return;
+    if ((e.target           ).closest("input,textarea,select,[contenteditable],[role=tab]")) return;
+    if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+      e.preventDefault();
+      step(e.key === "ArrowLeft" ? -1 : 1);
+    }
+  }, { signal });
+  document.addEventListener("visibilitychange", () => clock(), { signal });
+  window.addEventListener("popstate", () => {
+    if (location.hash !== "#archive") select();
+  }, { signal });
+  window.addEventListener("hashchange", () => {
+    if (categories.some(c => c.key === location.hash.slice(1)) && !new URLSearchParams(location.search).has("cat")) select();
+  }, { signal });
+  const sticky = new IntersectionObserver(([entry]) => {
+    get("[data-cats]").toggleAttribute("data-stuck", !entry.isIntersecting);
+  }, { rootMargin: "-95px 0px 0px" });
+  sticky.observe(get("[data-intro]"));
+  const observer = new IntersectionObserver(([entry]) => {
+    if (visible !== entry.isIntersecting) { visible = entry.isIntersecting; clock(); }
   });
-
-  stack.setAttribute("data-fx", "");
-  measure();
-  frame();
-  window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", onResize);
-  window.addEventListener("load", onResize);
-
+  observer.observe(image);
+  select();
   return () => {
-    cancelAnimationFrame(raf);
-    window.removeEventListener("scroll", onScroll);
-    window.removeEventListener("resize", onResize);
-    window.removeEventListener("load", onResize);
-    offs.forEach((off) => off());
+    events.abort();
+    observer.disconnect();
+    sticky.disconnect();
+    clearTimeout(timer);
+    modal.close();
   };
-})(document.getElementById('reel-stack'), document.getElementById('reel-rail')); }catch(err){}
+})(document.querySelector('.cinema'), ...[[{"key":"all","label":"All","heading":"3D Showreel","subject":"3D","intro":"A selection of work across product, architecture, hardware, automotive and games.","icon":"M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"},{"key":"arch","label":"Architecture & Interiors","heading":"Architecture & Interiors","subject":"Architecture 3D","intro":"See how daylight, finishes and scale shape a space before construction begins.","icon":"M2 21h20M5 21V8l9-5v18m0-12 5 2v10M9 10v2m0 3v2"},{"key":"product","label":"Product CGI","heading":"Product CGI","subject":"Product CGI","intro":"Launch imagery for fragrance, skincare and consumer brands, from pack shots to campaign art.","icon":"M3 7l9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"},{"key":"hardware","label":"Hardware & CAD","heading":"Hardware & CAD","subject":"Hardware & CAD 3D","intro":"Exploded views and renders that show how a device works, down to the last component.","icon":"M5 5h14v14H5z M9 9h6v6H9z M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3"},{"key":"gaming","label":"Gaming & UE5","heading":"Gaming & UE5","subject":"Gaming & UE5 3D","intro":"Characters, props and environments for real-time worlds and cinematic reveals.","icon":"M8 6h8q4 0 5 6l1 5q-1 5-6-1H8q-5 6-6 1l1-5q1-6 5-6ZM6 11.5h4m-2-2v4M15 12h.3m2-2h.3"},{"key":"automotive","label":"Automotive","heading":"Automotive & VFX","subject":"Automotive & VFX 3D","intro":"Engineering cutaways, street composites and studio lighting for vehicle launches.","icon":"M3 11l3-6h12l3 6v7H3zM3 11h18M6 14h2m8 0h2M5 18v2m14-2v2"}],[{"slug":"arch-ridge-house","title":"Ridge House","cat":"arch","sector":"AI concept","h":450,"line":"A cantilevered villa at blue hour, with the timber soffit and hillside lights reflected in the infinity pool.","chips":["Residential","Blue hour","Exterior"]},{"slug":"arch-lake-terraces","title":"Lake Terraces","cat":"arch","sector":"AI concept","h":450,"line":"An aerial view of planted roofs and a winding lane stepping down the slope towards the lake.","chips":["Masterplan","Aerial view","Landscape"]},{"slug":"arch-courtyard","title":"Frangipani Court","cat":"arch","sector":"AI concept","h":450,"line":"Slatted teak throws strips of afternoon light across a reflecting pool and a courtyard of rammed earth.","chips":["Tropical residence","Daylight","Courtyard"]},{"slug":"arch-onyx-lobby","title":"Onyx Lobby","cat":"arch","sector":"AI concept","h":450,"line":"A backlit onyx desk catches the light of suspended glass globes in a walnut hotel lobby.","chips":["Hospitality","Interior","Material study"]},{"slug":"villa-exterior","title":"Villa Exterior","cat":"arch","sector":"Luxury villas · Hospitality","h":450,"line":"White volumes, a still pool and first sun across travertine.","chips":["4K exterior still","Day-to-dusk set","Brochure plate","Pre-launch deck"]},{"slug":"luxe-bathroom","title":"Luxurious Bathroom","cat":"arch","sector":"Interiors · Hospitality","h":534,"line":"Honed marble, fluted glass and a tub with a horizon.","chips":["4K interior still","Material board","Listing crops","Brochure plate"]},{"slug":"luxe-bedroom","title":"Luxurious Bedroom","cat":"arch","sector":"Interiors · Residential","h":534,"line":"Microcement, crumpled linen and soft daylight.","chips":["4K interior still","Material board","Listing crops","Pre-launch deck"]},{"slug":"living-room-2","title":"Living Room","cat":"arch","sector":"Interiors · Residential","h":450,"line":"A white sectional on polished concrete in north light.","chips":["4K interior still","Furniture swap ready","Listing crops","Brochure plate"]},{"slug":"minimal-dining","title":"Minimal Dining","cat":"arch","sector":"Interiors · Furniture","h":476,"line":"Oiled oak, matte plaster and morning sun through a sheer drape.","chips":["4K interior still","Furniture hero","Catalogue crops","Material board"]},{"slug":"product-emerald-tide","title":"Emerald Tide","cat":"product","sector":"AI concept","h":450,"line":"A gold ring rests on wet mother-of-pearl. Light through the emerald leaves a green reflection beneath it.","chips":["Fine jewellery","Macro","Refraction"]},{"slug":"product-rouge","title":"Rouge Satin","cat":"product","sector":"AI concept","h":450,"line":"A sweep of cherry pigment frames a velvet lipstick and its finely ribbed gold collar.","chips":["Beauty","Colour study","Campaign still"]},{"slug":"campaign-solea-no04","title":"Solea N°04","cat":"product","sector":"Studio R&D Spec · Luxury Beauty","h":450,"line":"Faceted smoked-amber flacon bursting through volcanic basalt with levitating liquid gold.","chips":["Hero launch plate","Gold-foil pack CGI","4:5 + 9:16 cuts","Fluid sim"]},{"slug":"pack-titanium-horology","title":"Titanium Horology Macro","cat":"product","sector":"Luxury · Watches & hardware","h":450,"line":"Brushed Grade-5 titanium, skeletonised bridges and sapphire crystal on wet basalt.","chips":["Macro hero still","360° turntable","9:16 paid hook","Finish variants"]},{"slug":"pack-botanical-serum","title":"Botanical Serum Pack","cat":"product","sector":"D2C · Skincare & beauty","h":450,"line":"Frosted amber glass, suspended oil micro-droplets and warm slate caustics.","chips":["PDP hero still","9:16 macro loop","Label-swap ready","Shade variants"]},{"slug":"pack-obsidian-beverage","title":"Obsidian Beverage Splash","cat":"product","sector":"D2C · Beverage & FMCG","h":450,"line":"Matte black aluminium, cold condensation beads and a frozen amber liquid ribbon.","chips":["High-speed CGI still","9:16 Reels opener","Flavour-swap ready","OOH key visual"]},{"slug":"campaign-kinetik-zerog","title":"Kinetik Zero G","cat":"product","sector":"Studio R&D Spec · Beverage CGI","h":450,"line":"Brushed gunmetal can smashing through shattered glacier ice and frozen citrus splash at 1/10,000s.","chips":["High-speed CGI","Ice & liquid sim","Flavour-swap master","OOH key visual"]},{"slug":"campaign-velox-mk4","title":"Velox MK4","cat":"product","sector":"Studio R&D Spec · Footwear CGI","h":450,"line":"Raw-carbon performance sneaker suspended in a brutalist wind tunnel with emerald airflow trails.","chips":["Launch key visual","Knit & carbon shader","Aero trail sim","Colourway swaps"]},{"slug":"honey-product","title":"Honey Pack CGI","cat":"product","sector":"D2C · Food & beverage","h":1066,"line":"Optical glass, raw honey and turned oak under a single amber key.","chips":["PDP hero still","9:16 pour loop","Label-swap ready","Macro crops"]},{"slug":"ad-solea-commercial","title":"Luxury Beauty · Ad Template","cat":"product","sector":"Studio R&D Spec · 4:5 + 9:16 Kit","h":450,"line":"Finished Meta Feed 4:5 and Reels 9:16 launch templates composited over our master fragrance CGI study.","chips":["4:5 Meta static","9:16 Reels opener","Vector typography","Offer-swap ready"]},{"slug":"ad-kinetik-commercial","title":"Beverage · Paid Ad Template","cat":"product","sector":"Studio R&D Spec · 4:5 + 9:16 Kit","h":450,"line":"Scroll-stopping paid social and Reels creative template built directly on our ice-shatter beverage scene.","chips":["4:5 Feed ad","9:16 Reels hook","Zero physical shoot","Rapid SKU variants"]},{"slug":"ad-velox-commercial","title":"Footwear · Launch Ad Template","cat":"product","sector":"Studio R&D Spec · 4:5 + 9:16 Kit","h":450,"line":"Multi-placement launch ad architecture pairing wind-tunnel footwear CGI with crisp editorial vector copy.","chips":["4:5 Feed static","9:16 Story / Reels","PDP hero plate","OOH billboard"]},{"slug":"hardware-mono-speaker","title":"Mono Speaker","cat":"hardware","sector":"AI concept","h":450,"line":"An exploded speaker concept separates the walnut housing, amplifier, driver and woven grille.","chips":["Audio","Exploded view","Industrial design"]},{"slug":"campaign-aether-one","title":"Aether One","cat":"hardware","sector":"Studio R&D Spec · Audio Hardware","h":450,"line":"CNC bead-blasted titanium headphones with exploded copper planar driver and acoustic wave ripples.","chips":["Exploded CAD CGI","4K hardware plate","Investor deck hero","Turntable ready"]},{"slug":"proto-aura-ring","title":"Biometric Smart Ring CGI","cat":"hardware","sector":"Industrial Look-Dev · Exploded CAD","h":450,"line":"Exploded Grade-5 titanium smart ring study revealing gold-trace flex-PCB, optical PPG LEDs and curved micro-battery.","chips":["Exploded CAD study","PCB & optics shader","Pre-tooling hero","Series-A deck"]},{"slug":"proto-kestrel-drone","title":"Modular Recon Drone","cat":"hardware","sector":"Hardware CGI · Robotics CAD","h":450,"line":"Forged-carbon folding quad-rotor concept with detached LiDAR and thermal gimbal pod showing gold pogo-pin mount.","chips":["Modular payload CAD","Carbon & amber PBR","Investor keynote","360° turntable"]},{"slug":"proto-orbit-ar","title":"Spatial AR Eyewear","cat":"hardware","sector":"Industrial Look-Dev · Optics CAD","h":450,"line":"Smoked-titanium spatial AR glasses concept with micro-OLED waveguide lenses and exposed hinge engineering.","chips":["Pre-tooling CAD","Optics shader","Investor deck hero","360° turntable"]},{"slug":"proto-synth-m1","title":"Modular Field Synth","cat":"hardware","sector":"Hardware CGI · CNC Design","h":450,"line":"Bead-blasted CNC aluminum portable synthesizer study with exploded rotary encoder stack and crisp OLED display.","chips":["Exploded CAD view","CMFP material study","Kickstarter hero","Packaging plate"]},{"slug":"proto-vectr-r4","title":"Autonomous Quadruped","cat":"hardware","sector":"Industrial Look-Dev · Carbon CAD","h":450,"line":"Forged-carbon autonomous inspection quadruped concept with anodized amber dampers, articulated joints and LiDAR.","chips":["Robotics CAD CGI","Kinematics-ready","Trade-show still","Series-A deck"]},{"slug":"cad-optical-gimbal","title":"Exploded LiDAR Gimbal","cat":"hardware","sector":"Industrial · Deep-tech CAD","h":450,"line":"Carbon-fibre housing, coated optical elements, copper stators and micro-fasteners.","chips":["Exploded CAD view","4K cutaway plate","Investor deck still","Assembly loop"]},{"slug":"ad-aether-commercial","title":"Audio Hardware · Ad Template","cat":"hardware","sector":"Studio R&D Spec · 4:5 + 9:16 Kit","h":450,"line":"Hardware launch ad template turning one exploded CAD assembly into paid social, Reels, and PDP assets.","chips":["4:5 Product ad","9:16 Driver reveal","Pre-tooling ready","Deck-ready stills"]},{"slug":"ad-orbit-commercial","title":"AR Eyewear · Launch Ad Template","cat":"hardware","sector":"Studio R&D Spec · 4:5 + 9:16 Kit","h":450,"line":"Concept launch ad template demonstrating how one pre-tooling hardware CAD asset converts into 4:5 and 9:16 ads.","chips":["4:5 Launch template","9:16 Reels opener","Vector typography","Pre-order ready"]},{"slug":"ad-synth-commercial","title":"Field Synth · Launch Ad Template","cat":"hardware","sector":"Studio R&D Spec · 4:5 + 9:16 Kit","h":450,"line":"Concept crowdfunding and paid social launch template built directly over the exploded CNC synthesizer study.","chips":["4:5 Paid static","9:16 Exploded Reel","CMFP swap ready","Crowdfunding kit"]},{"slug":"ad-vectr-commercial","title":"Robotics · Enterprise Launch Kit","cat":"hardware","sector":"Studio R&D Spec · 4:5 + 9:16 Kit","h":450,"line":"Concept enterprise B2B, LinkedIn and Series-A visual launch kit anchored by the autonomous quadruped hardware CGI.","chips":["4:5 LinkedIn template","9:16 Kinematics cut","Keynote plates","Enterprise B2B"]},{"slug":"auto-salt-run","title":"Salt Run","cat":"automotive","sector":"AI concept","h":450,"line":"A vermilion longtail crosses a salt flat, its wheels blurred against the mountains.","chips":["Electric coupé","Panning study","Exterior"]},{"slug":"auto-apex-moto","title":"Eclipse","cat":"automotive","sector":"AI concept","h":450,"line":"Side lighting traces the satin bodywork and exposed suspension of an electric café racer.","chips":["Motorcycle","Studio lighting","Profile"]},{"slug":"proto-ev-hypercar","title":"EV Hypercar","cat":"automotive","sector":"Hardware CGI · Automotive Cutaway","h":450,"line":"Forged-carbon electric hypercar sectioned to reveal axial-flux motors, titanium pushrod dampers and solid-state battery pack.","chips":["Engineering cutaway","Carbon & titanium PBR","Keynote hero plate","4K turntable"]},{"slug":"automotive-studio","title":"Automotive Studio","cat":"automotive","sector":"Automotive · Studio","h":450,"line":"Carbon fibre and clearcoat under garage fluorescents, doors raised.","chips":["4K studio still","Turntable-ready scene","16:9 film plate","9:16 cut"]},{"slug":"real-world-cgi","title":"Street Composite","cat":"automotive","sector":"Automotive · Launch film","h":450,"line":"A CGI car parked on a real street, matched to overcast light.","chips":["Camera-matched composite","Launch key visual","OOH plate","9:16 cut"]},{"slug":"sci-fi-automotive","title":"Sci-Fi Automotive","cat":"automotive","sector":"Automotive · Concept","h":450,"line":"Iridescent paint and neon spill on a wet floor.","chips":["Concept key visual","4K still","Loop-ready scene","9:16 cut"]},{"slug":"abandoned-car","title":"Abandoned Car","cat":"automotive","sector":"Hard-surface · Environment","h":356,"line":"Oxidised steel and cracked glass in tall grass at last light.","chips":["Weathered hard-surface","Environment still","Wide film plate","Detail crops"]},{"slug":"game-cloud-harbour","title":"Cloud Harbour","cat":"gaming","sector":"AI concept","h":450,"line":"A red-sailed merchant ship docks between sandstone spires above a bank of clouds.","chips":["Fantasy","Environment design","Key art"]},{"slug":"game-unit09-mech","title":"Unit-09","cat":"gaming","sector":"AAA Gaming · Original UE5 Concept","h":450,"line":"Weathered tactical recon mech kneeling inside a flooded brutalist hangar under volumetric Lumen light.","chips":["UE5 Lumen scene","Rigged hard-surface","4K PBR trim sheets","Trailer keyframe"]},{"slug":"game-aegis-cockpit","title":"Orbital Fighter Cockpit","cat":"gaming","sector":"AAA Gaming · First-Person Interior","h":450,"line":"First-person orbital interceptor cockpit with brushed-titanium HOTAS, volumetric glass HUD and planetary horizon.","chips":["UE5 interior level","Volumetric HUD","Material wear pass","60 FPS ready"]},{"slug":"game-valkyrie-bust","title":"Cybernetic Pilot Bust","cat":"gaming","sector":"AAA Gaming · UE5 MetaHuman","h":450,"line":"Real-time cybernetic pilot portrait with pore-level skin shading, titanium jaw seam and forged-carbon collar.","chips":["UE5 MetaHuman","Subsurface skin","Hard-surface suit","Cinematic close-up"]},{"slug":"game-kronos-leviathan","title":"Abyssal Boss Creature","cat":"gaming","sector":"AAA Gaming · Creature Key Art","h":450,"line":"Colossal bio-mechanical sea leviathan erupting from a midnight storm ocean with molten-gold carapace fissures.","chips":["Creature sculpt","Ocean & spray sim","Key art plate","Boss reveal"]},{"slug":"game-cyber-alley","title":"Rain-Soaked Megacity Level","cat":"gaming","sector":"AAA Gaming · UE5 Environment Art","h":450,"line":"Midnight brutalist sci-fi alley with ray-traced puddles, volumetric cyan fog, steam vents and overhead conduits.","chips":["UE5 Lumen & ray-trace","Modular level kit","Weather shaders","Atmospheric lighting"]},{"slug":"game-obsidian-citadel","title":"Obsidian Citadel Boss Arena","cat":"gaming","sector":"AAA Gaming · Environment Concept","h":450,"line":"Colossal dark-fantasy boss arena anchored by a fractured levitating golden monolith and storm-lit god rays.","chips":["Environment concept","Modular kitbash","Lighting pass","Key art plate"]},{"slug":"game-exo-armor","title":"Tactical Exo-Armor Turntable","cat":"gaming","sector":"AAA Gaming · Character Look-Dev","h":450,"line":"Full-body sci-fi exosuit character look-dev on dark concrete turntable with ceramic plates and titanium actuators.","chips":["Game-ready character","4K PBR armor","Turntable look-dev","Rig-ready topology"]},{"slug":"game-mk07-carbine","title":"Rail-Carbine Hero Prop","cat":"gaming","sector":"AAA Gaming · PBR Hero Weapon","h":450,"line":"First-person hero rail-carbine with glowing emerald plasma coils, machined receiver and wear-map detailing.","chips":["FPS hero weapon","LOD0–LOD3 ready","4K PBR maps","Engine-ready FBX"]},{"slug":"tank-banger","title":"Armoured Vehicle","cat":"gaming","sector":"Hard-surface · Cinematic","h":436,"line":"Armour plate, chipped enamel and concrete rubble.","chips":["Hard-surface model","Cinematic still","Film plate","Breakdown frames"]},{"slug":"calm-before-the-storm","title":"Calm Before the Storm","cat":"gaming","sector":"Cinematic · Environment","h":370,"line":"Two figures, one fire and a patient sea under storm cloud.","chips":["Cinematic key frame","Wide film plate","Campaign still","9:16 crop"]}],["arch-ridge-house","product-emerald-tide","hardware-mono-speaker","auto-salt-run","game-cloud-harbour"],4500,"mailto:connect@milkyverse.co.in?subject=3D%20Brief"]);
 
   // tab groups: roving tabindex, arrow keys, one panel per tab
   $$('[role="tablist"]').forEach(function(list){
